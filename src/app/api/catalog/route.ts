@@ -18,6 +18,10 @@ export function GET() {
     url: p.url,
     status: p.status,
     highlights: p.highlights,
+    // The product's real screens over a Kenyan backdrop: other apps (MarketFlow's Studio) use it
+    // as the product's picture, so its ads show the real system.
+    image: absolute(p.screenshot?.src),
+    image_alt: p.screenshot?.alt,
   }));
   const services = SERVICE_PILLARS.map((s) => ({
     id: s.id,
@@ -26,6 +30,8 @@ export function GET() {
     description: s.description,
     features: s.features,
     url: absolute(s.cta?.href),
+    image: absolute(s.photo?.src),
+    image_alt: s.photo?.alt,
   }));
   return NextResponse.json(
     { products, services },
