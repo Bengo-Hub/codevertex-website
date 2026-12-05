@@ -5,14 +5,14 @@ import { getCategory } from '@/config/courses';
 import { type DbCourse } from '@/types/course';
 import { prisma } from '@/lib/db';
 import { CourseDetailClient } from '@/components/digitika/CourseDetailClient';
-import { JsonLd, courseJsonLd } from '@/lib/json-ld';
+import { JsonLd, breadcrumbJsonLd, courseJsonLd } from '@/lib/json-ld';
+import { absoluteUrl, DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
 
 // Rendered per-request so course data comes straight from the DB on the running
 // pod (where Postgres is reachable). Avoids the previous build-time self-fetch to
 // /api/courses, which baked stale 404s when the CI build couldn't reach the API.
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://codevertexafrica.com';
 
 interface Props {
   params: Promise<{ courseId: string }>;
@@ -40,28 +40,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const category = getCategory(dbCourse.categoryId);
   const title = `${dbCourse.shortName ?? dbCourse.name} | Digitika Academy`;
-  const description = dbCourse.description;
   const image = dbCourse.coverImage
-    ? new URL(dbCourse.coverImage, SITE_URL).toString()
-    : `${SITE_URL}/images/og-image.jpg`;
+    ? { url: absoluteUrl(dbCourse.coverImage), width: 1200, height: 630, alt: dbCourse.name }
+    : { ...DEFAULT_OG_IMAGE, alt: dbCourse.name };
 
   return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}/digitika/${courseId}`,
-      siteName: 'Codevertex Africa Limited',
-      type: 'website',
-      images: [{ url: image, width: 1200, height: 630, alt: dbCourse.name }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [image],
-    },
+    ...pageMetadata({ title, description: dbCourse.description, path: `/digitika/${dbCourse.id}`, image }),
     keywords: [
       'Digitika', 'Codevertex', category.name, dbCourse.name, 'Kenya', 'Kisumu',
       'tech training', 'coding', 'certification',
@@ -78,13 +62,20 @@ export default async function CourseDetailPage({ params }: Props) {
   return (
     <>
       <JsonLd
-        data={courseJsonLd({
-          id: dbCourse.id,
-          name: dbCourse.name,
-          description: dbCourse.longDescription ?? dbCourse.description,
-          price: dbCourse.price,
-          duration: dbCourse.duration,
-        })}
+        data={[
+          courseJsonLd({
+            id: dbCourse.id,
+            name: dbCourse.name,
+            description: dbCourse.longDescription ?? dbCourse.description,
+            price: dbCourse.price,
+            duration: dbCourse.duration,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Digitika Academy', path: '/digitika' },
+            { name: dbCourse.name, path: `/digitika/${dbCourse.id}` },
+          ]),
+        ]}
       />
       <CourseDetailClient course={dbCourse} category={getCategory(dbCourse.categoryId)} />
     </>

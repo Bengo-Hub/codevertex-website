@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen, Camera, Check, Code2, Cpu, MessageSquare, Printer, Receipt, Scale, Smartphone, type LucideIcon } from 'lucide-react';
@@ -10,11 +11,12 @@ import { PhotoCredit } from '@/components/site/PhotoCredit';
 import { CTASection } from '@/components/home/CTASection';
 import { SSO_URL, docsUrl } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Integrations',
   description:
     'KRA eTIMS, M-Pesa, Airtel Money, PayHero and Paystack, SMS, WhatsApp and email, sign-in with Codevertex, APIs, printers, weighbridges, number-plate cameras, CCTV and PLCs connected to your business by Codevertex.',
-};
+  path: '/integrations',
+});
 
 interface Shot { src: string; alt: string; caption: string; credit?: string }
 

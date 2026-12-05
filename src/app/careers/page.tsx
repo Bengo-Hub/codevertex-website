@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CareersListingClient } from '@/components/careers/CareersClient';
@@ -6,10 +7,11 @@ import { Button } from '@/components/ui/button';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Careers',
   description: 'Open roles and attachment places at Codevertex Africa Limited.',
-};
+  path: '/careers',
+});
 
 // Job data is fetched in the browser from erp-api by CareersListingClient.
 export const dynamic = 'force-dynamic';

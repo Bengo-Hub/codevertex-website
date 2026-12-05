@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact us',
   description: 'Send us a message, call or WhatsApp us, or visit our office at Pioneer House, Oginga-Odinga Road, Kisumu.',
-};
+  path: '/contact',
+});
 
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Pioneer+House+Oginga+Odinga+Road+Kisumu';
 const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`;

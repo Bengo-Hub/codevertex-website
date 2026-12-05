@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { prisma } from '@/lib/db';
 import { PageIntro } from '@/components/site/PageIntro';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Blog',
   description: 'Notes from the Codevertex team on business software, payments, tax, training and technology in Kenya.',
-};
+  path: '/blog',
+});
 
 // Rendered per request: the build stage has no live DATABASE_URL.
 export const dynamic = 'force-dynamic';

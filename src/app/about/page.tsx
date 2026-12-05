@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Building2, Compass, Target } from 'lucide-react';
@@ -9,10 +10,11 @@ import { CTASection } from '@/components/home/CTASection';
 import { POWER_SUITE } from '@/config/services';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About us',
   description: `Codevertex Africa Limited is an East African software and technology company, registered in Kenya. ${SITE.tagline}.`,
-};
+  path: '/about',
+});
 
 // Track record as stated in the Codevertex Africa Limited business profile.
 const TRACK_RECORD = [

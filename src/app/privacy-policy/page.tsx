@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
   description: 'How Codevertex Africa Limited collects, uses, and protects your personal data.',
-};
+  path: '/privacy-policy',
+});
 
 const LAST_UPDATED = '20 August 2026';
 

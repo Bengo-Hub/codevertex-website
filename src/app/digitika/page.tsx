@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
 import { DigitikaHero } from '@/components/digitika/DigitikaHero';
 import { AlumniBar } from '@/components/digitika/AlumniBar';
 import { LifeAtDigitika } from '@/components/digitika/LifeAtDigitika';
@@ -11,22 +12,12 @@ import { prisma } from '@/lib/db';
 // pod, rather than baking an empty list at build time.
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Digitika Academy',
   description: 'Industry-aligned certification programmes in software engineering, AI, networking, data analytics, and ICDL. Learn in class or online.',
-  openGraph: {
-    title: 'Digitika Academy | Codevertex Africa Limited',
-    description: "Courses in software engineering, networking, AI, data and ICDL digital skills, in class and online.",
-    url: 'https://codevertexafrica.com/digitika',
-    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Digitika Academy by Codevertex Africa Limited' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Digitika Academy | Codevertex Africa Limited',
-    description: "Courses in software engineering, networking, AI, data and ICDL digital skills, in class and online.",
-    images: ['/images/og-image.jpg'],
-  },
-};
+  path: '/digitika',
+  image: { ...DEFAULT_OG_IMAGE, alt: 'Digitika Academy by Codevertex Africa Limited' },
+});
 
 async function catalogCounts(): Promise<{ courseCount: number; categoryCount: number }> {
   try {

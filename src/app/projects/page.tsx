@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { PageIntro } from '@/components/site/PageIntro';
 import { CTASection } from '@/components/home/CTASection';
 import { formatProjectDate, listPublishedProjects } from '@/lib/projects-server';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description: 'Installations, system rollouts and training Codevertex Africa Limited has delivered, with photos from each site.',
-};
+  path: '/projects',
+});
 
 // Rendered per request: the build stage has no live DATABASE_URL (same as /blog).
 export const dynamic = 'force-dynamic';

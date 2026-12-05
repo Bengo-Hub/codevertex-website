@@ -5,6 +5,8 @@ import { ChevronLeft } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { ProjectGallery } from '@/components/projects/ProjectGallery';
 import { formatProjectDate } from '@/lib/projects-server';
+import { breadcrumbJsonLd, JsonLd } from '@/lib/json-ld';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,16 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return { title: 'Project not found' };
-  const description = project.description.slice(0, 160);
-  return {
+  const photo = project.photos[0];
+  return pageMetadata({
     title: project.title,
-    description,
-    openGraph: {
-      title: project.title,
-      description,
-      images: project.photos[0] ? [`/api/projects/photos/${project.photos[0].id}`] : undefined,
-    },
-  };
+    description: project.description.slice(0, 160),
+    path: `/projects/${project.slug}`,
+    image: photo ? { url: `/api/projects/photos/${photo.id}`, alt: photo.caption || project.title } : undefined,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -42,6 +41,13 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="bg-background px-4 sm:px-6 lg:px-8 pt-28 lg:pt-36 pb-20">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
       <div className="max-w-5xl mx-auto">
         <Link href="/projects" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline underline-offset-4">
           <ChevronLeft className="h-4 w-4" aria-hidden /> All projects

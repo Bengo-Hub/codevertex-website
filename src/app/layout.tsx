@@ -7,6 +7,8 @@ import { SiteShell } from '@/components/layout/SiteShell';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
 import { VeraWidget } from '@/components/layout/VeraWidget';
 import { JsonLd, organizationJsonLd } from '@/lib/json-ld';
+import { SITE } from '@/lib/constants';
+import { DEFAULT_OG_IMAGE, OG_LOCALE } from '@/lib/seo';
 import { GOOGLE_TAG_ID } from '@/config/analytics';
 import { Suspense } from 'react';
 import { AttributionCapture } from '@/components/layout/AttributionCapture';
@@ -30,26 +32,29 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: {
-    default: 'Codevertex Africa Limited',
-    template: '%s | Codevertex Africa Limited',
+    default: SITE.name,
+    template: `%s | ${SITE.name}`,
   },
   description: DESCRIPTION,
-  authors: [{ name: 'Codevertex Africa Limited', url: 'https://codevertexafrica.com' }],
-  metadataBase: new URL('https://codevertexafrica.com'),
+  authors: [{ name: SITE.name, url: SITE.url }],
+  metadataBase: new URL(SITE.url),
+  // Each public page sets its own canonical (pageMetadata in src/lib/seo.ts); private areas are noindex.
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
-    locale: 'en_KE',
-    url: 'https://codevertexafrica.com',
-    siteName: 'Codevertex Africa Limited',
-    title: "Codevertex Africa Limited: Architecting Africa's Digital Excellence",
+    locale: OG_LOCALE,
+    url: '/',
+    siteName: SITE.name,
+    title: `${SITE.name}: ${SITE.tagline}`,
     description: DESCRIPTION,
-    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'The Codevertex Africa Limited team' }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Codevertex Africa Limited',
+    title: SITE.name,
     description: DESCRIPTION,
-    images: ['/images/og-image.jpg'],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -62,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-KE" suppressHydrationWarning>
       <head>
         {/* Google tag first in <head>, as Google Ads asks (owner, 2026-11-24). */}
         {GOOGLE_TAG_ID && (

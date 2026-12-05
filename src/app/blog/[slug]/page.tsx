@@ -6,7 +6,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft } from 'lucide-react';
 import { prisma } from '@/lib/db';
-import { JsonLd, articleJsonLd } from '@/lib/json-ld';
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from '@/lib/json-ld';
+import { pageMetadata } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,17 +20,14 @@ async function getPost(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post || !post.published) return { title: 'Post not found' };
-  return {
+  if (!post || !post.published) return { title: 'Post not found', robots: { index: false } };
+  return pageMetadata({
     title: post.title,
     description: post.excerpt ?? undefined,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt ?? undefined,
-      images: post.coverImage ? [post.coverImage] : undefined,
-      type: 'article',
-    },
-  };
+    path: `/blog/${post.slug}`,
+    image: post.coverImage ? { url: post.coverImage, alt: post.title } : undefined,
+    type: 'article',
+  });
 }
 
 function readTime(content: string) {
@@ -46,15 +44,22 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <JsonLd
-        data={articleJsonLd({
-          title: post.title,
-          excerpt: post.excerpt,
-          slug: post.slug,
-          author: post.author,
-          coverImage: post.coverImage,
-          publishedAt: post.publishedAt,
-          updatedAt: post.updatedAt,
-        })}
+        data={[
+          articleJsonLd({
+            title: post.title,
+            excerpt: post.excerpt,
+            slug: post.slug,
+            author: post.author,
+            coverImage: post.coverImage,
+            publishedAt: post.publishedAt,
+            updatedAt: post.updatedAt,
+          }),
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
       />
       <header className="bg-background px-4 sm:px-6 lg:px-8 pt-28 lg:pt-36 pb-10">
         <div className="max-w-3xl mx-auto">

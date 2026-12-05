@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { ShieldCheck, Mail, Clock } from 'lucide-react';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Security',
   description: 'How to report a security vulnerability to Codevertex Africa Limited.',
-};
+  path: '/security',
+});
 
 export default function SecurityPage() {
   return (

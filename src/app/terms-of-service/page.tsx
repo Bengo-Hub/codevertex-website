@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description: 'The terms governing your use of Codevertex Africa Limited services, website, and Digitika Academy programmes.',
-};
+  path: '/terms-of-service',
+});
 
 const LAST_UPDATED = '25 June 2026';
 

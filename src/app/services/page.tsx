@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd, serviceJsonLd } from '@/lib/json-ld';
+import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen, Check } from 'lucide-react';
@@ -14,11 +16,12 @@ import { fetchPublicPricing, type ProductPricing } from '@/lib/subscriptions';
 import { formatFromPrice, priceFor } from '@/components/home/PowerSuiteSection';
 import { docsUrl, SSO_URL } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Products and services',
   description:
     'The Codevertex Power Suite (POS, Books and Treasury, ERP, Inventory, Ordering, Logistics, TruLoad, Notifications, MarketFlow and more) and the software, hosting, security, hardware and training services around it.',
-};
+  path: '/services',
+});
 
 // Prices come from subscriptions-api; refreshed hourly.
 export const revalidate = 3600;
@@ -83,6 +86,7 @@ export default async function ServicesPage() {
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(SERVICE_PILLARS)} />
       <PageIntro
         eyebrow="Products and services"
         title="Everything your business runs on, from one team."

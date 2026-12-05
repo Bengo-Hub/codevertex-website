@@ -102,7 +102,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
 ];
 
 // Flat list, derived from the groups above so the two can never drift apart — kept for
-// requiredPermissionForPath's longest-prefix-match guard in admin/layout.tsx.
+// requiredPermissionForPath's longest-prefix-match guard in components/admin/AdminShell.tsx.
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
 
 /** Longest-prefix match — returns the permission code guarding a given admin pathname. */

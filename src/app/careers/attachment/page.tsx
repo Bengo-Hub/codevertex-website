@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { PageIntro } from '@/components/site/PageIntro';
 import { AttachmentApplyForm } from '@/components/careers/AttachmentApplyForm';
 import { SITE } from '@/lib/constants';
+import { breadcrumbJsonLd, faqJsonLd, JsonLd } from '@/lib/json-ld';
+import { pageMetadata } from '@/lib/seo';
 import {
   ATTACHMENT_BENEFITS,
   ATTACHMENT_FAQ,
@@ -13,21 +15,26 @@ import {
   TRACK_GROUPS,
 } from '@/config/attachment';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Industrial Attachment & Internships',
   description:
     'Apply for an industrial attachment or internship at Codevertex Africa Limited: 17 tracks across engineering, design, data and business, with a named mentor and real project work.',
-  openGraph: {
-    title: 'Industrial Attachment & Internships | Codevertex Africa Limited',
-    description: 'Hands-on placements in software, mobile, networks, security, AI, design and business. Apply from anywhere in Kenya.',
-    url: 'https://codevertexafrica.com/careers/attachment',
-    images: [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Codevertex Africa Limited' }],
-  },
-};
+  path: '/careers/attachment',
+});
 
 export default function AttachmentPage() {
   return (
     <div>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Careers', path: '/careers' },
+            { name: 'Industrial attachment and internships', path: '/careers/attachment' },
+          ]),
+          faqJsonLd(ATTACHMENT_FAQ),
+        ]}
+      />
       <PageIntro
         title="Industrial attachment and internships"
         lead={`Spend your placement building real software, networks and products with our engineering team. Choose from ${ATTACHMENT_TRACKS.length} tracks and work with a mentor from day one.`}

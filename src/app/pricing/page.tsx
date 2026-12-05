@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { JsonLd, productOffersJsonLd } from '@/lib/json-ld';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PageIntro } from '@/components/site/PageIntro';
@@ -8,10 +10,11 @@ import { fetchPublicPricing } from '@/lib/subscriptions';
 import { GENERAL_DOCS, MASKANI, POWER_SUITE } from '@/config/services';
 import { SSO_URL, docsUrl } from '@/lib/constants';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Pricing',
   description: 'Live monthly prices for the Codevertex Power Suite, straight from our billing system.',
-};
+  path: '/pricing',
+});
 
 // Live catalogue data: refetched hourly.
 export const revalidate = 3600;
@@ -23,6 +26,7 @@ export default async function PricingPage() {
 
   return (
     <>
+      {plans.length > 0 && <JsonLd data={productOffersJsonLd(plans)} />}
       <PageIntro
         title="Pricing"
         lead="Each product is priced on its own, so you pay only for what you use. These prices come straight from our billing system and are the cheapest monthly plan for each product."
