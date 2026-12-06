@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   authors: [{ name: SITE.name, url: SITE.url }],
   metadataBase: new URL(SITE.url),
-  // Each public page sets its own canonical (pageMetadata in src/lib/seo.ts); private areas are noindex.
-  alternates: { canonical: '/' },
+  // Each public page sets its own canonical (pageMetadata in src/lib/seo.ts); private areas are
+  // noindex. No canonical here: one set at the root would point every other page at the home page.
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
