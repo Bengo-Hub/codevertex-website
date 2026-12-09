@@ -82,6 +82,7 @@ export const POWER_SUITE: PowerSuiteProduct[] = [
   {
     id: 'books',
     name: 'Books and Treasury',
+    serviceTag: 'treasury',
     tag: 'Finance teams',
     summary: 'Ledger, invoicing and KRA eTIMS',
     description: 'Invoices, receipts, expenses and a full general ledger, with M-Pesa and card collections and KRA eTIMS invoicing built in.',
