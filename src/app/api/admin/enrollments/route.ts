@@ -7,7 +7,7 @@ import { upsertStudentUser, hasActiveEnrollment, findStudentByEmail } from '@/li
 import { ageProblem, contactProblem, guardianProblem, isUnder18 } from '@/lib/learner-rules';
 import { noticePeople } from '@/lib/notice-contacts';
 import { publishEnrollmentConfirmed } from '@/lib/events';
-import { getCategory } from '@/config/courses';
+import { getCourseCategory } from '@/lib/course-categories';
 import { coursePolicy, resolveSchedule, scheduleSummary } from '@/lib/installments';
 import { provisionEnrollmentAccounts } from '@/lib/portal-accounts';
 import { MANUAL_PAYMENT_METHODS, ManualPaymentError, recordManualPayment } from '@/lib/enrollment-payments';
@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
     if (!course) {
       return NextResponse.json({ error: 'Course not found' }, { status: 404 });
     }
-    const categoryName = getCategory(course.categoryId).name;
+    const categoryName = (await getCourseCategory(course.categoryId)).name;
 
     // Resolve the student: either look up the existing one by public ID, or find or create by email.
     // The same age and guardian rules as public checkout are checked BEFORE anything is written.

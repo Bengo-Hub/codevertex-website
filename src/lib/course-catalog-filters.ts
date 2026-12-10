@@ -1,7 +1,11 @@
 import type { DbCourse } from '@/types/course';
 
 /** Lean course shape the public catalog needs (no page metadata beyond the age range). */
-export type CatalogCourse = Omit<DbCourse, 'metadata' | 'createdAt' | 'updatedAt'> & { ageRange?: string };
+export type CatalogCourse = Omit<DbCourse, 'metadata' | 'createdAt' | 'updatedAt'> & {
+  ageRange?: string;
+  /** Open all year with no cohorts (metadata.enrollmentMode = continuous). */
+  continuous?: boolean;
+};
 
 // ── Facets ─────────────────────────────────────────────────────────────────
 // Derived from course fields so admins never maintain filter tags separately.
@@ -58,11 +62,13 @@ export const FACETS: FacetDef[] = [
       { value: 'short', label: 'Up to 4 weeks' },
       { value: 'medium', label: '5 to 8 weeks' },
       { value: 'long', label: '9+ weeks' },
+      { value: 'anytime', label: 'Start anytime' },
     ],
     match: (c) => {
+      const out: string[] = c.continuous ? ['anytime'] : [];
       const w = weeks(c.duration);
-      if (w === null) return [];
-      return [w <= 4 ? 'short' : w <= 8 ? 'medium' : 'long'];
+      if (w !== null) out.push(w <= 4 ? 'short' : w <= 8 ? 'medium' : 'long');
+      return out;
     },
   },
   {

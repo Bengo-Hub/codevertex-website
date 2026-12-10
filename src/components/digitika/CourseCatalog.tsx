@@ -1,19 +1,22 @@
 import { Suspense } from 'react';
-import { COURSE_CATEGORIES, getCategory, type CourseCategory } from '@/config/courses';
 import { prisma } from '@/lib/db';
+import { getCourseCategories, categoryFrom, hiddenCategoryIds, type CourseCategory } from '@/lib/course-categories';
+import { isContinuous } from '@/lib/course-mode';
 import { CourseCatalogClient, type CatalogCourse } from './CourseCatalogClient';
 
 async function fetchCourses(): Promise<CatalogCourse[]> {
   try {
     // Query the DB directly (server component) rather than self-fetching /api/courses.
-    // Cards never render page-only content, so only the age range is lifted out of metadata.
+    // Cards never render page-only content, so only the age range and the continuous flag
+    // are lifted out of metadata.
     const courses = await prisma.course.findMany({
       where: { isActive: true },
       orderBy: [{ categoryId: 'asc' }, { sortOrder: 'asc' }],
     });
     return courses.map(({ metadata, createdAt: _c, updatedAt: _u, ...c }) => ({
-      ...(c as unknown as Omit<CatalogCourse, 'ageRange'>),
+      ...(c as unknown as Omit<CatalogCourse, 'ageRange' | 'continuous'>),
       ageRange: (metadata as { ageRange?: string } | null)?.ageRange || undefined,
+      continuous: isContinuous(metadata) || undefined,
     }));
   } catch {
     return [];
@@ -21,15 +24,17 @@ async function fetchCourses(): Promise<CatalogCourse[]> {
 }
 
 export async function CourseCatalog() {
-  const courses = await fetchCourses();
+  const [all, active, hidden] = await Promise.all([fetchCourses(), getCourseCategories(), hiddenCategoryIds()]);
 
-  // Configured categories first (display order), then any categoryId an admin created
-  // without display config, so no active course is ever hidden. Empty categories are dropped.
+  // Courses in a hidden category are hidden with it. Active categories render in their
+  // admin order; a categoryId with no row at all still shows under a neutral placeholder,
+  // so an active course is never silently lost. Empty categories are dropped.
+  const courses = all.filter((c) => !hidden.has(c.categoryId));
   const used = new Set(courses.map((c) => c.categoryId));
-  const known = new Set(COURSE_CATEGORIES.map((c) => c.id));
+  const known = new Set(active.map((c) => c.id));
   const categories: CourseCategory[] = [
-    ...COURSE_CATEGORIES.filter((c) => used.has(c.id)),
-    ...[...used].filter((id) => !known.has(id)).map(getCategory),
+    ...active.filter((c) => used.has(c.id)),
+    ...[...used].filter((id) => !known.has(id)).map((id) => categoryFrom(active, id)),
   ];
 
   return (

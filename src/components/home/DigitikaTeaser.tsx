@@ -4,8 +4,8 @@ import { ChevronRight, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/site/Reveal';
 import { CountUp } from '@/components/site/CountUp';
-import { COURSE_CATEGORIES } from '@/config/courses';
 import { prisma } from '@/lib/db';
+import { getCourseCategories } from '@/lib/course-categories';
 
 async function activeCourseCounts(): Promise<Map<string, number>> {
   try {
@@ -22,7 +22,7 @@ async function activeCourseCounts(): Promise<Map<string, number>> {
 }
 
 export async function DigitikaTeaser() {
-  const counts = await activeCourseCounts();
+  const [counts, categories] = await Promise.all([activeCourseCounts(), getCourseCategories()]);
   return (
     <section id="digitika" aria-labelledby="digitika-heading" className="scroll-mt-20 bg-background px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
       <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -54,7 +54,7 @@ export async function DigitikaTeaser() {
           </Reveal>
 
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {COURSE_CATEGORIES.map((cat, i) => {
+            {categories.map((cat, i) => {
               const n = counts.get(cat.id) ?? 0;
               return (
                 <Reveal key={cat.id} as="li" delay={i * 60}>

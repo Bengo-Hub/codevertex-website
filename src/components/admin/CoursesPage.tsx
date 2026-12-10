@@ -6,9 +6,12 @@ import { AdminPageHeader } from './AdminPageHeader';
 import { formatCurrency } from '@/lib/utils';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
-import { COURSE_CATEGORIES, getCategory } from '@/config/courses';
+import { COURSE_COVER_IMAGES, courseCover } from '@/config/courses';
+import { placeholderCategory } from '@/config/course-categories';
 import type { DbCourse, InstallmentPlan, WeeklyModule, Testimonial } from '@/types/course';
 import { DEFAULT_INSTALLMENT_POLICY, coursePolicy, customLimits, type InstallmentPolicy } from '@/lib/installments';
+import { durationLabel, enrollmentMode, showsAlumni, type EnrollmentMode } from '@/lib/course-mode';
+import { CourseCategoriesPanel, type AdminCategory } from './CourseCategoriesPanel';
 
 type InstallmentPayment = InstallmentPlan['payments'][number];
 
@@ -203,13 +206,48 @@ const TABS: { id: Tab; label: string }[] = [
 const linesToList = (v: string) => v.split('\n').map((s) => s.trim()).filter(Boolean);
 const listToLines = (v: string[] | undefined) => (v ?? []).join('\n');
 
-function emptyCourse(): Course {
+function emptyCourse(categoryId: string): Course {
   return {
-    id: '', categoryId: COURSE_CATEGORIES[0].id, name: '', shortName: null, slug: '', duration: '', mode: 'In-person (Kisumu)',
+    id: '', categoryId, name: '', shortName: null, slug: '', duration: '', mode: 'In-person (Kisumu)',
     price: 0, currency: 'KES', description: '', longDescription: null, level: 'beginner', audience: null, stack: null,
     coverImage: null, outcomes: [], prerequisites: [], careerPaths: [], includes: [], featured: false, isActive: true,
-    installmentsEnabled: false, installmentPlans: [], sortOrder: 0, metadata: {},
+    installmentsEnabled: false, installmentPlans: [], sortOrder: 0, metadata: { showAlumni: true, enrollmentMode: 'cohort' },
   };
+}
+
+// Cover images already in public/images/courses, offered as suggestions in the cover field.
+const KNOWN_COVERS = [...new Set(Object.values(COURSE_COVER_IMAGES))].sort();
+
+function CoverField({ value, fallback, onChange }: { value: string; fallback: string | null; onChange: (v: string) => void }) {
+  const [broken, setBroken] = useState(false);
+  const shown = value.trim() || fallback;
+  useEffect(() => { setBroken(false); }, [shown]);
+  return (
+    <div className="col-span-2">
+      <label className="block text-xs font-medium text-muted-foreground mb-1">Cover image (/images/... path or https URL)</label>
+      <div className="flex gap-3 items-start">
+        <div className="flex-1">
+          <input value={value} onChange={(e) => onChange(e.target.value)} list="known-course-covers" placeholder={fallback ?? '/images/courses/...'} className={INPUT_CLS} />
+          <datalist id="known-course-covers">
+            {KNOWN_COVERS.map((c) => <option key={c} value={c} />)}
+          </datalist>
+          <p className={`text-[11px] mt-1 ${broken ? 'text-rose-600' : 'text-muted-foreground'}`}>
+            {broken
+              ? 'This image could not be loaded. Check the path; the course page would show no cover.'
+              : value.trim()
+              ? 'Preview on the right.'
+              : fallback
+              ? 'Empty: the category cover is used (preview on the right).'
+              : 'Empty and the category has no cover: the course shows without an image.'}
+          </p>
+        </div>
+        {shown && (
+          // eslint-disable-next-line @next/next/no-img-element -- admin preview of an arbitrary path
+          <img src={shown} alt="" onError={() => setBroken(true)} className={`h-16 w-28 shrink-0 rounded-md border border-border object-cover ${broken ? 'hidden' : ''}`} />
+        )}
+      </div>
+    </div>
+  );
 }
 
 function LinesField({ label, value, onChange, hint, rows = 4 }: { label: string; value: string; onChange: (v: string) => void; hint?: string; rows?: number }) {
@@ -383,17 +421,21 @@ function CustomPlanRules({
 function EditModal({
   course,
   isNew,
-  categoryIds,
+  categories,
   onSave,
   onClose,
 }: {
   course: Course;
   isNew: boolean;
-  categoryIds: string[];
+  categories: AdminCategory[];
   onSave: (id: string | null, data: Record<string, unknown>) => Promise<boolean>;
   onClose: () => void;
 }) {
   const meta = course.metadata ?? {};
+  // A course filed under a category that no longer has a row still lists it, so saving keeps it.
+  const categoryOptions = categories.some((c) => c.id === course.categoryId) || !course.categoryId
+    ? categories
+    : [...categories, { ...placeholderCategory(course.categoryId), sortOrder: 0, isActive: false, courseCount: 0 }];
   const [form, setForm] = useState({
     id: course.id,
     slug: course.slug,
@@ -422,7 +464,8 @@ function EditModal({
     location: meta.location ?? '',
     cohortSize: meta.cohortSize ? String(meta.cohortSize) : '',
     brochure: meta.brochure ?? '',
-    showAlumni: meta.showAlumni ?? false,
+    showAlumni: showsAlumni(meta),
+    enrollmentMode: enrollmentMode(meta) as EnrollmentMode,
     highlights: listToLines(meta.highlights),
     requirements: listToLines(meta.requirements),
     curriculum: meta.curriculum ?? [],
@@ -440,7 +483,14 @@ function EditModal({
     return () => document.removeEventListener('keydown', handler);
   }, [onClose]);
 
+  const continuous = form.enrollmentMode === 'continuous';
+
   async function handleSave() {
+    if (!continuous && !form.duration.trim()) {
+      toast.error('Duration is required for a cohort course. Switch to "Continuous" if it has no fixed length.');
+      setTab('details');
+      return;
+    }
     setSaving(true);
     const plans = form.installmentPlans.map((p) => ({
       ...p,
@@ -452,7 +502,7 @@ function EditModal({
       categoryId: form.categoryId.trim(),
       name: form.name,
       shortName: form.shortName || null,
-      duration: form.duration,
+      duration: form.duration.trim(),
       mode: form.mode,
       level: form.level,
       audience: form.audience || null,
@@ -475,6 +525,7 @@ function EditModal({
         ...(form.cohortSize ? { cohortSize: Number(form.cohortSize) } : {}),
         brochure: form.brochure.trim(),
         showAlumni: form.showAlumni,
+        enrollmentMode: form.enrollmentMode,
         highlights: linesToList(form.highlights),
         requirements: linesToList(form.requirements),
         curriculum: form.curriculum
@@ -538,7 +589,7 @@ function EditModal({
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Category</label>
                 <select value={form.categoryId} onChange={(e) => set('categoryId', e.target.value)} className={INPUT_CLS}>
-                  {categoryIds.map((id) => <option key={id} value={id}>{getCategory(id).name}</option>)}
+                  {categoryOptions.map((c) => <option key={c.id} value={c.id}>{c.name}{c.isActive ? '' : ' (hidden)'}</option>)}
                 </select>
               </div>
               <div className="col-span-2">
@@ -553,9 +604,31 @@ function EditModal({
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Audience</label>
                 <input value={form.audience} onChange={(e) => set('audience', e.target.value)} placeholder="e.g. Kids (Age 6-10)" className={INPUT_CLS} />
               </div>
+              <div className="col-span-2">
+                <label className="block text-xs font-medium text-muted-foreground mb-1">How learners join</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {([
+                    { id: 'cohort', title: 'Cohorts', desc: 'Fixed intakes with start dates and slots. Duration required.' },
+                    { id: 'continuous', title: 'Continuous', desc: 'Open all year, start anytime. No cohort, duration optional.' },
+                  ] as const).map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      onClick={() => set('enrollmentMode', o.id)}
+                      aria-pressed={form.enrollmentMode === o.id}
+                      className={`text-left p-3 rounded-lg border-2 transition-colors ${form.enrollmentMode === o.id ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/30'}`}
+                    >
+                      <p className="text-sm font-medium text-foreground">{o.title}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">{o.desc}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div>
-                <label className="block text-xs font-medium text-muted-foreground mb-1">Duration</label>
-                <input value={form.duration} onChange={(e) => set('duration', e.target.value)} placeholder="e.g. 8 weeks" className={INPUT_CLS} />
+                <label className="block text-xs font-medium text-muted-foreground mb-1">
+                  Duration {continuous && <span className="font-normal">(optional; empty shows &quot;Start anytime&quot;)</span>}
+                </label>
+                <input value={form.duration} onChange={(e) => set('duration', e.target.value)} placeholder={continuous ? 'e.g. Self-paced, about 6 weeks' : 'e.g. 8 weeks'} className={INPUT_CLS} />
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Mode</label>
@@ -571,10 +644,11 @@ function EditModal({
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Sort Order</label>
                 <input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} className={INPUT_CLS} />
               </div>
-              <div className="col-span-2">
-                <label className="block text-xs font-medium text-muted-foreground mb-1">Cover image (/images/... path or https URL)</label>
-                <input value={form.coverImage} onChange={(e) => set('coverImage', e.target.value)} className={INPUT_CLS} />
-              </div>
+              <CoverField
+                value={form.coverImage}
+                fallback={courseCover({ id: form.id || course.id, coverImage: null }, categoryOptions.find((c) => c.id === form.categoryId))}
+                onChange={(v) => set('coverImage', v)}
+              />
               <div className="col-span-2">
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Short Description (cards, search results)</label>
                 <textarea value={form.description} onChange={(e) => set('description', e.target.value)} rows={2} className={`${INPUT_CLS} resize-none`} />
@@ -602,10 +676,12 @@ function EditModal({
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Age range (kids courses)</label>
                 <input value={form.ageRange} onChange={(e) => set('ageRange', e.target.value)} placeholder="e.g. 10-16" className={INPUT_CLS} />
               </div>
-              <div>
-                <label className="block text-xs font-medium text-muted-foreground mb-1">Cohort size</label>
-                <input type="number" min={1} value={form.cohortSize} onChange={(e) => set('cohortSize', e.target.value)} className={INPUT_CLS} />
-              </div>
+              {continuous ? <div /> : (
+                <div>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1">Cohort size</label>
+                  <input type="number" min={1} value={form.cohortSize} onChange={(e) => set('cohortSize', e.target.value)} className={INPUT_CLS} />
+                </div>
+              )}
               <div className="col-span-2">
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Schedule</label>
                 <input value={form.schedule} onChange={(e) => set('schedule', e.target.value)} placeholder="e.g. Saturdays 9am-12pm" className={INPUT_CLS} />
@@ -619,7 +695,10 @@ function EditModal({
                 <input value={form.brochure} onChange={(e) => set('brochure', e.target.value)} className={INPUT_CLS} />
               </div>
               <div className="col-span-2 flex items-center justify-between p-3 rounded-lg bg-muted/50 border border-border">
-                <p className="text-sm text-foreground">Show alumni companies strip</p>
+                <div>
+                  <p className="text-sm text-foreground">Show alumni companies strip</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">On by default for every course</p>
+                </div>
                 <Toggle checked={form.showAlumni} onChange={() => set('showAlumni', !form.showAlumni)} />
               </div>
               <TestimonialsEditor items={form.testimonials} onChange={(t) => set('testimonials', t)} />
@@ -694,6 +773,8 @@ export function CoursesPage() {
   const [page, setPage] = useState(1);
   const [editCourse, setEditCourse] = useState<{ course: Course; isNew: boolean } | null>(null);
   const [toggling, setToggling] = useState<string | null>(null);
+  const [view, setView] = useState<'courses' | 'categories'>('courses');
+  const [categories, setCategories] = useState<AdminCategory[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -703,7 +784,14 @@ export function CoursesPage() {
     setLoading(false);
   }, [includeInactive]);
 
+  const loadCategories = useCallback(async () => {
+    const res = await authedFetch('/api/admin/course-categories');
+    if (res.ok) setCategories(await res.json());
+  }, []);
+
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { loadCategories(); }, [loadCategories]);
+  const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? placeholderCategory(id).name;
   useEffect(() => { setPage(1); }, [search, categoryFilter, includeInactive]);
 
   async function saveCourse(id: string | null, data: Record<string, unknown>): Promise<boolean> {
@@ -715,6 +803,7 @@ export function CoursesPage() {
     if (res.ok) {
       toast.success(id ? 'Course updated; the website shows it on the next page load' : 'Course created');
       load();
+      loadCategories();
       return true;
     }
     const body = await res.json().catch(() => ({}));
@@ -740,8 +829,10 @@ export function CoursesPage() {
     setToggling(null);
   }
 
-  const categories = [...new Set(courses.map(c => c.categoryId))].sort();
-  const categoryIds = [...new Set([...COURSE_CATEGORIES.map(c => c.id), ...categories])];
+  // Filter options: categories in admin order, then any id a course uses that has no row.
+  const usedIds = [...new Set(courses.map(c => c.categoryId))];
+  const filterIds = [...categories.map(c => c.id).filter(id => usedIds.includes(id)), ...usedIds.filter(id => !categories.some(c => c.id === id))];
+  const categoryRank = new Map(categories.map((c, i) => [c.id, i]));
 
   const filtered = courses.filter(c => {
     if (categoryFilter && c.categoryId !== categoryFilter) return false;
@@ -754,28 +845,55 @@ export function CoursesPage() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const paginatedCategories = [...new Set(paginated.map(c => c.categoryId))].sort();
+  const paginatedCategories = [...new Set(paginated.map(c => c.categoryId))]
+    .sort((a, b) => (categoryRank.get(a) ?? 1e9) - (categoryRank.get(b) ?? 1e9) || a.localeCompare(b));
 
   return (
     <div className="max-w-7xl mx-auto">
       <AdminPageHeader
         title="Courses"
-        description={`${filtered.length} course${filtered.length !== 1 ? 's' : ''}${search || categoryFilter ? ' (filtered)' : ''}`}
+        description={view === 'categories'
+          ? `${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}`
+          : `${filtered.length} course${filtered.length !== 1 ? 's' : ''}${search || categoryFilter ? ' (filtered)' : ''}`}
         actions={
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setEditCourse({ course: emptyCourse(), isNew: true })}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              <Plus className="h-4 w-4" /> New course
-            </button>
-            <button onClick={load} className="p-2 rounded-lg border border-border hover:bg-muted transition-colors" title="Refresh">
+            {view === 'courses' && (
+              <button
+                onClick={() => {
+                  const first = categories.find((c) => c.isActive) ?? categories[0];
+                  if (!first) { toast.error('Create a category first (Categories tab)'); setView('categories'); return; }
+                  setEditCourse({ course: emptyCourse(first.id), isNew: true });
+                }}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                <Plus className="h-4 w-4" /> New course
+              </button>
+            )}
+            <button onClick={() => { load(); loadCategories(); }} className="p-2 rounded-lg border border-border hover:bg-muted transition-colors" title="Refresh">
               <RefreshCw className="h-4 w-4" />
             </button>
           </div>
         }
       />
 
+      <div role="tablist" aria-label="Courses or categories" className="flex border-b border-border mb-6">
+        {([['courses', 'Courses'], ['categories', 'Categories']] as const).map(([id, label]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={view === id}
+            onClick={() => setView(id)}
+            className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${view === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {view === 'categories' ? (
+        <CourseCategoriesPanel categories={categories} onChanged={() => { loadCategories(); load(); }} />
+      ) : (
+      <>
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-6">
         <div className="relative flex-1 min-w-48">
@@ -793,7 +911,7 @@ export function CoursesPage() {
           className="text-sm rounded-lg border border-border bg-background px-3 py-2 text-foreground"
         >
           <option value="">All categories</option>
-          {categories.map(cat => <option key={cat} value={cat}>{getCategory(cat).name}</option>)}
+          {filterIds.map(cat => <option key={cat} value={cat}>{categoryName(cat)}</option>)}
         </select>
         <label className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer select-none">
           <input type="checkbox" checked={includeInactive} onChange={e => setIncludeInactive(e.target.checked)} className="rounded" />
@@ -811,7 +929,8 @@ export function CoursesPage() {
             {paginatedCategories.map(cat => (
               <div key={cat}>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
-                  {getCategory(cat).name}
+                  {categoryName(cat)}
+                  {categories.find((c) => c.id === cat)?.isActive === false && <span className="normal-case tracking-normal font-normal text-amber-600">hidden on the site</span>}
                   <span className="font-normal normal-case tracking-normal">
                     ({paginated.filter(c => c.categoryId === cat).length})
                   </span>
@@ -840,7 +959,7 @@ export function CoursesPage() {
                               <span className="text-xs text-muted-foreground">{course.mode}</span>
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap">
-                              <span className="text-xs text-muted-foreground">{course.duration}</span>
+                              <span className="text-xs text-muted-foreground">{durationLabel(course) || '-'}</span>
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="text-xs font-semibold text-foreground">{formatCurrency(course.price, course.currency)}</span>
@@ -920,12 +1039,14 @@ export function CoursesPage() {
           )}
         </>
       )}
+      </>
+      )}
 
       {editCourse && (
         <EditModal
           course={editCourse.course}
           isNew={editCourse.isNew}
-          categoryIds={categoryIds}
+          categories={categories}
           onSave={saveCourse}
           onClose={() => setEditCourse(null)}
         />

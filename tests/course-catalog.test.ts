@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { COURSES } from '../prisma/seed/courses';
 import { COHORTS } from '../prisma/seed/cohorts';
 import { courseCreateSchema, coursePatchSchema, courseMetadataSchema, mergeCourseMetadata } from '../src/lib/course-schema';
-import { COURSE_CATEGORIES, getCategory, planKey, findInstallmentPlan } from '../src/config/courses';
+import { planKey, findInstallmentPlan, courseCover } from '../src/config/courses';
+import { DEFAULT_COURSE_CATEGORIES, placeholderCategory } from '../src/config/course-categories';
+import { durationLabel, durationProblem, enrollmentMode, showsAlumni } from '../src/lib/course-mode';
 
 test('course ids and slugs are unique', () => {
   const ids = COURSES.map((c) => c.id);
@@ -33,8 +35,49 @@ test('seeded courses pass the same validation the admin editor uses', () => {
 });
 
 test('every seeded category has display config', () => {
-  const known = new Set(COURSE_CATEGORIES.map((c) => c.id));
+  const known = new Set(DEFAULT_COURSE_CATEGORIES.map((c) => c.id));
   for (const c of COURSES) assert.ok(known.has(c.categoryId), `${c.id} -> ${c.categoryId}`);
+});
+
+test('default categories have unique ids, valid colours and a fallback cover', () => {
+  const ids = DEFAULT_COURSE_CATEGORIES.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const c of DEFAULT_COURSE_CATEGORIES) {
+    assert.match(c.color, /^#[0-9a-fA-F]{6}$/, c.id);
+    assert.ok(c.coverImage?.startsWith('/images/courses/'), `${c.id} has no fallback cover`);
+  }
+});
+
+test('continuous courses need no duration, cohort courses do', () => {
+  assert.equal(enrollmentMode({}), 'cohort');
+  assert.equal(enrollmentMode({ enrollmentMode: 'continuous' }), 'continuous');
+  assert.ok(durationProblem('', {}));
+  assert.ok(durationProblem('   ', { enrollmentMode: 'cohort' }));
+  assert.equal(durationProblem('', { enrollmentMode: 'continuous' }), null);
+  assert.equal(durationProblem('8 weeks', {}), null);
+  assert.equal(durationLabel({ duration: '', metadata: { enrollmentMode: 'continuous' } }), 'Start anytime');
+  assert.equal(durationLabel({ duration: '6 weeks', metadata: { enrollmentMode: 'continuous' } }), '6 weeks');
+  // The admin schema accepts a continuous course without a duration...
+  assert.ok(courseCreateSchema.safeParse({
+    id: 'open-lab', categoryId: 'icdl', name: 'Open Lab', slug: 'open-lab', mode: 'In-person', price: 0,
+    description: 'Drop-in lab', metadata: { enrollmentMode: 'continuous' },
+  }).success);
+  // ...and rejects an unknown mode.
+  assert.equal(courseMetadataSchema.safeParse({ enrollmentMode: 'weekly' }).success, false);
+});
+
+test('the alumni strip is on unless turned off', () => {
+  assert.equal(showsAlumni({}), true);
+  assert.equal(showsAlumni(null), true);
+  assert.equal(showsAlumni({ showAlumni: true }), true);
+  assert.equal(showsAlumni({ showAlumni: false }), false);
+});
+
+test('course cover falls back to the built-in cover, then the category cover', () => {
+  assert.equal(courseCover({ id: 'x', coverImage: '/a.jpg' }, { coverImage: '/c.jpg' }), '/a.jpg');
+  assert.equal(courseCover({ id: 'icdl-l1', coverImage: null }, { coverImage: '/c.jpg' }), '/images/courses/icdl-l1.jpg');
+  assert.equal(courseCover({ id: 'new-course', coverImage: '' }, { coverImage: '/c.jpg' }), '/c.jpg');
+  assert.equal(courseCover({ id: 'new-course', coverImage: null }, null), null);
 });
 
 test('kids & teens lineup matches the agreed ages and prices', () => {
@@ -73,7 +116,7 @@ test('plan keys and category fallback', () => {
   const plans = COURSES.find((c) => c.id === 'kids-games')!.installmentPlans;
   assert.equal(findInstallmentPlan(plans, '2-installments')?.payments.length, 2);
   assert.equal(findInstallmentPlan('not-an-array', 'upfront'), undefined);
-  assert.equal(getCategory('unknown-cat').name, 'Unknown-cat');
+  assert.equal(placeholderCategory('unknown-cat').name, 'Unknown cat');
 });
 
 test('no course promises robotics or hardware kits (none on offer yet)', () => {

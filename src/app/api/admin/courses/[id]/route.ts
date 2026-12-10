@@ -3,7 +3,8 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
-import { coursePatchSchema, courseWriteError, mergeCourseMetadata } from '@/lib/course-schema';
+import { categoryExists, coursePatchSchema, courseWriteError, mergeCourseMetadata } from '@/lib/course-schema';
+import { durationProblem } from '@/lib/course-mode';
 
 export async function GET(
   req: NextRequest,
@@ -31,10 +32,17 @@ export async function PATCH(
 
     // Metadata is merged (not replaced) so system keys such as _seedVersion survive.
     let mergedMetadata: Prisma.InputJsonValue | undefined;
-    if (metadata) {
-      const current = await prisma.course.findUnique({ where: { id }, select: { metadata: true } });
+    if (metadata || fields.duration !== undefined) {
+      const current = await prisma.course.findUnique({ where: { id }, select: { metadata: true, duration: true } });
       if (!current) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-      mergedMetadata = mergeCourseMetadata(current.metadata, metadata) as Prisma.InputJsonValue;
+      const nextMeta = metadata ? mergeCourseMetadata(current.metadata, metadata) : current.metadata;
+      // Checked on the result of the edit: a cohort course must keep a duration.
+      const durationIssue = durationProblem(fields.duration ?? current.duration, nextMeta);
+      if (durationIssue) return NextResponse.json({ error: durationIssue }, { status: 400 });
+      if (metadata) mergedMetadata = nextMeta as Prisma.InputJsonValue;
+    }
+    if (fields.categoryId && !(await categoryExists(fields.categoryId))) {
+      return NextResponse.json({ error: 'Unknown category. Create it in the Categories tab first.' }, { status: 400 });
     }
 
     const updated = await prisma.course.update({

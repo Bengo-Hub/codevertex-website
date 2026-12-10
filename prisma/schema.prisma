@@ -278,6 +278,30 @@ model Cohort {
 }
 
 // ---------------------------------------------------------------------------
+// Course categories: edited from /admin/courses (Categories tab). Seeded once from
+// src/config/course-categories.ts. Course.categoryId holds the category id; there is
+// no FK so a course never breaks when a category row is missing (the page falls back
+// to a neutral placeholder). A category with courses cannot be deleted, only hidden.
+// ---------------------------------------------------------------------------
+model CourseCategory {
+  id          String   @id
+  name        String
+  tagline     String   @default("")
+  description String   @default("") @db.Text
+  color       String   @default("#9100B0")
+  // Fallback cover for courses in this category that have none of their own.
+  coverImage  String?  @map("cover_image")
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("course_categories")
+}
+
+// ---------------------------------------------------------------------------
 // Courses — DB-driven course catalog (mirrors courses.ts config)
 // ---------------------------------------------------------------------------
 model Course {

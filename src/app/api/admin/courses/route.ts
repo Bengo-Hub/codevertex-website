@@ -3,7 +3,8 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
-import { courseCreateSchema, courseWriteError } from '@/lib/course-schema';
+import { categoryExists, courseCreateSchema, courseWriteError } from '@/lib/course-schema';
+import { durationProblem } from '@/lib/course-mode';
 
 export async function GET(req: NextRequest) {
   const guard = await requirePermission(req, digitikaPerm('courses', 'view'));
@@ -30,9 +31,15 @@ export async function POST(req: NextRequest) {
 
   try {
     const { metadata, installmentPlans, ...fields } = courseCreateSchema.parse(await req.json());
+    const durationIssue = durationProblem(fields.duration, metadata);
+    if (durationIssue) return NextResponse.json({ error: durationIssue }, { status: 400 });
+    if (!(await categoryExists(fields.categoryId))) {
+      return NextResponse.json({ error: 'Unknown category. Create it in the Categories tab first.' }, { status: 400 });
+    }
     const course = await prisma.course.create({
       data: {
         ...fields,
+        duration: fields.duration ?? '',
         installmentPlans: (installmentPlans ?? []) as Prisma.InputJsonValue,
         metadata: (metadata ?? {}) as Prisma.InputJsonValue,
       },

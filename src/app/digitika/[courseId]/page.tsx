@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getCategory } from '@/config/courses';
+import { courseCover } from '@/config/courses';
+import { getCourseCategory } from '@/lib/course-categories';
 import { type DbCourse } from '@/types/course';
 import { prisma } from '@/lib/db';
 import { CourseDetailClient } from '@/components/digitika/CourseDetailClient';
@@ -38,10 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dbCourse = await getCourse(courseId);
   if (!dbCourse) return { title: 'Course Not Found' };
 
-  const category = getCategory(dbCourse.categoryId);
+  const category = await getCourseCategory(dbCourse.categoryId);
   const title = `${dbCourse.shortName ?? dbCourse.name} | Digitika Academy`;
-  const image = dbCourse.coverImage
-    ? { url: absoluteUrl(dbCourse.coverImage), width: 1200, height: 630, alt: dbCourse.name }
+  const cover = courseCover(dbCourse, category);
+  const image = cover
+    ? { url: absoluteUrl(cover), width: 1200, height: 630, alt: dbCourse.name }
     : { ...DEFAULT_OG_IMAGE, alt: dbCourse.name };
 
   return {
@@ -58,6 +60,7 @@ export default async function CourseDetailPage({ params }: Props) {
   const { courseId } = await params;
   const dbCourse = await getCourse(courseId);
   if (!dbCourse) notFound();
+  const category = await getCourseCategory(dbCourse.categoryId);
 
   return (
     <>
@@ -77,7 +80,7 @@ export default async function CourseDetailPage({ params }: Props) {
           ]),
         ]}
       />
-      <CourseDetailClient course={dbCourse} category={getCategory(dbCourse.categoryId)} />
+      <CourseDetailClient course={dbCourse} category={category} />
     </>
   );
 }

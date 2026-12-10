@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { COURSE_CATEGORIES } from '@/config/courses';
+import type { CourseCategory } from '@/config/courses';
 import { Button } from '@/components/ui/button';
 
 // Course and discipline counts come from the database (passed by the page) so they never go
@@ -24,7 +24,7 @@ const STEPS = [
   { title: 'Get certified', desc: 'A certificate you can verify online, and a portfolio' },
 ];
 
-export function DigitikaHero({ courseCount, categoryCount }: { courseCount: number; categoryCount: number }) {
+export function DigitikaHero({ courseCount, categoryCount, categories }: { courseCount: number; categoryCount: number; categories: CourseCategory[] }) {
   const stats = heroStats(courseCount, categoryCount);
 
   return (
@@ -41,7 +41,7 @@ export function DigitikaHero({ courseCount, categoryCount }: { courseCount: numb
           </p>
 
           <ul className="mt-7 flex flex-wrap gap-2">
-            {COURSE_CATEGORIES.map((c) => (
+            {categories.map((c) => (
               <li key={c.id}>
                 <Link href={`/digitika?category=${c.id}#courses`} className="inline-block rounded-full border border-border px-3 py-1.5 text-sm text-foreground hover:border-primary hover:text-primary">
                   {c.name}

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Search, SlidersHorizontal, X, ArrowRight } from 'lucide-react';
 import type { CourseCategory } from '@/config/courses';
-import type { DbCourse } from '@/types/course';
 import { FACETS, SORTS, sortCourses, matchesSearch, compareAgeRange, type CatalogCourse, type FacetKey, type SortValue } from '@/lib/course-catalog-filters';
 import { CourseCard } from './CourseCard';
 
@@ -297,7 +296,7 @@ export function CourseCatalogClient({ courses, categories }: { courses: CatalogC
                       </button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
-                      {list.map((course) => <CourseCard key={course.id} course={course as DbCourse} category={cat} />)}
+                      {list.map((course) => <CourseCard key={course.id} course={course} category={cat} />)}
                     </div>
                   </section>
                 );
@@ -310,7 +309,7 @@ export function CourseCatalogClient({ courses, categories }: { courses: CatalogC
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5">
                 {results.map((course) => (
-                  <CourseCard key={course.id} course={course as DbCourse} category={categoryById.get(course.categoryId)!} />
+                  <CourseCard key={course.id} course={course} category={categoryById.get(course.categoryId)!} />
                 ))}
               </div>
             </>

@@ -67,6 +67,13 @@ screens above and the listed backdrops.
 | `courses/fullstack.jpg` | Real photo of two developers at the Wikimania 2025 hackathon in Nairobi, our storefront and its code on the laptop, a Codevertex sign on the wall | CC BY-SA 4.0, JMcRae-WMF. Credited behind the info button (`COURSE_COVER_CREDITS`) |
 | `courses/mobile-dev.jpg` | Real photo of a developer at the same hackathon, emulator, code and terminal on the laptop | CC BY-SA 4.0, JMcRae-WMF. Credited the same way |
 | `courses/sql-db.jpg` | Our own render: a SQL query, its results and a revenue-by-branch chart | Ours |
+| `courses/full-stack-web-development.jpg` | Same file as `courses/fullstack.jpg` (the live Full-Stack course row points at this name) | CC BY-SA 4.0, JMcRae-WMF, credited the same way |
+| `courses/python-django.jpg` | "Wikimania 2025 Hackathon 13": developers coding at the Nairobi hackathon, cropped to 3:2 | CC BY 4.0, Yacoub Doungous. Credited behind the info button |
+| `courses/data-analyst.jpg` | "Wikimania 2025 Hackathon 11": three participants at their laptops, cropped to 3:2 | CC BY 4.0, Yacoub Doungous. Credited the same way |
+
+Our own photos used as covers for courses created in admin (Dec 2026): `courses/digital-skills-launchpad.jpg`
+is the ALEHU computer skills session (`alehu-session.webp`), and `courses/it-support-engineer.jpg` is our
+lab bench with cameras, router and a laptop (`photos/lab-camera-bench.webp`).
 
 ## Logos
 

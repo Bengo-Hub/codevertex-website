@@ -9,6 +9,7 @@ import { ageProblem, guardianProblem, isUnder18 } from '@/lib/learner-rules';
 import { coursePolicy, resolveSchedule, scheduleSummary } from '@/lib/installments';
 import { provisionEnrollmentAccounts } from '@/lib/portal-accounts';
 import type { InstallmentPlan } from '@/types/course';
+import { isContinuous } from '@/lib/course-mode';
 
 const TREASURY_API_URL =
   process.env.TREASURY_API_URL ?? 'https://booksapi.codevertexafrica.com';
@@ -119,13 +120,38 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 0b. Validate cohort: capacity + registration window
-    if (data.cohortId) {
+    // 0b. Server-side price validation: never trust client-supplied totalAmount/
+    // firstPaymentAmount. Look up the course's real price and, if a discount was
+    // applied, recompute the discounted price the same way /api/discounts/validate
+    // does — then require the client's totals to match exactly.
+    const course = await prisma.course.findUnique({
+      where: { id: data.courseId, isActive: true },
+      select: {
+        name: true,
+        price: true,
+        currency: true,
+        installmentsEnabled: true,
+        installmentPlans: true,
+        metadata: true,
+        audience: true,
+      },
+    });
+    if (!course) {
+      return NextResponse.json({ error: 'Course not found or not available' }, { status: 400 });
+    }
+
+    // 0c. Cohort. A continuous course has none (any cohortId sent is dropped). A cohort
+    // course needs one of its own open cohorts, with a free slot and an open registration window.
+    const cohortId = isContinuous(course.metadata) ? undefined : data.cohortId;
+    if (!isContinuous(course.metadata) && !cohortId) {
+      return NextResponse.json({ error: 'Please select a cohort for this course' }, { status: 400 });
+    }
+    if (cohortId) {
       const cohort = await prisma.cohort.findUnique({
-        where: { id: BigInt(data.cohortId) },
+        where: { id: BigInt(cohortId) },
         include: { _count: { select: { enrollments: true } } },
       });
-      if (!cohort) {
+      if (!cohort || cohort.courseId !== data.courseId) {
         return NextResponse.json({ error: 'Selected cohort not found' }, { status: 400 });
       }
       if (cohort.status !== 'open') {
@@ -147,26 +173,6 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({ error: 'Registration deadline for this cohort has passed' }, { status: 400 });
         }
       }
-    }
-
-      // 0c. Server-side price validation: never trust client-supplied totalAmount/
-    // firstPaymentAmount. Look up the course's real price and, if a discount was
-    // applied, recompute the discounted price the same way /api/discounts/validate
-    // does — then require the client's totals to match exactly.
-    const course = await prisma.course.findUnique({
-      where: { id: data.courseId, isActive: true },
-      select: {
-        name: true,
-        price: true,
-        currency: true,
-        installmentsEnabled: true,
-        installmentPlans: true,
-        metadata: true,
-        audience: true,
-      },
-    });
-    if (!course) {
-      return NextResponse.json({ error: 'Course not found or not available' }, { status: 400 });
     }
 
     let canonicalTotal = course.price;
@@ -275,7 +281,7 @@ export async function POST(req: NextRequest) {
         paymentStatus: isFree ? 'succeeded' : 'pending',
         installmentNo: 1,
         studentUserId: studentUser.id,
-        cohortId: data.cohortId ? BigInt(data.cohortId) : null,
+        cohortId: cohortId ? BigInt(cohortId) : null,
         discountRuleId: data.discountRuleId ? BigInt(data.discountRuleId) : null,
         discountCode: data.discountCode ?? null,
         discountPct: data.discountPct ?? null,

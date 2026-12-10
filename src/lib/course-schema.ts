@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { CourseMetadata } from '@/types/course';
 import { installmentPolicySchema } from '@/lib/installments';
+import { ENROLLMENT_MODES } from '@/lib/course-mode';
 
 // Shared validation for admin course create/update (POST /api/admin/courses and
 // PATCH /api/admin/courses/[id]). One schema so both routes accept the same fields.
@@ -32,6 +33,7 @@ export const courseMetadataSchema = z
       .array(z.object({ name: text(80).min(1), role: text(80), company: text(80), quote: text(800).min(1), avatar: text(500).optional() }))
       .max(20),
     showAlumni: z.boolean(),
+    enrollmentMode: z.enum(ENROLLMENT_MODES),
     brochure: text(500),
     location: text(200),
     cohortSize: z.number().int().min(1).max(500),
@@ -54,7 +56,8 @@ export const courseFieldsSchema = z.object({
   name: text(200).min(2),
   shortName: text(80).nullish(),
   slug: slugSchema,
-  duration: text(60).min(1),
+  // May be empty for a continuous course; durationProblem() enforces it for cohort courses.
+  duration: text(60),
   mode: text(80).min(1),
   price: z.number().int().min(0),
   currency: text(3).min(3).default('KES'),
@@ -78,7 +81,7 @@ export const courseFieldsSchema = z.object({
 
 export const courseCreateSchema = courseFieldsSchema
   .partial()
-  .required({ categoryId: true, name: true, slug: true, duration: true, mode: true, price: true, description: true })
+  .required({ categoryId: true, name: true, slug: true, mode: true, price: true, description: true })
   .extend({ id: slugSchema });
 
 export const coursePatchSchema = courseFieldsSchema.partial();
@@ -91,6 +94,12 @@ export const coursePatchSchema = courseFieldsSchema.partial();
 export function mergeCourseMetadata(stored: unknown, patch: CourseMetadata): CourseMetadata {
   const base = stored && typeof stored === 'object' && !Array.isArray(stored) ? (stored as CourseMetadata) : {};
   return { ...base, ...patch };
+}
+
+/** A course may only be filed under a category that exists (hidden ones included). */
+export async function categoryExists(id: string): Promise<boolean> {
+  const { prisma } = await import('@/lib/db');
+  return (await prisma.courseCategory.count({ where: { id } })) > 0;
 }
 
 /** Maps Prisma/Zod errors from course writes to API responses. Returns null for unknown errors. */

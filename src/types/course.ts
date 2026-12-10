@@ -38,8 +38,13 @@ export interface CourseMetadata {
   curriculum?: WeeklyModule[];
   /** Course-specific testimonials (falls back to none). */
   testimonials?: Testimonial[];
-  /** Show the shared alumni-companies strip on the course page. */
+  /** Show the shared alumni-companies strip on the course page. On unless set to false. */
   showAlumni?: boolean;
+  /**
+   * "cohort" (default): learners pick an intake and the course has a set duration.
+   * "continuous": open all year, no cohort and no enforced duration. See src/lib/course-mode.ts.
+   */
+  enrollmentMode?: 'cohort' | 'continuous';
   /** Brochure PDF path (under /public) or absolute URL. */
   brochure?: string;
   /** Physical venue shown in the hero facts. */

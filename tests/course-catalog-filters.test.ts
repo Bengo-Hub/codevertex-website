@@ -27,6 +27,12 @@ test('every seeded course matches at least one format', () => {
   for (const c of catalog) assert.ok(facet('format').match(c).length >= 1, `${c.id}: "${c.mode}"`);
 });
 
+test('continuous courses land in "Start anytime", plus a length bucket when they have one', () => {
+  assert.deepEqual(facet('duration').match({ duration: '', continuous: true } as CatalogCourse), ['anytime']);
+  assert.deepEqual(facet('duration').match({ duration: '6 weeks', continuous: true } as CatalogCourse), ['anytime', 'medium']);
+  assert.deepEqual(facet('duration').match({ duration: '' } as CatalogCourse), []);
+});
+
 test('mixed-mode courses match several formats', () => {
   assert.deepEqual(facet('format').match({ mode: 'In-person / Online' } as CatalogCourse).sort(), ['in-person', 'online']);
 });

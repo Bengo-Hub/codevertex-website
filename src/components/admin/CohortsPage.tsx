@@ -6,6 +6,7 @@ import { AdminPageHeader } from './AdminPageHeader';
 import { StatusBadge } from './StatusBadge';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
+import { isContinuous } from '@/lib/course-mode';
 
 interface Cohort {
   id: string;
@@ -27,6 +28,7 @@ interface Course {
   name: string;
   categoryId: string;
   duration: string;
+  metadata?: unknown;
 }
 
 function parseDurationWeeks(duration: string): number | null {
@@ -180,7 +182,8 @@ export function CohortsPage() {
           className="w-full text-sm rounded-lg border border-border bg-background px-3 py-2 text-foreground"
         >
           <option value="">Select course</option>
-          {courses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          {/* Continuous courses run without cohorts; the current value stays listed when editing an old cohort. */}
+          {courses.filter((c) => !isContinuous(c.metadata) || c.id === form.courseId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </div>
       <div className="col-span-2 sm:col-span-2">

@@ -1,19 +1,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Clock, Monitor, ArrowRight } from 'lucide-react';
-import { type CourseCategory, COURSE_COVER_CREDITS, COURSE_COVER_IMAGES } from '@/config/courses';
+import { type CourseCategory, COURSE_COVER_CREDITS, courseCover } from '@/config/courses';
 import { PhotoCredit } from '@/components/site/PhotoCredit';
-import { type DbCourse } from '@/types/course';
+import { type CatalogCourse } from '@/lib/course-catalog-filters';
+import { CONTINUOUS_DURATION_LABEL } from '@/lib/course-mode';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
 
 interface Props {
-  course: DbCourse;
+  course: CatalogCourse;
   category: CourseCategory;
 }
 
 export function CourseCard({ course, category }: Props) {
-  const cover = course.coverImage ?? COURSE_COVER_IMAGES[course.id];
+  const cover = courseCover(course, category);
+  const duration = course.duration.trim() || (course.continuous ? CONTINUOUS_DURATION_LABEL : '');
 
   return (
     <Link
@@ -54,9 +56,11 @@ export function CourseCard({ course, category }: Props) {
         <h3 className="font-bold text-foreground text-base leading-snug mb-2 group-hover:text-primary transition-colors">
           {course.name}
         </h3>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-          <Clock className="h-3 w-3" /> {course.duration}
-        </div>
+        {duration && (
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
+            <Clock className="h-3 w-3" /> {duration}
+          </div>
+        )}
         <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-3">{course.description}</p>
 
         {course.stack && (

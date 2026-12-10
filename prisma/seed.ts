@@ -20,6 +20,7 @@ import { PROJECTS } from './seed/projects';
 import fs from 'node:fs';
 import path from 'node:path';
 import { seedDigitikaRbac, pushDigitikaRolesToAuthRegistry } from './seed/digitika-rbac';
+import { DEFAULT_COURSE_CATEGORIES } from '../src/config/course-categories';
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
@@ -30,6 +31,14 @@ async function main() {
   // ── Digitika admin-panel RBAC (permissions + digitika_admin/digitika_staff roles) ──
   await seedDigitikaRbac(prisma);
   await pushDigitikaRolesToAuthRegistry();
+
+  // ── Course categories ────────────────────────────────────────────────────
+  // Create-only: once a category row exists, admins own it (/admin/courses, Categories tab).
+  const createdCategories = await prisma.courseCategory.createMany({
+    data: DEFAULT_COURSE_CATEGORIES.map((c, i) => ({ ...c, sortOrder: (i + 1) * 10 })),
+    skipDuplicates: true,
+  });
+  console.log(`\n🗂️  Course categories: ${createdCategories.count} created`);
 
   // ── Courses ──────────────────────────────────────────────────────────────
   // The DB is the source of truth (edited from /admin/courses). A seed entry is written
@@ -87,6 +96,21 @@ async function main() {
       console.log(`  = Kept (admin-managed): ${course.name}`);
     }
   }
+
+  // ── One-time: alumni strip on by default (Dec 2026) ───────────────────────
+  // The admin form used to default "Show alumni companies strip" to off, so every course
+  // saved from it stored showAlumni: false without anyone choosing that. Turn it on once
+  // per course; the _alumniDefaultOn marker means a later admin "off" is never undone.
+  const allCourses = await prisma.course.findMany({ select: { id: true, metadata: true } });
+  let alumniFixed = 0;
+  for (const c of allCourses) {
+    const meta = (c.metadata ?? {}) as Record<string, unknown>;
+    if ('_alumniDefaultOn' in meta) continue;
+    const next = { ...meta, _alumniDefaultOn: 1, ...(meta.showAlumni === false ? { showAlumni: true } : {}) };
+    await prisma.course.update({ where: { id: c.id }, data: { metadata: next as Prisma.InputJsonValue } });
+    if (meta.showAlumni === false) alumniFixed++;
+  }
+  console.log(`\n🎓 Alumni strip default: turned on for ${alumniFixed} course(s)`);
 
   // ── Cohorts ───────────────────────────────────────────────────────────────
   // Create-only: once a cohort exists, admins own its dates, slots and status.

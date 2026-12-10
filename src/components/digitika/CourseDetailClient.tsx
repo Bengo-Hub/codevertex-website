@@ -9,12 +9,13 @@ import {
   Star, Briefcase, GraduationCap, Award, TrendingUp, Zap, Code2, AlertCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { type CourseCategory, ALUMNI_COMPANIES, COURSE_COVER_CREDITS } from '@/config/courses';
+import { type CourseCategory, ALUMNI_COMPANIES, COURSE_COVER_CREDITS, courseCover } from '@/config/courses';
 import { type DbCourse } from '@/types/course';
 import { formatCurrency } from '@/lib/utils';
 import { EnrollmentModal } from './EnrollmentModal';
 import { cn } from '@/lib/utils';
 import { PhotoCredit } from '@/components/site/PhotoCredit';
+import { durationLabel, isContinuous, showsAlumni } from '@/lib/course-mode';
 
 interface CohortInfo {
   id: string;
@@ -60,10 +61,13 @@ export function CourseDetailClient({ course, category }: Props) {
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [cohorts, setCohorts] = useState<CohortInfo[]>([]);
-  const [cohortsLoading, setCohortsLoading] = useState(true);
+  // A continuous course has no cohorts: learners enrol and start any time.
+  const continuous = isContinuous(meta);
+  const [cohortsLoading, setCohortsLoading] = useState(!continuous);
   const [selectedCohortId, setSelectedCohortId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (continuous) return;
     fetch(`/api/courses/${course.id}/cohorts`)
       .then((r) => r.json())
       .then((data: CohortInfo[]) => {
@@ -75,7 +79,7 @@ export function CourseDetailClient({ course, category }: Props) {
       })
       .catch(() => setCohorts([]))
       .finally(() => setCohortsLoading(false));
-  }, [course.id]);
+  }, [course.id, continuous]);
 
   const handleShare = async () => {
     const url = typeof window !== 'undefined' ? window.location.href : '';
@@ -92,10 +96,11 @@ export function CourseDetailClient({ course, category }: Props) {
   const hasCurriculum = Boolean(meta.curriculum && meta.curriculum.length > 0);
   const hasInstallments = plans.length > 0;
   const hasTestimonials = Boolean(meta.testimonials && meta.testimonials.length > 0);
-  const hasAlumni = meta.showAlumni === true;
+  const hasAlumni = showsAlumni(meta);
+  const cover = courseCover(course, category);
   const level = LEVEL_CONFIG[course.level] ?? LEVEL_CONFIG.beginner;
 
-  const hasActiveCohorts = cohorts.length > 0;
+  const hasActiveCohorts = continuous || cohorts.length > 0;
   const openCohorts = cohorts.filter((c) => c.registrationOpen);
   const enrollableCohorts = openCohorts.filter((c) => !c.isFull);
   // Cohorts exist, but registration for none of them has opened yet (all upcoming).
@@ -103,7 +108,7 @@ export function CourseDetailClient({ course, category }: Props) {
   // Registration is open for some cohort(s), but every open one is fully booked.
   const allCohortsFull = openCohorts.length > 0 && enrollableCohorts.length === 0;
   const selectedCohort = cohorts.find((c) => c.id === selectedCohortId) ?? null;
-  const canEnroll = !!selectedCohort && selectedCohort.registrationOpen && !selectedCohort.isFull;
+  const canEnroll = continuous || (!!selectedCohort && selectedCohort.registrationOpen && !selectedCohort.isFull);
   // Earliest date registration opens, for the "opens soon" message.
   const nextOpensAt = noneOpenYet
     ? cohorts
@@ -166,9 +171,9 @@ export function CourseDetailClient({ course, category }: Props) {
               {/* Meta chips */}
               <div className="flex flex-wrap gap-2 mb-6">
                 {[
-                  { icon: Clock,        label: course.duration },
+                  { icon: Clock,        label: durationLabel(course) },
                   { icon: BookOpen,     label: course.mode },
-                  ...(meta.cohortSize ? [{ icon: Users,    label: `${meta.cohortSize} slots per cohort` }] : []),
+                  ...(meta.cohortSize && !continuous ? [{ icon: Users,    label: `${meta.cohortSize} slots per cohort` }] : []),
                   ...(meta.location   ? [{ icon: MapPin,   label: meta.location }] : []),
                   ...(meta.schedule   ? [{ icon: Calendar, label: meta.schedule }] : []),
                   ...(course.audience       ? [{ icon: GraduationCap, label: course.audience }] : []),
@@ -197,18 +202,18 @@ export function CourseDetailClient({ course, category }: Props) {
             </motion.div>
 
             {/* Right: cover image card */}
-            {course.coverImage && (
+            {cover && (
               <motion.div {...fadeUp(0.15)} className="flex flex-col gap-4">
                 <div className="relative w-full rounded-2xl overflow-hidden border border-border shadow-2xl shadow-black/10 bg-card aspect-video">
                   <Image
-                    src={course.coverImage}
+                    src={cover}
                     alt={course.name}
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     priority
                   />
-                  {COURSE_COVER_CREDITS[course.coverImage] && <PhotoCredit credit={COURSE_COVER_CREDITS[course.coverImage]} />}
+                  {COURSE_COVER_CREDITS[cover] && <PhotoCredit credit={COURSE_COVER_CREDITS[cover]} />}
                 </div>
 
                 {/* Certificate badge */}
@@ -241,7 +246,7 @@ export function CourseDetailClient({ course, category }: Props) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-border">
             {[
-              { icon: Clock,     label: 'Duration',    value: course.duration },
+              { icon: Clock,     label: 'Duration',    value: durationLabel(course) },
               { icon: TrendingUp, label: 'Level',      value: level.label },
               { icon: BookOpen,  label: 'Format',      value: course.mode.split(' ')[0] },
               { icon: Zap,       label: 'Outcomes',    value: `${course.outcomes.length} skills` },
@@ -353,7 +358,9 @@ export function CourseDetailClient({ course, category }: Props) {
                 </h2>
                 <div className="space-y-3">
                   {[
-                    { icon: Users,       title: 'Instructor-led sessions', desc: `${course.duration} of live, interactive classes with experienced instructors, ${course.mode.toLowerCase()}.` },
+                    { icon: Users,       title: 'Instructor-led sessions', desc: course.duration.trim()
+                      ? `${course.duration} of live, interactive classes with experienced instructors, ${course.mode.toLowerCase()}.`
+                      : `Live, interactive classes with experienced instructors, ${course.mode.toLowerCase()}. Join any time and learn at your own pace.` },
                     { icon: Code2,       title: 'Hands-on practicals', desc: 'Every concept is applied immediately through guided lab work, real-world exercises, and project builds.' },
                     { icon: Target,      title: 'Targeted assessments', desc: 'Regular quizzes and milestone assessments keep you on track and prepare you for the final certification exam.' },
                     { icon: Award,       title: 'Certificate & portfolio', desc: 'Graduate with a Codevertex certificate and proof-of-work to show employers and clients.' },
@@ -590,7 +597,16 @@ export function CourseDetailClient({ course, category }: Props) {
                   )}
 
                   {/* Cohort selection */}
-                  {!cohortsLoading && hasActiveCohorts && (
+                  {continuous && (
+                    <div className="mb-4 p-3 rounded-xl bg-emerald-500/8 border border-emerald-500/20 flex items-start gap-2">
+                      <Calendar className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <p className="text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
+                        Open all year. Enrol today and start at a time that suits you, no intake date to wait for.
+                      </p>
+                    </div>
+                  )}
+
+                  {!continuous && !cohortsLoading && hasActiveCohorts && (
                     <div className="mb-4">
                       <p className="text-xs font-semibold text-muted-foreground mb-2">Select cohort</p>
                       <div className="space-y-2">
@@ -674,7 +690,9 @@ export function CourseDetailClient({ course, category }: Props) {
                     size="lg"
                     disabled={!canEnroll || cohortsLoading}
                   >
-                    {cohortsLoading
+                    {continuous
+                      ? 'Enroll Now'
+                      : cohortsLoading
                       ? 'Loading…'
                       : !hasActiveCohorts
                       ? 'No Open Cohorts'
