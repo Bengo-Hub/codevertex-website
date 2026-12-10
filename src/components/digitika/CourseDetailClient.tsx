@@ -100,13 +100,15 @@ export function CourseDetailClient({ course, category }: Props) {
   const cover = courseCover(course, category);
   const level = LEVEL_CONFIG[course.level] ?? LEVEL_CONFIG.beginner;
 
-  const hasActiveCohorts = continuous || cohorts.length > 0;
+  // Every cohort flag below is false for a continuous course, so none of the cohort
+  // notices ("no open cohorts", "opens soon", "fully booked") can show on it.
+  const hasActiveCohorts = !continuous && cohorts.length > 0;
   const openCohorts = cohorts.filter((c) => c.registrationOpen);
   const enrollableCohorts = openCohorts.filter((c) => !c.isFull);
   // Cohorts exist, but registration for none of them has opened yet (all upcoming).
   const noneOpenYet = hasActiveCohorts && openCohorts.length === 0;
   // Registration is open for some cohort(s), but every open one is fully booked.
-  const allCohortsFull = openCohorts.length > 0 && enrollableCohorts.length === 0;
+  const allCohortsFull = hasActiveCohorts && openCohorts.length > 0 && enrollableCohorts.length === 0;
   const selectedCohort = cohorts.find((c) => c.id === selectedCohortId) ?? null;
   const canEnroll = continuous || (!!selectedCohort && selectedCohort.registrationOpen && !selectedCohort.isFull);
   // Earliest date registration opens, for the "opens soon" message.
@@ -655,7 +657,7 @@ export function CourseDetailClient({ course, category }: Props) {
                     </div>
                   )}
 
-                  {!cohortsLoading && !hasActiveCohorts && (
+                  {!continuous && !cohortsLoading && !hasActiveCohorts && (
                     <div className="mb-4 p-3 rounded-xl bg-amber-500/8 border border-amber-500/20 flex items-start gap-2">
                       <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
