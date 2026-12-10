@@ -76,14 +76,14 @@ function CategoryModal({
   return (
     <div ref={overlayRef} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="category-modal-title" className="w-full max-w-lg bg-card rounded-2xl border border-border shadow-xl flex flex-col max-h-[90vh]">
-        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
+        <div className="shrink-0 flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
           <div>
             <h2 id="category-modal-title" className="text-base font-semibold text-foreground">{isNew ? 'New category' : 'Edit category'}</h2>
             <p className="text-xs text-muted-foreground mt-0.5">Shown as a catalog tab, a hero chip and a home page link.</p>
           </div>
           <button onClick={onClose} aria-label="Close" className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground"><X className="h-4 w-4" /></button>
         </div>
-        <div className="overflow-y-auto px-6 py-4 grid grid-cols-2 gap-4">
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 grid grid-cols-2 gap-4 content-start">
           {isNew && (
             <div className="col-span-2">
               <label className="block text-xs font-medium text-muted-foreground mb-1">Category ID (used in links, permanent)</label>
@@ -122,7 +122,7 @@ function CategoryModal({
             Visible on the website (hidden categories also hide their courses from the catalog)
           </label>
         </div>
-        <div className="flex gap-2 px-6 py-4 border-t border-border">
+        <div className="shrink-0 flex gap-2 px-6 py-4 border-t border-border">
           <button onClick={save} disabled={saving} className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50">
             {saving ? 'Saving…' : isNew ? 'Create category' : 'Save changes'}
           </button>

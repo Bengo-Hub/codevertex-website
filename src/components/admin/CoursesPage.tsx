@@ -547,7 +547,7 @@ function EditModal({
       onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}
     >
       <div className="w-full max-w-2xl bg-card rounded-2xl border border-border shadow-xl flex flex-col max-h-[90vh]">
-        <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border">
+        <div className="shrink-0 flex items-start justify-between px-6 pt-5 pb-3">
           <div>
             <h2 className="text-base font-semibold text-foreground">{isNew ? 'New Course' : 'Edit Course'}</h2>
             <p className="text-xs text-muted-foreground mt-0.5 truncate max-w-md">
@@ -559,12 +559,14 @@ function EditModal({
           </button>
         </div>
 
-        <div className="flex border-b border-border px-6 overflow-x-auto">
+        <div role="tablist" aria-label="Course sections" className="shrink-0 flex gap-1 border-b border-border px-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map((t) => (
             <button
               key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`px-4 py-2.5 text-xs font-medium whitespace-nowrap border-b-2 transition-colors -mb-px ${
+              className={`shrink-0 px-3 py-2.5 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
                 tab === t.id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -573,7 +575,7 @@ function EditModal({
           ))}
         </div>
 
-        <div className="overflow-y-auto px-6 py-4">
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5">
           {tab === 'details' && (
             <div className="grid grid-cols-2 gap-4">
               {isNew && (
@@ -740,7 +742,7 @@ function EditModal({
           )}
         </div>
 
-        <div className="flex gap-2 px-6 py-4 border-t border-border">
+        <div className="shrink-0 flex gap-2 px-6 py-4 border-t border-border">
           <button
             onClick={handleSave}
             disabled={saving}
