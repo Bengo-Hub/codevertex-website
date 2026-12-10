@@ -8,6 +8,7 @@ import { publishContactReceived } from '@/lib/events';
 import { normalisePhone } from '@/lib/phone-countries';
 import { enquiryTopicLabel } from '@/config/services';
 import { ATTRIBUTION_KEYS } from '@/lib/attribution';
+import { leadEventId } from '@/lib/conversion-id';
 
 // Phone is required: the acknowledgement goes out on WhatsApp as well as email, and the team
 // calls back on it. Numbers are stored in international form (+254712345678).
@@ -71,6 +72,8 @@ export async function POST(req: NextRequest) {
     // is a lead in MarketFlow (the CRM owns leads); a person who wrote before keeps one lead.
     const kind = classifyEnquiry({ form: data.source, service: data.service, message: data.message });
     let markSent: () => Promise<unknown>;
+    // The id MarketFlow's Conversions API uses for this lead, so the browser pixel's Lead matches it.
+    let eventId: string | undefined;
     if (kind === 'lead') {
       const { lead } = await marketflow.captureLead({
         name: data.name,
@@ -89,6 +92,7 @@ export async function POST(req: NextRequest) {
         utm_medium: data.attribution?.utm_medium,
         utm_campaign: data.attribution?.utm_campaign,
       });
+      if (lead.tenant_id) eventId = leadEventId(lead.tenant_id, lead.id);
       markSent = () => marketflow.patchLead(lead.id, { metadata: { notice_sent_at: new Date().toISOString() } });
     } else {
       const app = await prisma.application.create({
@@ -121,7 +125,7 @@ export async function POST(req: NextRequest) {
       console.error('[contact] acknowledgement not published', kind);
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, ...(eventId ? { event_id: eventId } : {}) });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: err.issues }, { status: 400 });

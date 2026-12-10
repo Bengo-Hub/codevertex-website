@@ -12,6 +12,7 @@ import { DEFAULT_OG_IMAGE, OG_LOCALE } from '@/lib/seo';
 import { GOOGLE_TAG_ID } from '@/config/analytics';
 import { Suspense } from 'react';
 import { AttributionCapture } from '@/components/layout/AttributionCapture';
+import { MetaPixel } from '@/components/analytics/MetaPixel';
 
 const display = Bricolage_Grotesque({
   variable: '--font-display',
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <VeraWidget />
         <Suspense fallback={null}>
           <AttributionCapture />
+          <MetaPixel />
         </Suspense>
       </body>
     </html>

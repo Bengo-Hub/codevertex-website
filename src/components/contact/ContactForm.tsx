@@ -81,7 +81,8 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         }),
       });
       if (res.ok) {
-        trackLead({ form: 'contact', service: data.service });
+        const answer = (await res.json().catch(() => ({}))) as { event_id?: string };
+        trackLead({ form: 'contact', service: data.service, eventId: answer.event_id });
         setSentTo(data.name.split(' ')[0]);
         reset({ countryCode: data.countryCode, service: '' });
         return;

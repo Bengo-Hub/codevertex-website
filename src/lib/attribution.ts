@@ -5,6 +5,8 @@
  * Browser only; every storage call is guarded because storage can be blocked.
  */
 
+import { trackMetaLead } from '@/lib/meta-pixel';
+
 export const ATTRIBUTION_KEYS = [
   'gclid',
   'gbraid',
@@ -65,10 +67,15 @@ export function getAttribution(): Attribution {
   return read()?.values ?? {};
 }
 
-/** Tells Google Tag Manager that an enquiry went through (trigger: custom event "generate_lead"). */
-export function trackLead(details: { form: string; service?: string }): void {
+/**
+ * Tells Google Tag Manager that an enquiry went through (trigger: custom event "generate_lead"), and
+ * the Meta pixel when the visitor allowed it. eventId is MarketFlow's id for the lead (event_id in
+ * the form's answer), so Meta counts the browser's Lead and the Conversions API's once.
+ */
+export function trackLead(details: { form: string; service?: string; eventId?: string }): void {
   if (typeof window === 'undefined') return;
   const w = window as unknown as { dataLayer?: unknown[] };
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event: 'generate_lead', lead_form: details.form, lead_service: details.service || '' });
+  trackMetaLead(details);
 }

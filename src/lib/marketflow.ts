@@ -43,6 +43,8 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 /** A lead as MarketFlow returns it (the fields the website uses). */
 export interface MFLead {
+  /** The MarketFlow tenant the lead belongs to. */
+  tenant_id?: string;
   id: string;
   email?: string | null;
   phone?: string | null;

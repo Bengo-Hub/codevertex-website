@@ -54,8 +54,8 @@ export function CookieConsentBanner() {
             <Cookie className="h-4.5 w-4.5 text-primary" />
           </div>
           <p className="text-sm text-foreground">
-            We use strictly necessary cookies to run this site, and optional analytics cookies to understand
-            how it&apos;s used. See our{' '}
+            We use strictly necessary cookies to run this site, and optional analytics and advertising cookies to understand
+            how it&apos;s used and measure our ads. See our{' '}
             <a href="/privacy-policy" className="underline underline-offset-2 hover:text-primary">
               Privacy Policy
             </a>{' '}

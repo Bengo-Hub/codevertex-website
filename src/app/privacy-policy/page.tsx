@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/privacy-policy',
 });
 
-const LAST_UPDATED = '20 August 2026';
+const LAST_UPDATED = '10 December 2026';
 
 export default function PrivacyPolicyPage() {
   return (
@@ -53,6 +53,19 @@ export default function PrivacyPolicyPage() {
             (such as payment processors and communication providers), and where required by law. These parties
             are permitted to use your data only to perform services on our behalf.
           </p>
+          <p>
+            <strong>Advertising on Meta (Facebook and Instagram):</strong> when you send us an enquiry or sign up
+            through one of our Meta ads, we tell Meta that a lead came in so it can measure our ads and show them
+            to people likely to be interested. We send your email address and phone number only as a one-way
+            code (a SHA-256 hash) that cannot be turned back into the original, together with the ad click
+            reference where there is one. If you accept optional cookies, the Meta pixel on this site also
+            records page visits and enquiries. Meta processes this under its own{' '}
+            <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">
+              privacy policy
+            </a>
+            . You can decline optional cookies at any time, and you can ask us to stop sharing your details for
+            advertising.
+          </p>
 
           <h2>Data retention &amp; security</h2>
           <p>
@@ -87,8 +100,8 @@ export default function PrivacyPolicyPage() {
           <h2>Cookies</h2>
           <p>
             We use a small number of cookies: strictly necessary cookies that keep the site and admin panel
-            working (e.g. session state), and optional analytics cookies that help us understand how the site
-            is used. On your first visit, a cookie banner lets you accept or decline the optional cookies.
+            working (e.g. session state), and optional analytics and advertising cookies (Google and the Meta
+            pixel) that help us understand how the site is used and measure our ads. On your first visit, a cookie banner lets you accept or decline the optional cookies.
             Strictly necessary cookies cannot be disabled, as the site cannot function without them. You can
             change your choice at any time via the &ldquo;Cookie settings&rdquo; link in the site footer.
           </p>
