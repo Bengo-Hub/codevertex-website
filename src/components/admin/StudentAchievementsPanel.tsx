@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Award, BadgeCheck, ClipboardCheck, GraduationCap, Loader2, Trash2 } from 'lucide-react';
+import { Award, BadgeCheck, ClipboardCheck, ExternalLink, GraduationCap, Loader2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 import { Button } from '@/components/ui/button';
@@ -119,9 +119,20 @@ export function StudentAchievementsPanel({
           <ul className="space-y-1.5">
             {live.map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-2 text-sm">
-                <a href={`/badges/${a.verifyToken}`} target="_blank" rel="noreferrer" className="min-w-0 truncate hover:underline">
-                  <span aria-hidden>{a.emoji ?? '🏅'}</span> {a.name}
+                <a href={`/badges/${a.verifyToken}`} target="_blank" rel="noreferrer" className="min-w-0 truncate group" title="Open the public badge page">
+                  <span aria-hidden>{a.emoji ?? '🏅'}</span>{' '}
+                  <span className="text-primary group-hover:underline">{a.name}</span>
                   <span className="text-xs text-muted-foreground"> · {a.kind} · {fmt(a.issuedAt)}{a.notifiedAt ? ' · notified' : ''}</span>
+                </a>
+                <span className="flex shrink-0 items-center gap-1">
+                <a
+                  href={`/badges/${a.verifyToken}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Open the public badge page (verify, LinkedIn, share)"
+                  className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs text-primary hover:bg-primary/10"
+                >
+                  <ExternalLink className="h-3 w-3" /> Open
                 </a>
                 <button
                   title="Revoke"
@@ -134,6 +145,7 @@ export function StudentAchievementsPanel({
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
+                </span>
               </li>
             ))}
           </ul>
