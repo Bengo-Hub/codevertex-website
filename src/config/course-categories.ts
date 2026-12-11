@@ -24,7 +24,7 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     id: 'kids',
     name: 'Digitika Kids & Teens',
     tagline: 'Ages 6-16 | CBC-aligned',
-    description: 'Hands-on, project-based tech programmes for young learners: digital creativity, coding, game design, robotics and safe, age-appropriate AI. Built around the KICD coding and digital literacy strands.',
+    description: 'Hands-on, project-based tech programmes for young learners: digital creativity, coding, game design, robotics and safe, age-appropriate AI. Builds the CBC core competencies of digital literacy, critical thinking and creativity, and leads into Junior School Computer Science.',
     color: '#EC4899',
     coverImage: '/images/courses/kids-scratch.jpg',
   },

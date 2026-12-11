@@ -49,8 +49,12 @@
   signatory, or add it to the sealed website secret as `DIGITIKA_CERT_SIGNATURE_PNG_B64`.
 - [ ] Clara's certificate PDF was first downloaded with the wrong verify link; downloading it again
   gives the corrected one.
-- [ ] Check the CBC wording in the Scratch content against the current KICD Grade 4 to 6 designs; the
-  KICD PDFs could not be opened, so only topic areas are named.
-- [ ] Turn Level 3 on when its first cohort is ready (Courses, edit, Active).
+- [x] CBC wording checked against the KICD 2024 rationalised Science & Technology designs (Grades 4
+  and 6) and the Grade 7 Computer Science design (2021). Upper Primary Science & Technology has no
+  coding sub-strand, so the Scratch content now tags those sessions as computational thinking and the
+  CBC core competencies (digital literacy, critical thinking, creativity); Level 2 and 3 tags cite
+  Grade 7 Computer Science Strand 4.0 Computer Programming, which does name Scratch. The live Level 1
+  description and Kids category no longer claim a "KICD coding strand".
+- [x] Level 3, Scratch Game Designer, switched on (11 Dec 2026): continuous enrolment, KES 8,000.
 - [ ] Badge images: every badge now gets a generated medallion; a designed image can still be set per
   badge (`imageUrl`) if I want artwork for the level badges.

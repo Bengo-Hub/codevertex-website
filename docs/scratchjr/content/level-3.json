@@ -135,7 +135,7 @@
       "title": "Session 3.1: Lists: The Sokoni Shopping List",
       "description": "A variable holds one thing; a list holds many. Build a market shopping list you can add to, check and tick off.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
         "Mathematics (Upper Primary): data handling, collecting and organising data",
         "Mathematics (Upper Primary): money in Kenya shillings",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -260,7 +260,7 @@
       "title": "Session 3.2: Lists in Games: Kiswahili Flashcards",
       "description": "Use two matching lists and a counter variable to loop through data. Build a Kiswahili and English flashcard game that remembers your mistakes.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
         "Kiswahili and English: vocabulary building",
         "Mathematics (Upper Primary): data handling, tables",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -385,8 +385,8 @@
       "title": "Session 3.3: My Blocks: Build Your Own Blocks",
       "description": "Make your own blocks with inputs to keep code short and clear. Build a pattern factory that draws Kenyan flag stripes and beadwork patterns.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
         "Creative Arts (Upper Primary): pattern making, colour and design",
         "Mathematics (Upper Primary): geometry, angles and shapes",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -511,9 +511,9 @@
       "title": "Session 3.4: Gravity and Jumping: Impala Leap",
       "description": "Make sprites fall and jump like real objects using a speed variable and gravity. Build Impala Leap, a runner game set in the Kisumu Impala Sanctuary.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
         "Science & Technology (Upper Primary): force and energy, pushes, pulls and falling objects",
-        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Computational thinking: coding basics",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
       ],
       "badge": {
@@ -636,8 +636,8 @@
       "title": "Session 3.5: Platformer Part 1: Mount Kenya Climb",
       "description": "Build the engine of a platform game: running, jumping, landing on platforms and bumping into walls, all organised with My Blocks.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
         "Science & Technology (Upper Primary): force and energy",
         "Social Studies (Upper Primary): physical features of Kenya",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -762,8 +762,8 @@
       "title": "Session 3.6: Platformer Part 2: Levels, Coins and Hazards",
       "description": "Turn the engine into a real game: several levels in one Level sprite, coins placed from lists, hazards, checkpoints and a reset block.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
         "Mathematics (Upper Primary): coordinates and position on a grid",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
       ],
@@ -887,7 +887,7 @@
       "title": "Session 3.7: Space Games: Taifa Space Patrol",
       "description": "Steer a spaceship with rotation and thrust, wrap around the screen edges, and fire clone lasers in any direction. Inspired by Kenya's own satellite, Taifa-1.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
         "Science & Technology (Upper Primary): force and energy, movement",
         "Mathematics (Upper Primary): angles and direction",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -1012,8 +1012,8 @@
       "title": "Session 3.8: Pro Polish: High Score Tables and Talking Games",
       "description": "Make games feel finished: a top 5 high score table built with a list, a talking announcer with the Text to Speech extension, and game feel effects.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
         "Mathematics (Upper Primary): ordering and comparing numbers",
         "CBC core competency: digital literacy",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
@@ -1148,8 +1148,8 @@
       "title": "Session 3.9: A First Look at Python",
       "description": "Meet Python, a text programming language used by real programmers. Compare Scratch scripts with the same Python programs and write your first Python code in a web browser.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
         "Grade 7 Computer Science: moving from visual programming towards text-based programming",
         "CBC core competency: digital literacy"
       ],
@@ -1283,10 +1283,10 @@
       "title": "Session 3.10: Level 3 Showcase",
       "description": "Plan, build, polish and present your own Level 3 game. Earn the Scratch Game Designer badge and your Level 3 certificate.",
       "cbc": [
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.5 Online Safety Concepts",
-        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.6 Online Identity Safety",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 2.0 Computer and Society, Sub-strand 2.5 Online Safety Concepts",
+        "Grade 7 Computer Science (KICD design, 2021), Strand 2.0 Computer and Society, Sub-strand 2.6 Online Identity Safety",
         "CBC core competencies: communication and collaboration, self-efficacy",
         "CBC core competencies: creativity and imagination, critical thinking and problem solving"
       ],
