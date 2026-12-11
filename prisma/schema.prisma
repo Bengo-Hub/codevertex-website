@@ -709,3 +709,19 @@ model ProjectPhoto {
   @@index([eventId, sortOrder])
   @@map("project_photos")
 }
+
+// ---------------------------------------------------------------------------
+// Site settings an admin can change without a deploy, one row per key. `value` holds the
+// fields; `data` holds an optional binary (e.g. the certificate signature image).
+// Keys in use: "certificate.signatory" (src/lib/certificate-signatory.ts).
+// ---------------------------------------------------------------------------
+model SiteSetting {
+  key       String   @id
+  value     Json     @default("{}")
+  data      Bytes?
+  mimeType  String?  @map("mime_type")
+  updatedBy String?  @map("updated_by")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}

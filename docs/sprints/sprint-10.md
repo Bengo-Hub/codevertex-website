@@ -43,8 +43,10 @@
 ## Open items
 - [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility (submitted 11 Dec 2026, pending). Once it shows APPROVED, drop its
   entry in notifications-api `superseded.go`.
-- [ ] Certificate signatory: set `DIGITIKA_CERT_SIGNATORY_NAME` (and the title if not Director) in
-  the website deploy config. Until then the certificate shows the title alone.
+- [x] Certificate signatory configurable on the admin Certificates page (name, title, signature, sample
+  preview), defaulting to Bill Robinson, Director, Codevertex Africa Limited.
+- [ ] Upload Bill's signature PNG (private docs repo, `signatures/`) on Certificates, Certificate
+  signatory, or add it to the sealed website secret as `DIGITIKA_CERT_SIGNATURE_PNG_B64`.
 - [ ] Clara's certificate PDF was first downloaded with the wrong verify link; downloading it again
   gives the corrected one.
 - [ ] Check the CBC wording in the Scratch content against the current KICD Grade 4 to 6 designs; the

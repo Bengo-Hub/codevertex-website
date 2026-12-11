@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Search, ShieldOff, ShieldCheck, ExternalLink, Award } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
+import { CertificateSignatoryCard } from './CertificateSignatoryCard';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 
@@ -60,6 +61,8 @@ export function CertificatesPage() {
         title="Certificates"
         description="Every certificate issued to a Digitika graduate — search, verify, or revoke."
       />
+
+      <CertificateSignatoryCard />
 
       <div className="flex items-center gap-3 mb-4">
         <div className="relative flex-1 max-w-sm">

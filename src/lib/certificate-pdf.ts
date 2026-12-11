@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { degrees, PDFDocument, PDFFont, PDFPage, StandardFonts, rgb, type RGB } from 'pdf-lib';
+import { getSignatory } from '@/lib/certificate-signatory';
 
 // The Digitika certificate, laid out like the certificates learners already know from Udacity and
 // similar schools: a framed page, the academy logo at the top, a "verified" seal, the course as the
@@ -21,14 +22,6 @@ const PLUM = rgb(0.608, 0.173, 0.42);
 const GOLD = rgb(0.784, 0.588, 0.243);
 const INK = rgb(0.122, 0.102, 0.141);
 const MUTED = rgb(0.42, 0.4, 0.45);
-
-// Signatory: platform settings by environment, never hard-coded names.
-function signatory() {
-  return {
-    name: process.env.DIGITIKA_CERT_SIGNATORY_NAME?.trim() || '',
-    title: process.env.DIGITIKA_CERT_SIGNATORY_TITLE?.trim() || 'Director, Digitika Academy',
-  };
-}
 
 let logoCache: { full: Uint8Array; mark: Uint8Array } | null = null;
 async function logos() {
@@ -142,9 +135,21 @@ export async function renderCertificatePdf(data: CertificateData): Promise<Uint8
   centered(page, data.studentName, height - 355, serifBold, nameSize, INK, cx);
   page.drawLine({ start: { x: cx - 230, y: height - 370 }, end: { x: cx + 230, y: height - 370 }, thickness: 0.7, color: MUTED, opacity: 0.6 });
 
-  // Signatory at the bottom left: a line, the name and the title. No signature image is printed.
-  const sig = signatory();
+  // Signatory at the bottom left: the signature image (if configured) sitting on a line, then the
+  // name and the title.
+  const sig = await getSignatory();
   const leftX = 170;
+  const sigPng = sig.signaturePng;
+  if (sigPng) {
+    try {
+      const img = await doc.embedPng(sigPng);
+      const h = 46;
+      const w = Math.min((img.width / img.height) * h, 200);
+      page.drawImage(img, { x: leftX - w / 2, y: 130, width: w, height: (img.height / img.width) * w });
+    } catch (err) {
+      console.warn('[certificate-pdf] signature image unreadable:', err instanceof Error ? err.message : err);
+    }
+  }
   page.drawLine({ start: { x: leftX - 110, y: 128 }, end: { x: leftX + 110, y: 128 }, thickness: 0.7, color: MUTED });
   if (sig.name) centered(page, spaced(sig.name), 110, sansBold, 10, PLUM, leftX);
   centered(page, sig.title, sig.name ? 94 : 110, sans, 10, INK, leftX);
