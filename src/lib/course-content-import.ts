@@ -147,7 +147,7 @@ export async function importCourseContent(courseId: string, doc: ContentImport, 
           sessionBadges.push({
             ...m.badge,
             description: m.badge.description ?? '',
-            criteria: m.badge.criteria ?? (quizLesson ? `Pass the ${m.title} quiz.` : `Complete ${m.title}.`),
+            criteria: m.badge.criteria || (quizLesson ? `Pass the ${m.title} quiz.` : `Complete ${m.title}.`),
             kind: 'session',
             ...(quizLesson ? { lessonId: quizLesson.id } : {}),
           });
@@ -159,7 +159,7 @@ export async function importCourseContent(courseId: string, doc: ContentImport, 
         extra.push({
           ...doc.showcaseBadge,
           description: doc.showcaseBadge.description ?? '',
-          criteria: doc.showcaseBadge.criteria ?? 'Plan, build and present an own project at the showcase.',
+          criteria: doc.showcaseBadge.criteria || 'Plan, build and present an own project at the showcase.',
           kind: 'project',
         });
       }
@@ -167,7 +167,7 @@ export async function importCourseContent(courseId: string, doc: ContentImport, 
         ? {
             ...doc.levelBadge,
             description: doc.levelBadge.description ?? '',
-            criteria: doc.levelBadge.criteria ?? 'Complete every lesson of the level.',
+            criteria: doc.levelBadge.criteria || 'Complete every lesson of the level.',
             kind: 'level',
           }
         : null;
