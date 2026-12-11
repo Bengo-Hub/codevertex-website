@@ -73,6 +73,27 @@ export function InstallmentsPage() {
     load();
   }
 
+  // For a payment made online that treasury holds but the enrollment never received. Books
+  // nothing new in treasury, and applying the same payment twice is refused.
+  async function applyTreasuryPayment(enrollmentId: string, name: string, currency: string) {
+    const intentId = window.prompt(
+      `Apply an online payment for ${name}.\nPaste the treasury payment id (Treasury, Payments, the payment's ID).`,
+    )?.trim();
+    if (!intentId) return;
+    const id = toast.loading('Checking the payment in treasury…');
+    const res = await authedFetch(`/api/admin/enrollments/${enrollmentId}/reconcile`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ intentId }),
+    });
+    toast.dismiss(id);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) toast.error(body.error ?? 'Could not apply the payment');
+    else if (body.alreadyApplied) toast.info('That payment was already applied');
+    else toast.success(`Payment applied. Balance ${formatCurrency(body.remainingBalance, currency)}`);
+    load();
+  }
+
   function daysUntil(dateStr: string): number {
     return Math.ceil((new Date(dateStr).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
   }
@@ -162,6 +183,14 @@ export function InstallmentsPage() {
           >
             <Landmark className="h-3 w-3" />
             Record payment
+          </button>
+          <button
+            onClick={() => applyTreasuryPayment(row.enrollmentId, row.enrollment.fullName, row.currency)}
+            title="The learner paid online but this still shows unpaid: apply the payment treasury already holds"
+            className="flex items-center gap-1 text-xs px-2 py-1 rounded border border-border hover:bg-muted transition-colors"
+          >
+            <RefreshCw className="h-3 w-3" />
+            Apply online payment
           </button>
           <button
             onClick={() => sendReminder(row.id)}

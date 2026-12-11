@@ -40,13 +40,22 @@
   issuer needs a paid organisation). Our pages give the same verify link, OB 3.0 JSON and LinkedIn
   button. Worth revisiting for ICDL and CCNA.
 
+- [x] Online payments stopped reaching enrollments (11 Dec 2026). Two faults: the treasury
+  subscriber could not reattach to its NATS consumer ("consumer already exists" after the consumer
+  gained an inactive_threshold), and its idempotency claim was committed before the payment, so a
+  failed payment was acked as a duplicate and lost. Fixed (consumer reused as it stands; claim on the
+  treasury intent id inside the payment transaction), with an "Apply online payment" reconcile action
+  on Installments. Brendah Chebet's KES 12,000 (M-Pesa ULB025LSFG) applied through it.
+- [x] Certificate signature: Bill Robinson's signature sealed into the website secret
+  (`DIGITIKA_CERT_SIGNATURE_PNG_B64`, devops-k8s 3aefb4723); it can still be replaced on Certificates.
+
 ## Open items
+- [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on
+  every restart. Worth adding (Loki or similar) so a missed payment can be traced after the fact.
 - [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility (submitted 11 Dec 2026, pending). Once it shows APPROVED, drop its
   entry in notifications-api `superseded.go`.
 - [x] Certificate signatory configurable on the admin Certificates page (name, title, signature, sample
   preview), defaulting to Bill Robinson, Director, Codevertex Africa Limited.
-- [ ] Upload Bill's signature PNG (private docs repo, `signatures/`) on Certificates, Certificate
-  signatory, or add it to the sealed website secret as `DIGITIKA_CERT_SIGNATURE_PNG_B64`.
 - [ ] Clara's certificate PDF was first downloaded with the wrong verify link; downloading it again
   gives the corrected one.
 - [x] CBC wording checked against the KICD 2024 rationalised Science & Technology designs (Grades 4

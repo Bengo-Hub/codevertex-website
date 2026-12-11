@@ -59,6 +59,25 @@ by notifications-api's `digitika_consumer` to send the payment receipt email).
 envelope's `id` is the reliable dedup key; see
 [docs.codevertexafrica.com/platform-standards/idempotency-and-outbox](https://docs.codevertexafrica.com/platform-standards/idempotency-and-outbox).
 
+**Idempotency since Dec 2026:** the claim is keyed on the treasury intent id
+(`treasury-intent:<id>`) and written inside the same transaction as the payment
+(`applyEnrollmentPayment`, option `claim`). It used to be committed first, on its own, so a payment
+that then failed was acked as a "duplicate" on redelivery and lost (Brendah Chebet's KES 12,000,
+11 Dec 2026). Claims written before the change are keyed on the event id and still count as seen.
+
+**Attaching to the consumer:** `ensureDurableConsumer` (`src/lib/nats-consumer.ts`) reuses the
+durable consumer as it stands and creates it only when it is missing. Calling `consumers.add()` on
+every start failed with "consumer already exists" once the stored consumer gained a server-side
+`inactive_threshold`, and the subscriber retried every 10 seconds without ever consuming. If the
+pod logs repeat "[treasury-subscriber] connect failed", payments are not being applied.
+
+**A payment that never arrived:** Installments, "Apply online payment" (`POST
+/api/admin/enrollments/{id}/reconcile` with the treasury intent id, `installments.manage`) reads
+the intent from treasury, checks it succeeded, belongs to this enrollment and is in its currency,
+and applies it under the same idempotency key. Nothing is booked in treasury, so it is the right
+tool when the learner paid online; "Record payment" is only for money received outside the
+website, as it books a new payment in treasury.
+
 There is no `/api/webhooks/treasury` HTTP route — an earlier version of this integration assumed
 one, but treasury never called it, and the working payment-confirmation path is the NATS
 subscriber described above.

@@ -4,8 +4,9 @@
 // Stream: treasury  Subject: treasury.payment.succeeded  Consumer: codevertex-website-treasury
 
 import { prisma } from './db';
+import { ensureDurableConsumer } from './nats-consumer';
 import { provisionEnrollmentAccounts } from './portal-accounts';
-import { applyEnrollmentPayment, publishPaymentReceipt, PaymentRejected } from './enrollment-payments';
+import { applyEnrollmentPayment, DuplicatePayment, publishPaymentReceipt, PaymentRejected, treasuryIntentKey } from './enrollment-payments';
 
 interface TreasuryEventEnvelope {
   id: string;
@@ -23,6 +24,7 @@ interface TreasuryEventEnvelope {
     status?: string;
     provider?: string;
     provider_reference?: string;
+    intent_id?: string;
   };
   timestamp: string;
   version?: string;
@@ -53,21 +55,13 @@ export async function startTreasuryEventSubscriber(): Promise<void> {
       const jsm = await nc.jetstreamManager();
       const js = nc.jetstream();
 
-      // Ensure durable consumer exists (upsert — idempotent)
-      try {
-        await jsm.consumers.add('treasury', {
-          durable_name: 'codevertex-website-treasury',
-          filter_subject: 'treasury.payment.succeeded',
-          ack_policy: AckPolicy.Explicit,
-          deliver_policy: DeliverPolicy.New,
-        });
-      } catch (err: unknown) {
-        // Consumer already exists — that's fine
-        const msg = err instanceof Error ? err.message : String(err);
-        if (!msg.includes('consumer name already in use') && !msg.includes('existing consumer')) {
-          throw err;
-        }
-      }
+      // Reuse the durable consumer as it is, or create it when missing (src/lib/nats-consumer.ts).
+      await ensureDurableConsumer(jsm.consumers, 'treasury', {
+        durable_name: 'codevertex-website-treasury',
+        filter_subject: 'treasury.payment.succeeded',
+        ack_policy: AckPolicy.Explicit,
+        deliver_policy: DeliverPolicy.New,
+      });
 
       const consumer = await js.consumers.get('treasury', 'codevertex-website-treasury');
       const messages = await consumer.consume();
@@ -101,7 +95,7 @@ export async function startTreasuryEventSubscriber(): Promise<void> {
             const enrollmentId = BigInt(match[1]);
             const paidAmount = amount ? parseFloat(amount) : 0;
 
-            await updateEnrollmentPayment(enrollmentId, paidAmount, provider_reference ?? null, event.id);
+            await updateEnrollmentPayment(enrollmentId, paidAmount, provider_reference ?? null, event.id, event.payload.intent_id ?? event.aggregate_id ?? null);
             msg.ack();
           } catch (err) {
             console.error('[treasury-subscriber] error processing message:', err);
@@ -133,20 +127,20 @@ async function updateEnrollmentPayment(
   paidAmount: number,
   paymentRef: string | null,
   eventId: string,
+  intentId: string | null,
 ): Promise<void> {
-  // Idempotency claim per platform-standards/idempotency-and-outbox: dedup on the
-  // event envelope's own id, not on enrollment/installment state. The previous
-  // "paymentStatus === 'succeeded' && some installment paid" check correctly caught a
-  // *redelivery* of the same message, but also incorrectly swallowed a genuinely new,
-  // later payment on a multi-installment enrollment (e.g. installment #2's real payment
-  // arriving after #1 already flipped paymentStatus to 'succeeded') — silently dropping
-  // a real payment with no receipt, no event, no error.
-  try {
-    await prisma.processedWebhookEvent.create({ data: { eventKey: eventId, source: 'treasury-nats' } });
-  } catch {
-    console.log(`[treasury-subscriber] duplicate delivery ignored: ${eventId}`);
-    return;
-  }
+  // Idempotency per platform-standards/idempotency-and-outbox: keyed on the payment itself
+  // (the treasury intent, shared with the admin reconcile action), never on enrollment state,
+  // which would swallow a genuine later installment. The claim is written in the same
+  // transaction as the payment (applyEnrollmentPayment). It used to be committed first, on its
+  // own: when the payment then failed, the redelivery found the claim and was acked as a
+  // "duplicate", losing the payment (Brendah Chebet, 11 Dec 2026). Older claims were keyed on
+  // the event id, which still counts as seen.
+  const claim = {
+    key: treasuryIntentKey(intentId ?? eventId),
+    source: 'treasury-nats',
+    alsoSeen: [eventId],
+  };
 
   const enrollment = await prisma.enrollment.findUnique({
     where: { id: enrollmentId },
@@ -162,8 +156,12 @@ async function updateEnrollmentPayment(
   const received = Math.round(paidAmount > 0 ? paidAmount : (enrollment.installments[0]?.amount ?? enrollment.amount));
   let applied;
   try {
-    applied = await applyEnrollmentPayment(enrollmentId, received, { paymentRef });
+    applied = await applyEnrollmentPayment(enrollmentId, received, { paymentRef, claim });
   } catch (err) {
+    if (err instanceof DuplicatePayment) {
+      console.log(`[treasury-subscriber] duplicate delivery ignored: ${err.key}`);
+      return;
+    }
     if (err instanceof PaymentRejected) {
       console.warn(`[treasury-subscriber] enrollment ${enrollmentId}: ${err.message} (ref=${paymentRef})`);
       return;

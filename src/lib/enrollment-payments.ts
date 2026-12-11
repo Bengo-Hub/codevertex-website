@@ -37,6 +37,18 @@ export interface AppliedPayment {
 
 export class PaymentRejected extends Error {}
 
+/** The payment was already applied (its idempotency key is recorded). */
+export class DuplicatePayment extends Error {
+  constructor(readonly key: string) {
+    super(`payment ${key} was already applied`);
+  }
+}
+
+/** Idempotency key for a treasury payment, shared by the NATS subscriber and the reconcile action. */
+export function treasuryIntentKey(intentId: string): string {
+  return `treasury-intent:${intentId}`;
+}
+
 /**
  * Records `amount` against the enrollment and re-spreads the balance. Runs in one transaction
  * so a concurrent payment can never see half an update. `maxAmount` lets a caller refuse more
@@ -45,12 +57,28 @@ export class PaymentRejected extends Error {}
 export async function applyEnrollmentPayment(
   enrollmentId: bigint,
   amount: number,
-  opts: { paymentRef?: string | null; paidAt?: Date; rejectOverpayment?: boolean } = {},
+  opts: {
+    paymentRef?: string | null;
+    paidAt?: Date;
+    rejectOverpayment?: boolean;
+    /**
+     * Idempotency claim, written in the same transaction as the payment: `key` is recorded in
+     * processed_webhook_events and `alsoSeen` lists older keys that count as already applied.
+     * A failure rolls the claim back with the payment, so a retry really retries.
+     */
+    claim?: { key: string; source: string; alsoSeen?: string[] };
+  } = {},
 ): Promise<AppliedPayment> {
   if (!Number.isInteger(amount) || amount <= 0) throw new PaymentRejected('Enter a whole amount above zero.');
   const paidAt = opts.paidAt ?? new Date();
 
   return prisma.$transaction(async (tx) => {
+    if (opts.claim) {
+      const keys = [opts.claim.key, ...(opts.claim.alsoSeen ?? [])];
+      const seen = await tx.processedWebhookEvent.findFirst({ where: { eventKey: { in: keys } }, select: { eventKey: true } });
+      if (seen) throw new DuplicatePayment(seen.eventKey);
+      await tx.processedWebhookEvent.create({ data: { eventKey: opts.claim.key, source: opts.claim.source } });
+    }
     // Row lock: two payments for one enrollment are applied one after the other.
     await tx.$executeRaw`SELECT id FROM enrollments WHERE id = ${enrollmentId} FOR UPDATE`;
     const enrollment = await tx.enrollment.findUnique({

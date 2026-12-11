@@ -7,6 +7,7 @@
 // Consumer: codevertex-website-auth-user-deleted
 
 import { prisma } from './db';
+import { ensureDurableConsumer } from './nats-consumer';
 
 interface AuthUserDeletedEnvelope {
   id: string;
@@ -48,19 +49,13 @@ export async function startAuthUserDeletedSubscriber(): Promise<void> {
       const jsm = await nc.jetstreamManager();
       const js = nc.jetstream();
 
-      try {
-        await jsm.consumers.add('auth', {
-          durable_name: 'codevertex-website-auth-user-deleted',
-          filter_subject: 'auth.user.deleted',
-          ack_policy: AckPolicy.Explicit,
-          deliver_policy: DeliverPolicy.New,
-        });
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        if (!msg.includes('consumer name already in use') && !msg.includes('existing consumer')) {
-          throw err;
-        }
-      }
+      // Reuse the durable consumer as it is, or create it when missing (src/lib/nats-consumer.ts).
+      await ensureDurableConsumer(jsm.consumers, 'auth', {
+        durable_name: 'codevertex-website-auth-user-deleted',
+        filter_subject: 'auth.user.deleted',
+        ack_policy: AckPolicy.Explicit,
+        deliver_policy: DeliverPolicy.New,
+      });
 
       const consumer = await js.consumers.get('auth', 'codevertex-website-auth-user-deleted');
       const messages = await consumer.consume();
