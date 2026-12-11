@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { Fragment, useEffect, useState, useCallback } from 'react';
+import { StudentAchievementsPanel } from './StudentAchievementsPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Megaphone, MessagesSquare, GraduationCap, Plus, Trash2, Pin, PinOff,
-  Send, CheckCircle2, Loader2, Users,
+  Send, CheckCircle2, Loader2, Users, Award,
 } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { authedFetch } from '@/lib/auth/authed-fetch';
@@ -372,9 +373,10 @@ function QaTab({ courseId }: { courseId: string }) {
 function GradesTab({ courseId }: { courseId: string }) {
   const [roster, setRoster] = useState<RosterRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (quiet = false) => {
+    if (!quiet) setLoading(true);
     const res = await authedFetch(`/api/admin/courses/${courseId}/grades`);
     if (res.ok) setRoster((await res.json()).roster);
     setLoading(false);
@@ -401,11 +403,13 @@ function GradesTab({ courseId }: { courseId: string }) {
               <th className="text-left font-bold text-xs uppercase tracking-wider text-muted-foreground px-4 py-3">Student</th>
               <th className="text-left font-bold text-xs uppercase tracking-wider text-muted-foreground px-4 py-3">Progress</th>
               <th className="text-left font-bold text-xs uppercase tracking-wider text-muted-foreground px-4 py-3">Quiz scores</th>
+              <th className="px-4 py-3" />
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {roster.map((r) => (
-              <tr key={r.studentId} className="hover:bg-muted/20 transition-colors">
+              <Fragment key={r.studentId}>
+              <tr className="hover:bg-muted/20 transition-colors">
                 <td className="px-4 py-3.5">
                   <p className="font-semibold text-foreground">{r.fullName}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">{r.email} · {r.studentId}</p>
@@ -445,13 +449,26 @@ function GradesTab({ courseId }: { courseId: string }) {
                     </div>
                   )}
                 </td>
+                <td className="px-4 py-3.5 text-right">
+                  <Button size="sm" variant={openId === r.studentId ? 'default' : 'outline'} onClick={() => setOpenId(openId === r.studentId ? null : r.studentId)}>
+                    <Award className="h-3.5 w-3.5 mr-1" /> Achievements
+                  </Button>
+                </td>
               </tr>
+              {openId === r.studentId && (
+                <tr>
+                  <td colSpan={4} className="p-0">
+                    <StudentAchievementsPanel studentId={r.studentId} courseId={courseId} progressPct={r.progressPct} onChanged={() => load(true)} />
+                  </td>
+                </tr>
+              )}
+              </Fragment>
             ))}
           </tbody>
         </table>
       </div>
       <p className="text-xs text-muted-foreground px-4 py-3 bg-muted/20 border-t border-border">
-        To manually credit or reopen a specific lesson for a student, use the override endpoint from the student&apos;s record, or ask engineering to wire a per-lesson control here if this becomes a frequent need.
+        Achievements records paper tests and projects, awards badges and completes a level. Milestone badges and certificates notify the learner and guardian when saved.
       </p>
     </div>
   );
