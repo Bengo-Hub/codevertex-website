@@ -6,6 +6,7 @@ import { LifeAtDigitika } from '@/components/digitika/LifeAtDigitika';
 import { TestimonialsSection } from '@/components/digitika/TestimonialsSection';
 import { CourseCatalog } from '@/components/digitika/CourseCatalog';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
 import { getCourseCategories, hiddenCategoryIds } from '@/lib/course-categories';
 
 // Render at request time so the catalog reads courses from the DB on the running
@@ -23,7 +24,11 @@ export const metadata: Metadata = pageMetadata({
 async function countsByCategory(): Promise<Map<string, number> | null> {
   try {
     const [rows, hidden] = await Promise.all([
-      prisma.course.groupBy({ by: ['categoryId'], where: { isActive: true }, _count: { _all: true } }),
+      cached(
+        'courses:counts',
+        () => prisma.course.groupBy({ by: ['categoryId'], where: { isActive: true }, _count: { _all: true } }),
+        { ttlMs: 2 * 60_000 },
+      ),
       hiddenCategoryIds(),
     ]);
     return new Map(rows.filter((r) => !hidden.has(r.categoryId)).map((r) => [r.categoryId, r._count._all]));

@@ -5,15 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/site/Reveal';
 import { CountUp } from '@/components/site/CountUp';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
 import { getCourseCategories } from '@/lib/course-categories';
 
 async function activeCourseCounts(): Promise<Map<string, number>> {
   try {
-    const rows = await prisma.course.groupBy({
-      by: ['categoryId'],
-      where: { isActive: true },
-      _count: { _all: true },
-    });
+    const rows = await cached('courses:counts', () => prisma.course.groupBy({ by: ['categoryId'], where: { isActive: true }, _count: { _all: true } }), { ttlMs: 2 * 60_000 });
     return new Map(rows.map((r) => [r.categoryId, r._count._all]));
   } catch {
     // DB unreachable (e.g. at build time): render the categories without counts.

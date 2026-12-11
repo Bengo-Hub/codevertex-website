@@ -91,6 +91,7 @@ export async function awardBadge(student: StudentContacts, course: CourseRef, de
       badgeEmoji: def.emoji ?? '',
       badgeDescription: def.description ?? '',
       badgeLink: badgeLink(award.verifyToken),
+      badgeIssuedOn: award.issuedAt.toISOString().slice(0, 10),
       badgePath: `badges/${award.verifyToken}`,
     })
       .then(() => prisma.badgeAward.update({ where: { id: award.id }, data: { notifiedAt: new Date() } }))

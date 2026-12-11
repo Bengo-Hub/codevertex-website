@@ -162,6 +162,8 @@ export interface DigitikaBadgeEvent extends NoticePeople {
   badgeEmoji: string;
   badgeDescription: string;
   badgeLink: string;
+  /** YYYY-MM-DD; the WhatsApp notice states the date. */
+  badgeIssuedOn: string;
   /** Path after the site root, for the WhatsApp URL button (badges/<token>). */
   badgePath: string;
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
@@ -35,6 +36,7 @@ export async function DELETE(
 
   // eventId in the filter stops an id from one event deleting a photo of another.
   const { count } = await prisma.projectPhoto.deleteMany({ where: { id: BigInt(photoId), eventId: BigInt(id) } });
+  invalidateCache('projects:');
   if (count === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

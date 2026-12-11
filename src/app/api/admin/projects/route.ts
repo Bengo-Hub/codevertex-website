@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { photoSelect, serializeEvent } from '@/lib/projects';
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
       data,
       include: { photos: { select: photoSelect } },
     });
+    invalidateCache('projects:');
     return NextResponse.json(serializeEvent(event), { status: 201 });
   } catch (err) {
     if (err instanceof z.ZodError) {

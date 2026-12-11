@@ -2,6 +2,7 @@
 // Power Suite customers, not marketing copy. Never called from the browser.
 
 import sharp from 'sharp';
+import { cached } from '@/lib/server-cache';
 
 const AUTH_API_URL = process.env.NEXT_PUBLIC_AUTH_SERVICE_URL || 'https://sso.codevertexafrica.com';
 
@@ -74,37 +75,45 @@ export interface Showcase {
 // branding yet, so it is left out there, but it still counts towards the live total.
 export async function fetchShowcaseTenants(): Promise<Showcase> {
   try {
-    // The raw listing can exceed Next's 2MB data-cache limit once inline logos are
-    // included, so this fetch is deliberately never cached at the fetch level — the
-    // page itself still revalidates hourly (see `revalidate` export on the homepage).
-    const res = await fetch(`${AUTH_API_URL}/api/v1/tenants/marketplace?limit=100`, { cache: 'no-store' });
-    if (!res.ok) return { tenants: [], total: 0 };
-    const body = (await res.json()) as { data: RawMarketplaceTenant[]; total?: number };
-
-    const withLogos = (body.data ?? []).filter((t) => !!t.logo_url);
-
-    const resolved = await Promise.all(
-      withLogos.map(async (t) => {
-        let logoUrl = t.logo_url!;
-        if (logoUrl.length > MAX_INLINE_LOGO_BYTES && logoUrl.startsWith('data:')) {
-          const shrunk = await shrinkDataUri(logoUrl);
-          if (!shrunk) return null; // genuinely unreadable image — skip rather than ship it raw
-          logoUrl = shrunk;
-        }
-        return {
-          slug: t.slug,
-          name: t.name,
-          logoUrl,
-          useCase: labelFor(t.use_case ?? t.use_cases?.[0]),
-        };
-      })
-    );
-
-    return {
-      tenants: resolved.filter((t): t is ClientTenant => t !== null),
-      total: body.total ?? body.data?.length ?? 0,
-    };
+    // The listing changes rarely and shrinking logos costs CPU, so the finished wall is kept in
+    // the in-process cache for 15 minutes. A failed load throws and is never cached as empty.
+    return await cached('home:tenants', loadShowcaseTenants, { ttlMs: 15 * 60_000 });
   } catch {
     return { tenants: [], total: 0 };
   }
+}
+
+async function loadShowcaseTenants(): Promise<Showcase> {
+  // The raw listing can exceed Next's 2MB data-cache limit once inline logos are
+  // included, so the fetch itself bypasses Next's data cache.
+  const res = await fetch(`${AUTH_API_URL}/api/v1/tenants/marketplace?limit=100`, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`marketplace listing returned ${res.status}`);
+  const body = (await res.json()) as { data: RawMarketplaceTenant[]; total?: number };
+
+  const withLogos = (body.data ?? []).filter((t) => !!t.logo_url);
+
+  const resolved = await Promise.all(
+    withLogos.map(async (t) => {
+      let logoUrl = t.logo_url!;
+      if (logoUrl.length > MAX_INLINE_LOGO_BYTES && logoUrl.startsWith('data:')) {
+        const shrunk = await shrinkDataUri(logoUrl);
+        if (!shrunk) return null; // genuinely unreadable image — skip rather than ship it raw
+        logoUrl = shrunk;
+      }
+      return {
+        slug: t.slug,
+        name: t.name,
+        logoUrl,
+        useCase: labelFor(t.use_case ?? t.use_cases?.[0]),
+      };
+    })
+  );
+
+  return {
+    tenants: resolved.filter((t): t is ClientTenant => t !== null),
+    total: body.total ?? body.data?.length ?? 0,
+  };
 }

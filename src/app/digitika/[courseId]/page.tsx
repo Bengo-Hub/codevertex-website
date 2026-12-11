@@ -5,6 +5,7 @@ import { courseCover } from '@/config/courses';
 import { getCourseCategory } from '@/lib/course-categories';
 import { type DbCourse } from '@/types/course';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
 import { CourseDetailClient } from '@/components/digitika/CourseDetailClient';
 import { JsonLd, breadcrumbJsonLd, courseJsonLd } from '@/lib/json-ld';
 import { absoluteUrl, DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
@@ -22,12 +23,15 @@ interface Props {
 // The DB row is the single source of truth for every section of the course page
 // (including curriculum, testimonials, brochure etc. in Course.metadata), so anything
 // an admin edits in /admin/courses shows here on the next request.
+// The row stays in the in-process cache for two minutes and admin writes drop it at once;
 // cache() dedupes the lookup between generateMetadata() and the page render.
 const getCourse = cache(async (courseId: string): Promise<DbCourse | null> => {
   try {
-    const course = await prisma.course.findFirst({
-      where: { id: courseId, isActive: true },
-    });
+    const course = await cached(
+      `courses:detail:${courseId}`,
+      () => prisma.course.findFirst({ where: { id: courseId, isActive: true } }),
+      { ttlMs: 2 * 60_000 },
+    );
     return (course as unknown as DbCourse) ?? null;
   } catch {
     return null;

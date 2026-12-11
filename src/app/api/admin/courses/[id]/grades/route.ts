@@ -46,19 +46,37 @@ export async function GET(
     }),
   ]);
 
+  // Indexed once, so the roster stays linear in learners times lessons as a course grows.
+  const doneBy = new Map<string, Set<string>>();
+  for (const p of progressRows) {
+    if (!p.completedAt) continue;
+    if (!doneBy.has(p.studentUserId)) doneBy.set(p.studentUserId, new Set());
+    doneBy.get(p.studentUserId)!.add(p.lessonId);
+  }
+  // Best attempt per learner and quiz (a pass beats a higher failed score cannot happen: passing is
+  // a score threshold, so the highest score is also the passing one when there is one).
+  const best = new Map<string, { scorePct: number; passed: boolean }>();
+  for (const a of attemptRows) {
+    const key = `${a.studentUserId}:${a.quizId}`;
+    const cur = best.get(key);
+    if (!cur || a.scorePct > cur.scorePct) best.set(key, { scorePct: a.scorePct, passed: a.passed });
+  }
+  const quizLessons = lessons.filter((l) => l.quiz);
+
   const roster = enrollments
     .filter((e) => e.studentUser)
     .map((e) => {
       const sid = e.studentUser!.id;
-      const completed = progressRows.filter((p) => p.studentUserId === sid && p.completedAt).length;
+      const done = doneBy.get(sid) ?? new Set<string>();
+      const completed = done.size;
       const progressPct = lessons.length > 0 ? Math.round((completed / lessons.length) * 100) : 0;
 
-      const quizScores = lessons
-        .filter((l) => l.quiz)
-        .map((l) => {
-          const best = attemptRows.find((a) => a.quizId === l.quiz!.id && a.studentUserId === sid);
-          return { lessonTitle: l.title, scorePct: best?.scorePct ?? null, passed: best?.passed ?? false };
-        });
+      // status: scored online, credited in class (lesson done without an attempt) or not yet.
+      const quizScores = quizLessons.map((l) => {
+        const b = best.get(`${sid}:${l.quiz!.id}`);
+        const status = b ? 'scored' : done.has(l.id) ? 'in-class' : 'pending';
+        return { lessonTitle: l.title, scorePct: b?.scorePct ?? null, passed: b?.passed ?? done.has(l.id), status };
+      });
 
       return {
         studentId: sid,

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, XCircle, Download } from 'lucide-react';
 import { prisma } from '@/lib/db';
+import { siteUrl } from '@/lib/certificates';
+import { linkedInAddUrl } from '@/lib/badge-art';
 
 export const metadata: Metadata = {
   title: 'Verify a certificate | Digitika Academy',
@@ -41,6 +43,19 @@ export default async function VerifyCertificatePage({
               className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold"
             >
               <Download className="h-4 w-4" /> Download PDF
+            </a>
+            <a
+              href={linkedInAddUrl({
+                name: cert.courseName,
+                issuedAt: cert.issuedAt,
+                url: `${siteUrl()}/certificates/${token}`,
+                certId: cert.certificateNumber,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold hover:border-primary"
+            >
+              Add to LinkedIn profile
             </a>
           </>
         ) : (

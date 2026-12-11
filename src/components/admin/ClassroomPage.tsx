@@ -42,7 +42,13 @@ interface Thread {
   replies: ThreadReply[];
 }
 
-interface QuizScore { lessonTitle: string; scorePct: number | null; passed: boolean }
+interface QuizScore {
+  lessonTitle: string;
+  scorePct: number | null;
+  passed: boolean;
+  /** scored online, credited in class, or not taken yet */
+  status: 'scored' | 'in-class' | 'pending';
+}
 
 interface RosterRow {
   studentId: string;
@@ -433,17 +439,19 @@ function GradesTab({ courseId }: { courseId: string }) {
                       {r.quizScores.map((q, i) => (
                         <span
                           key={i}
-                          title={q.lessonTitle}
+                          title={`Quiz ${i + 1}: ${q.lessonTitle}${q.status === 'in-class' ? ' (credited in class)' : q.status === 'pending' ? ' (not taken yet)' : ''}`}
                           className={cn(
-                            'text-[11px] font-bold px-2 py-1 rounded-md',
-                            q.scorePct === null
+                            'text-[11px] font-bold px-2 py-1 rounded-md whitespace-nowrap',
+                            q.status === 'pending'
                               ? 'bg-muted text-muted-foreground'
+                              : q.status === 'in-class'
+                              ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400'
                               : q.passed
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                               : 'bg-destructive/10 text-destructive'
                           )}
                         >
-                          {q.scorePct === null ? '—' : `${q.scorePct}%`}
+                          Q{i + 1} {q.status === 'scored' ? `${q.scorePct}%` : q.status === 'in-class' ? 'in class' : 'not yet'}
                         </span>
                       ))}
                     </div>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
@@ -49,5 +50,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     },
     select: { id: true, caption: true, sortOrder: true },
   });
+  invalidateCache('projects:');
   return NextResponse.json({ ...photo, id: photo.id.toString() }, { status: 201 });
 }

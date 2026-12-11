@@ -1,6 +1,10 @@
 import { cache } from 'react';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
+
+// Category rows change only through the admin, which drops these keys on every write.
+const CATEGORY_TTL = { ttlMs: 5 * 60_000 };
 import {
   DEFAULT_COURSE_CATEGORIES,
   placeholderCategory,
@@ -16,11 +20,16 @@ export type { CourseCategory } from '@/config/course-categories';
  */
 export const getCourseCategories = cache(async (): Promise<CourseCategory[]> => {
   try {
-    const rows = await prisma.courseCategory.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
-      select: { id: true, name: true, tagline: true, description: true, color: true, coverImage: true },
-    });
+    const rows = await cached(
+      'courses:categories:active',
+      () =>
+        prisma.courseCategory.findMany({
+          where: { isActive: true },
+          orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+          select: { id: true, name: true, tagline: true, description: true, color: true, coverImage: true },
+        }),
+      CATEGORY_TTL,
+    );
     return rows.length > 0 ? rows : DEFAULT_COURSE_CATEGORIES;
   } catch (err) {
     console.warn('[course-categories] DB read failed, using defaults:', err instanceof Error ? err.message : err);
@@ -34,7 +43,11 @@ export const getCourseCategories = cache(async (): Promise<CourseCategory[]> => 
  */
 export const hiddenCategoryIds = cache(async (): Promise<Set<string>> => {
   try {
-    const rows = await prisma.courseCategory.findMany({ where: { isActive: false }, select: { id: true } });
+    const rows = await cached(
+      'courses:categories:hidden',
+      () => prisma.courseCategory.findMany({ where: { isActive: false }, select: { id: true } }),
+      CATEGORY_TTL,
+    );
     return new Set(rows.map((r) => r.id));
   } catch {
     return new Set();

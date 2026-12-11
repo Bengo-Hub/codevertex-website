@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
 import { getCourseCategories, categoryFrom, hiddenCategoryIds, type CourseCategory } from '@/lib/course-categories';
 import { isContinuous } from '@/lib/course-mode';
 import { CourseCatalogClient, type CatalogCourse } from './CourseCatalogClient';
@@ -9,10 +10,15 @@ async function fetchCourses(): Promise<CatalogCourse[]> {
     // Query the DB directly (server component) rather than self-fetching /api/courses.
     // Cards never render page-only content, so only the age range and the continuous flag
     // are lifted out of metadata.
-    const courses = await prisma.course.findMany({
-      where: { isActive: true },
-      orderBy: [{ categoryId: 'asc' }, { sortOrder: 'asc' }],
-    });
+    const courses = await cached(
+      'courses:catalog',
+      () =>
+        prisma.course.findMany({
+          where: { isActive: true },
+          orderBy: [{ categoryId: 'asc' }, { sortOrder: 'asc' }],
+        }),
+      { ttlMs: 2 * 60_000 },
+    );
     return courses.map(({ metadata, createdAt: _c, updatedAt: _u, ...c }) => ({
       ...(c as unknown as Omit<CatalogCourse, 'ageRange' | 'continuous'>),
       ageRange: (metadata as { ageRange?: string } | null)?.ageRange || undefined,

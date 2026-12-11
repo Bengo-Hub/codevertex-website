@@ -22,14 +22,33 @@
 - [x] Quiz questions reach the learner in the order they are graded (they were unordered).
 - [x] Lessons render as Markdown.
 
+- [x] Clara's Level 1 completed from Classroom, Grades, Achievements: session badges, the Scratch
+  Explorer level badge and her certificate issued, family notified.
+- [x] Certificate PDF redesigned on the Udacity layout (logo, verified seal, title, awarded to, signatory,
+  date and number). Its verify link showed the pod address (`0.0.0.0:3000`); it now uses the public
+  site URL.
+- [x] Badge pages redesigned on the Credly layout with a generated medallion image (SVG and PNG), Add
+  to LinkedIn profile and Share. The certificate page has the LinkedIn button too.
+- [x] Classroom Grades showed a dash for quizzes done in class; each quiz now shows a score, "in class"
+  or "not yet".
+- [x] Meta moved `digitika_badge_awarded_v1_btn` to Marketing. `digitika_badge_awarded_v2_btn`
+  rewritten to Utility rules (plain record of the award, "View badge record" button), with v1 as the
+  fallback while v2 is reviewed (notifications-api `b837f89`).
+- [x] Site speed: public pages read through an in-process cache (integrations.md section 7). The home
+  page was waiting 4 to 5 seconds on the customer logo listing and logo resizing on every visit.
+- [x] Credly reviewed: not used for the kids' courses (earners need their own Credly account and the
+  issuer needs a paid organisation). Our pages give the same verify link, OB 3.0 JSON and LinkedIn
+  button. Worth revisiting for ICDL and CCNA.
+
 ## Open items
-- [ ] Complete Clara's Level 1 from Classroom, Grades, Achievements once the owner has reviewed it.
-  That awards the ten session badges, the Scratch Explorer level badge and the certificate, and
-  notifies Clara and her mother. Her two paper tests and the Showcase Star badge are already recorded
-  without a notice.
-- [ ] Meta approval of `digitika_badge_awarded_v1_btn` (submitted 11 Dec 2026). Until it is
-  approved the badge notice reaches families by email only.
+- [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility. Once it shows APPROVED, drop its
+  entry in notifications-api `superseded.go`.
+- [ ] Certificate signatory: set `DIGITIKA_CERT_SIGNATORY_NAME` (and the title if not Director) in
+  the website deploy config. Until then the certificate shows the title alone.
+- [ ] Clara's certificate PDF was first downloaded with the wrong verify link; downloading it again
+  gives the corrected one.
 - [ ] Check the CBC wording in the Scratch content against the current KICD Grade 4 to 6 designs; the
   KICD PDFs could not be opened, so only topic areas are named.
 - [ ] Turn Level 3 on when its first cohort is ready (Courses, edit, Active).
-- [ ] Badge images: badges show an emoji today; designed images can be set per badge (`imageUrl`).
+- [ ] Badge images: every badge now gets a generated medallion; a designed image can still be set per
+  badge (`imageUrl`) if I want artwork for the level badges.

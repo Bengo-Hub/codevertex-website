@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { renderCertificatePdf } from '@/lib/certificate-pdf';
+import { siteUrl } from '@/lib/certificates';
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ token: string }> }
 ) {
   const { token } = await params;
@@ -13,7 +14,8 @@ export async function GET(
     return NextResponse.json({ error: 'Certificate not found' }, { status: 404 });
   }
 
-  const verifyUrl = `${new URL(req.url).origin}/certificates/${cert.verifyToken}`;
+  // Behind the proxy req.url is the pod's own address (0.0.0.0:3000), so the public site URL is used.
+  const verifyUrl = `${siteUrl()}/certificates/${cert.verifyToken}`;
   const pdfBytes = await renderCertificatePdf({
     certificateNumber: cert.certificateNumber,
     studentName: cert.studentName,

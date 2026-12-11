@@ -31,7 +31,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ tok
           name: b.name,
           description: b.description,
           criteria: { narrative: b.criteria },
-          ...(b.imageUrl ? { image: { id: b.imageUrl.startsWith('/') ? `${base}${b.imageUrl}` : b.imageUrl, type: 'Image' } } : {}),
+          image: {
+            id: b.imageUrl ? (b.imageUrl.startsWith('/') ? `${base}${b.imageUrl}` : b.imageUrl) : `${base}/api/badges/${b.verifyToken}/image?format=png`,
+            type: 'Image',
+          },
         },
       },
       ...(evidence.narrative || evidence.url

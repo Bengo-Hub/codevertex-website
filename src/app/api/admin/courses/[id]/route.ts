@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { categoryExists, coursePatchSchema, courseWriteError, mergeCourseMetadata } from '@/lib/course-schema';
@@ -53,6 +54,7 @@ export async function PATCH(
         ...(mergedMetadata ? { metadata: mergedMetadata } : {}),
       },
     });
+    invalidateCache('courses:');
     return NextResponse.json(updated);
   } catch (err) {
     const mapped = courseWriteError(err);
@@ -76,6 +78,7 @@ export async function DELETE(
       where: { id },
       data: { isActive: false },
     });
+    invalidateCache('courses:');
     return NextResponse.json(updated);
   } catch (err) {
     const mapped = courseWriteError(err);

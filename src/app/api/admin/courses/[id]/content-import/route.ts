@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 import { requirePermission } from '@/lib/auth/rbac';
+import { invalidateCache } from '@/lib/server-cache';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { contentImportSchema, importCourseContent, ImportConflict } from '@/lib/course-content-import';
 
@@ -15,6 +16,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   try {
     const doc = contentImportSchema.parse(await req.json());
     const result = await importCourseContent(id, doc, { replace });
+    invalidateCache('courses:');
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
     if (err instanceof ZodError) return NextResponse.json({ error: 'Invalid content', issues: err.issues.slice(0, 20) }, { status: 400 });

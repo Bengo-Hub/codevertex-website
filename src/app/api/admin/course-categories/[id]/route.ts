@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { categoryPatchSchema } from '@/lib/course-categories';
@@ -15,6 +16,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
   try {
     const data = categoryPatchSchema.parse(await req.json());
     const updated = await prisma.courseCategory.update({ where: { id }, data });
+    invalidateCache('courses:');
     return NextResponse.json(updated);
   } catch (err) {
     const mapped = courseWriteError(err);
@@ -41,6 +43,7 @@ export async function DELETE(req: NextRequest, { params }: Ctx) {
   }
   try {
     await prisma.courseCategory.delete({ where: { id } });
+    invalidateCache('courses:');
     return NextResponse.json({ ok: true });
   } catch (err) {
     const mapped = courseWriteError(err);

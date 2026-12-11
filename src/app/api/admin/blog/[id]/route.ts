@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
@@ -50,6 +51,7 @@ export async function PATCH(
     }
 
     const updated = await prisma.blogPost.update({ where: { id: BigInt(id) }, data });
+    invalidateCache('blog:');
     return NextResponse.json({ ...updated, id: updated.id.toString() });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -72,5 +74,6 @@ export async function DELETE(
 
   const { id } = await params;
   await prisma.blogPost.delete({ where: { id: BigInt(id) } });
+  invalidateCache('blog:');
   return NextResponse.json({ ok: true });
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
@@ -40,6 +41,7 @@ export async function POST(req: NextRequest) {
     const publishedAt = data.published ? (data.publishedAt ?? new Date()) : null;
 
     const post = await prisma.blogPost.create({ data: { ...data, publishedAt } });
+    invalidateCache('blog:');
     return NextResponse.json({ ...post, id: post.id.toString() }, { status: 201 });
   } catch (err) {
     if (err instanceof z.ZodError) {

@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { prisma } from '@/lib/db';
+import { cached } from '@/lib/server-cache';
 import { PageIntro } from '@/components/site/PageIntro';
 
 export const metadata: Metadata = pageMetadata({
@@ -24,12 +25,17 @@ function formatDate(d: Date | null) {
 }
 
 export default async function BlogPage() {
-  const posts = await prisma.blogPost.findMany({
-    where: { published: true },
-    orderBy: { publishedAt: 'desc' },
-    take: 60,
-    select: { id: true, slug: true, title: true, excerpt: true, coverImage: true, tags: true, publishedAt: true, content: true },
-  });
+  const posts = await cached(
+    'blog:list',
+    () =>
+      prisma.blogPost.findMany({
+        where: { published: true },
+        orderBy: { publishedAt: 'desc' },
+        take: 60,
+        select: { id: true, slug: true, title: true, excerpt: true, coverImage: true, tags: true, publishedAt: true, content: true },
+      }),
+    { ttlMs: 5 * 60_000 },
+  );
 
   return (
     <>

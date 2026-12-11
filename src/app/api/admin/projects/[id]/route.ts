@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
@@ -31,6 +32,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       data,
       select: { id: true, slug: true, published: true },
     });
+    invalidateCache('projects:');
     return NextResponse.json({ ...event, id: event.id.toString() });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -53,6 +55,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
 
   try {
     await prisma.projectEvent.delete({ where: { id } }); // photos cascade
+    invalidateCache('projects:');
     return NextResponse.json({ ok: true });
   } catch (err) {
     const code = err instanceof Error && 'code' in err ? (err as { code: string }).code : null;

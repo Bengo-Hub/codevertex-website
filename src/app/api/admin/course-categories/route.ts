@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { invalidateCache } from '@/lib/server-cache';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { categoryCreateSchema } from '@/lib/course-categories';
@@ -27,6 +28,7 @@ export async function POST(req: NextRequest) {
   try {
     const data = categoryCreateSchema.parse(await req.json());
     const category = await prisma.courseCategory.create({ data });
+    invalidateCache('courses:');
     return NextResponse.json(category, { status: 201 });
   } catch (err) {
     const mapped = courseWriteError(err);
