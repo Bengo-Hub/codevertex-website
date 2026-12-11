@@ -153,6 +153,19 @@ export interface DigitikaCertificateEvent extends NoticePeople {
   certificateLink: string;
 }
 
+/** A milestone badge (level, project or recognition); session badges stay silent by default. */
+export interface DigitikaBadgeEvent extends NoticePeople {
+  courseName: string;
+  badgeKey: string;
+  badgeName: string;
+  badgeKind: string;
+  badgeEmoji: string;
+  badgeDescription: string;
+  badgeLink: string;
+  /** Path after the site root, for the WhatsApp URL button (badges/<token>). */
+  badgePath: string;
+}
+
 const asPayload = (e: object) => e as unknown as Record<string, unknown>;
 
 export const publishEnrollmentConfirmed = (e: DigitikaEnrollmentEvent) =>
@@ -175,6 +188,9 @@ export const publishContactReceived = (e: DigitikaContactEvent) =>
 
 export const publishCertificateIssued = (e: DigitikaCertificateEvent) =>
   publish('certificate.issued', e.certificateNumber, asPayload(e));
+
+export const publishBadgeAwarded = (e: DigitikaBadgeEvent) =>
+  publish('badge.awarded', `${e.studentId}:${e.badgeKey}`, asPayload(e));
 
 /** The link that opens an enrollment (receipt, schedule, pay). */
 export function buildPortalLink(enrollmentId: string | bigint, studentId: string): string {

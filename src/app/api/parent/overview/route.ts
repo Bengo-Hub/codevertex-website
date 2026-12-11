@@ -12,6 +12,8 @@ export const dynamic = 'force-dynamic';
 
 const RECENT_QUIZZES = 10;
 const RECENT_ANNOUNCEMENTS = 5;
+const MAX_BADGES = 60;
+const MAX_ASSESSMENTS = 30;
 
 export async function GET(req: NextRequest) {
   const studentId = await getParentSession(req);
@@ -44,6 +46,17 @@ export async function GET(req: NextRequest) {
           where: { revoked: false },
           orderBy: { issuedAt: 'desc' },
           select: { certificateNumber: true, courseName: true, issuedAt: true, verifyToken: true },
+        },
+        badges: {
+          where: { revoked: false },
+          orderBy: { issuedAt: 'desc' },
+          take: MAX_BADGES,
+          select: { courseId: true, name: true, kind: true, emoji: true, imageUrl: true, description: true, issuedAt: true, verifyToken: true },
+        },
+        assessments: {
+          orderBy: { assessedOn: 'desc' },
+          take: MAX_ASSESSMENTS,
+          select: { courseId: true, title: true, kind: true, score: true, maxScore: true, assessedOn: true, remarks: true },
         },
       },
     });
@@ -92,6 +105,8 @@ export async function GET(req: NextRequest) {
         title: a.quiz.title, scorePct: a.scorePct, passed: a.passed, takenAt: a.createdAt,
       })),
       certificates: student.certificates,
+      badges: student.badges,
+      assessments: student.assessments,
       announcements: announcements.map((a) => ({ title: a.title, body: a.body, courseName: a.course.name, postedAt: a.createdAt })),
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {

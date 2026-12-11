@@ -342,7 +342,7 @@ Route: `/digitika/parent`. Parents track progress and pay fee arrears either wit
 |------|----------|-------|
 | Request code | `POST /api/parent/request-code` `{ studentId }` | 6-digit code sent to the parent or guardian on file (the learner when there is none), by email and WhatsApp (`auth_otp`, platform number) through the `digitika.access_code.requested` event. Returns masked destinations only. |
 | Verify | `POST /api/parent/verify` `{ studentId, code }` | Sets `cv_parent` cookie (httpOnly, SameSite=Strict, 30 min, purpose-scoped HMAC). |
-| Overview | `GET /api/parent/overview` | Per-course progress (one grouped SQL query, `src/lib/student-progress.ts`), quiz results, certificates, announcements, balances and arrears. No email, phone or DOB returned. |
+| Overview | `GET /api/parent/overview` | Per-course progress (one grouped SQL query, `src/lib/student-progress.ts`), badges, offline test marks, quiz results, certificates, announcements, balances and arrears. No email, phone or DOB returned. |
 | Pay | `POST /api/parent/pay` `{ enrollmentId, installmentNo? }` | Server builds the treasury pay link; amount comes from the DB; only the session student's enrollments. |
 | Sign out | `POST /api/parent/logout` | Clears the cookie. |
 | Account children | `GET /api/parent/account` | Signed-in parent account: children whose `guardianEmail` is the account email (indexed), names and Student IDs only. |
@@ -353,6 +353,28 @@ Security and data protection (Kenya Data Protection Act 2019 principles): codes 
 Account emails: the portal account email (`digitika/portal_account`, temporary password) is exempt from notifications-api's unverified-account email gate, because a new learner or guardian account is unverified by definition. Resending access reissues the password, so only the newest email works; the older email's password stops working at once.
 
 Related hardening: `GET /api/enrollments/[id]/summary` now requires `?reference=DGT-{id}-DGT-{studentId}` (the receipt reference); previously any sequential id exposed another student's details.
+
+---
+
+## 8a. Badges, assessments and certificates (Dec 2026)
+
+Badges follow the Open Badges 3.0 model (1EdTech): an achievement with criteria, evidence, the issuer and a public verify link. This matches what kids' coding schools do (Code Ninjas belts, Tynker activity badges with level certificates, Code Club path certificates): a small badge per session, a milestone badge per level and a certificate per level.
+
+| Piece | Where |
+|------|------|
+| Definitions | `Course.metadata.badges` (`src/lib/badge-rules.ts`): `definitions` (session and project badges; a session badge names the quiz lesson that earns it), `levelBadge`, `notifyKinds` (default level, project, recognition) and `autoCertificate` (default on). |
+| Awards | `badge_awards` table (`src/lib/badges.ts`): one live award per learner, course and badge key, with name, criteria and evidence snapshotted. A revoked award can be restored. |
+| Automatic | Passing a quiz awards its session badge. Finishing every lesson awards the level badge and issues the certificate. Triggered from the quiz, lesson complete and instructor override routes. A failure there never fails the learner's request. |
+| Instructor | `GET/POST /api/admin/students/[studentId]/achievements`: `record-assessment` (paper tests, practicals, project marks into `learner_assessments`), `award-badge` (course badge or a one-off recognition), `revoke-badge`, `complete-lessons` (credit work done in class) and `issue-certificate` (needs `certificates.manage`). Everything else needs `classroom.manage`. |
+| Public | `/badges/<token>` verify page (shareable, noindex) and `/api/badges/<token>`, an OB 3.0 shaped JSON credential. |
+| Notices | Milestones publish `digitika.badge.awarded`; notifications-api sends `digitika/badge_awarded` by email and WhatsApp (`digitika_badge_awarded_v1_btn`) to the learner and guardian. Session badges are silent and show in the portals. |
+| Certificates | `src/lib/certificates.ts` is the one issuer. Numbers continue from the highest one issued that year, so a deleted row never repeats a number. |
+
+Content import: `POST /api/admin/courses/[id]/content-import[?replace=true]` (`content.manage`) loads modules, lessons, quizzes and badges from one JSON document in one transaction. Replacing content that learners have started is refused, as deleting lessons would delete their progress. Source documents for Scratch live in `docs/scratchjr/content/level-1.json` to `level-3.json`. Lesson text renders as Markdown (no raw HTML).
+
+Levels are separate courses with their own fee, like ICDL: `kids-scratch` (Level 1, Scratch Explorer), `kids-scratch-l2` (Scratch Creator) and `kids-scratch-l3` (Scratch Game Designer). A family discount is a single-use discount code locked to the course.
+
+Learner evidence (photos and video of children) is never committed: `docs/scratchjr/clara progress/` and zips there are git-ignored.
 
 
 ---

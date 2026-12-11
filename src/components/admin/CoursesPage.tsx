@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { RefreshCw, Pencil, X, Search, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { formatCurrency } from '@/lib/utils';
@@ -418,7 +419,9 @@ function CustomPlanRules({
   );
 }
 
-function EditModal({
+// The course editor, a full admin page (/admin/courses/new, /admin/courses/[id]/edit) rather
+// than a modal, so long descriptions, curricula and payment plans get the room they need.
+export function CourseEditor({
   course,
   isNew,
   categories,
@@ -474,14 +477,7 @@ function EditModal({
   });
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<Tab>('details');
-  const overlayRef = useRef<HTMLDivElement>(null);
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => setForm((f) => ({ ...f, [k]: v }));
-
-  useEffect(() => {
-    function handler(e: KeyboardEvent) { if (e.key === 'Escape') onClose(); }
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  }, [onClose]);
 
   const continuous = form.enrollmentMode === 'continuous';
 
@@ -541,25 +537,21 @@ function EditModal({
   }
 
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-      onClick={(e) => { if (e.target === overlayRef.current) onClose(); }}
-    >
-      <div className="w-full max-w-2xl bg-card rounded-2xl border border-border shadow-xl flex flex-col max-h-[90vh]">
-        <div className="shrink-0 flex items-start justify-between px-6 pt-5 pb-3">
-          <div>
-            <h2 className="text-base font-semibold text-foreground">{isNew ? 'New Course' : 'Edit Course'}</h2>
-            <p className="text-xs text-muted-foreground mt-0.5 truncate max-w-md">
+    <div className="max-w-5xl mx-auto">
+      <button onClick={onClose} className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <ChevronLeft className="h-4 w-4" /> All courses
+      </button>
+      <div className="bg-card rounded-2xl border border-border shadow-sm">
+        <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-3">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold text-foreground">{isNew ? 'New Course' : 'Edit Course'}</h1>
+            <p className="text-sm text-muted-foreground mt-0.5 truncate">
               {isNew ? 'Everything here appears on the public course page.' : `${course.name} · /digitika/${course.id}`}
             </p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
-            <X className="h-4 w-4" />
-          </button>
         </div>
 
-        <div role="tablist" aria-label="Course sections" className="shrink-0 flex gap-1 border-b border-border px-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="tablist" aria-label="Course sections" className="sticky top-0 z-10 bg-card flex gap-1 border-b border-border px-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -575,7 +567,7 @@ function EditModal({
           ))}
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5">
+        <div className="px-6 py-6 min-h-[50vh]">
           {tab === 'details' && (
             <div className="grid grid-cols-2 gap-4">
               {isNew && (
@@ -742,11 +734,11 @@ function EditModal({
           )}
         </div>
 
-        <div className="shrink-0 flex gap-2 px-6 py-4 border-t border-border">
+        <div className="sticky bottom-0 z-10 flex gap-2 px-6 py-4 border-t border-border bg-card rounded-b-2xl">
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
+            className="flex-1 sm:flex-none sm:min-w-48 py-2 px-6 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50 transition-colors"
           >
             {saving ? 'Saving…' : isNew ? 'Create Course' : 'Save Changes'}
           </button>
@@ -764,6 +756,75 @@ function EditModal({
   );
 }
 
+async function saveCourseRequest(id: string | null, data: Record<string, unknown>): Promise<boolean> {
+  const res = await authedFetch(id ? `/api/admin/courses/${id}` : '/api/admin/courses', {
+    method: id ? 'PATCH' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (res.ok) {
+    toast.success(id ? 'Course updated; the website shows it on the next page load' : 'Course created');
+    return true;
+  }
+  const body = await res.json().catch(() => ({}));
+  const issue = body?.issues?.[0];
+  toast.error(issue ? `${issue.path?.join('.') || 'Field'}: ${issue.message}` : body?.error ?? 'Failed to save changes');
+  return false;
+}
+
+/** /admin/courses/new (optionally ?category=) and /admin/courses/[id]/edit. */
+export function CourseEditorPage({ courseId, categoryId }: { courseId?: string; categoryId?: string }) {
+  const router = useRouter();
+  const [course, setCourse] = useState<Course | null>(null);
+  const [categories, setCategories] = useState<AdminCategory[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const catRes = await authedFetch('/api/admin/course-categories');
+      const cats: AdminCategory[] = catRes.ok ? await catRes.json() : [];
+      if (!live) return;
+      setCategories(cats);
+      if (courseId) {
+        const res = await authedFetch(`/api/admin/courses/${encodeURIComponent(courseId)}`);
+        if (!live) return;
+        if (res.ok) setCourse(await res.json());
+        else setError(res.status === 404 ? 'Course not found.' : 'Could not load the course.');
+        return;
+      }
+      const cat = cats.find((c) => c.id === categoryId) ?? cats.find((c) => c.isActive) ?? cats[0];
+      if (!cat) setError('Create a category first (Courses, Categories tab).');
+      else setCourse(emptyCourse(cat.id));
+    })().catch(() => live && setError('Could not load the course.'));
+    return () => { live = false; };
+  }, [courseId, categoryId]);
+
+  const back = useCallback(() => router.push('/admin/courses'), [router]);
+
+  if (error) {
+    return (
+      <div className="max-w-5xl mx-auto rounded-2xl border border-border bg-card p-8 text-center space-y-3">
+        <p className="text-sm text-muted-foreground">{error}</p>
+        <button onClick={back} className="text-sm text-primary underline underline-offset-2">Back to courses</button>
+      </div>
+    );
+  }
+  if (!course || !categories) {
+    return <div className="max-w-5xl mx-auto py-16 flex justify-center"><RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+  }
+  return (
+    <CourseEditor
+      key={course.id || 'new'}
+      course={course}
+      isNew={!courseId}
+      categories={categories}
+      onSave={saveCourseRequest}
+      onClose={back}
+    />
+  );
+}
+
 // ── Main CoursesPage ───────────────────────────────────────────────────────
 
 export function CoursesPage() {
@@ -773,7 +834,7 @@ export function CoursesPage() {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [page, setPage] = useState(1);
-  const [editCourse, setEditCourse] = useState<{ course: Course; isNew: boolean } | null>(null);
+  const router = useRouter();
   const [toggling, setToggling] = useState<string | null>(null);
   const [view, setView] = useState<'courses' | 'categories'>('courses');
   const [categories, setCategories] = useState<AdminCategory[]>([]);
@@ -795,24 +856,6 @@ export function CoursesPage() {
   useEffect(() => { loadCategories(); }, [loadCategories]);
   const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? placeholderCategory(id).name;
   useEffect(() => { setPage(1); }, [search, categoryFilter, includeInactive]);
-
-  async function saveCourse(id: string | null, data: Record<string, unknown>): Promise<boolean> {
-    const res = await authedFetch(id ? `/api/admin/courses/${id}` : '/api/admin/courses', {
-      method: id ? 'PATCH' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    if (res.ok) {
-      toast.success(id ? 'Course updated; the website shows it on the next page load' : 'Course created');
-      load();
-      loadCategories();
-      return true;
-    }
-    const body = await res.json().catch(() => ({}));
-    const issue = body?.issues?.[0];
-    toast.error(issue ? `${issue.path?.join('.') || 'Field'}: ${issue.message}` : body?.error ?? 'Failed to save changes');
-    return false;
-  }
 
   async function toggleField(courseId: string, field: 'featured' | 'isActive' | 'installmentsEnabled', current: boolean) {
     setToggling(courseId);
@@ -864,7 +907,7 @@ export function CoursesPage() {
                 onClick={() => {
                   const first = categories.find((c) => c.isActive) ?? categories[0];
                   if (!first) { toast.error('Create a category first (Categories tab)'); setView('categories'); return; }
-                  setEditCourse({ course: emptyCourse(first.id), isNew: true });
+                  router.push(`/admin/courses/new?category=${encodeURIComponent(categoryFilter || first.id)}`);
                 }}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
               >
@@ -985,7 +1028,7 @@ export function CoursesPage() {
                             </td>
                             <td className="px-4 py-3">
                               <button
-                                onClick={() => setEditCourse({ course, isNew: false })}
+                                onClick={() => router.push(`/admin/courses/${encodeURIComponent(course.id)}/edit`)}
                                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-border hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                               >
                                 <Pencil className="h-3 w-3" /> Edit
@@ -1044,15 +1087,6 @@ export function CoursesPage() {
       </>
       )}
 
-      {editCourse && (
-        <EditModal
-          course={editCourse.course}
-          isNew={editCourse.isNew}
-          categories={categories}
-          onSave={saveCourse}
-          onClose={() => setEditCourse(null)}
-        />
-      )}
     </div>
   );
 }

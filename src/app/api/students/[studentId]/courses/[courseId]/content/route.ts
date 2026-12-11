@@ -20,7 +20,9 @@ export async function GET(
       lessons: {
         orderBy: { sortOrder: 'asc' },
         include: {
-          quiz: { include: { questions: true } },
+          // Same order the quiz-attempt route grades in, or answers would be marked against
+          // the wrong questions.
+          quiz: { include: { questions: { orderBy: { sortOrder: 'asc' } } } },
           progress: { where: { studentUserId: student.id } },
         },
       },
@@ -65,8 +67,15 @@ export async function GET(
     0
   );
 
+  const badges = await prisma.badgeAward.findMany({
+    where: { studentUserId: student.id, courseId, revoked: false },
+    orderBy: { issuedAt: 'asc' },
+    select: { name: true, emoji: true, kind: true, verifyToken: true },
+  });
+
   return NextResponse.json({
     hasAccess,
+    badges,
     modules: shaped,
     progressPct: totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0,
     completedLessons,

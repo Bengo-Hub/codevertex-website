@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { onQuizPassed } from '@/lib/badges';
 
 const bodySchema = z.object({
   answers: z.array(z.number().int().min(0)),
@@ -26,14 +27,12 @@ export async function POST(
     return NextResponse.json({ error: 'Quiz not found' }, { status: 404 });
   }
 
-  if (!lesson.isPreview) {
-    const enrollment = await prisma.enrollment.findFirst({
-      where: { studentUserId: sid, courseId: lesson.module.courseId },
-    });
-    const paid = enrollment && (enrollment.paymentStatus === 'succeeded' || enrollment.paymentStatus === 'paid');
-    if (!paid) {
-      return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
-    }
+  const enrollment = await prisma.enrollment.findFirst({
+    where: { studentUserId: sid, courseId: lesson.module.courseId },
+  });
+  const paid = Boolean(enrollment && (enrollment.paymentStatus === 'succeeded' || enrollment.paymentStatus === 'paid'));
+  if (!lesson.isPreview && !paid) {
+    return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
   }
 
   const { answers } = bodySchema.parse(await req.json());
@@ -63,6 +62,9 @@ export async function POST(
 
     return created;
   });
+
+  // Badges and certificates are for enrolled learners only, not free previews.
+  if (passed && paid) await onQuizPassed(student, lesson.module.courseId, lessonId, scorePct);
 
   return NextResponse.json({
     attemptId: attempt.id,

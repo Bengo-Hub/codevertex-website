@@ -1,0 +1,1316 @@
+{
+  "courseId": "kids-scratch",
+  "level": 1,
+  "levelName": "Scratch Explorer",
+  "levelBadge": {
+    "key": "scratch-l1-explorer",
+    "name": "Scratch Explorer",
+    "emoji": "🏆",
+    "description": "Completed all ten sessions of Level 1: sprites, motion and coordinates, pen and loops, looks and sound, music, events, decisions and a first game."
+  },
+  "showcaseBadge": {
+    "key": "scratch-l1-showcase",
+    "name": "Showcase Star",
+    "emoji": "🌟",
+    "description": "Planned, built and presented an own Scratch project at the Level 1 showcase."
+  },
+  "modules": [
+    {
+      "key": "start",
+      "title": "Start here",
+      "description": "Get ready for Scratch: how each session works, how to stay safe online, and a placement challenge for children who have used Scratch before.",
+      "cbc": [],
+      "badge": null,
+      "lessons": [
+        {
+          "title": "Karibu, young coder! 👋",
+          "type": "TEXT",
+          "content": "Welcome to **Scratch with Digitika Academy**! Here you will make games, stories, music and art by snapping together colourful code blocks. Every session has notes with pictures, a project to build, puzzles to solve and a **badge** to win.\n\n### 🌱 Level 1 · Scratch Explorer\n\nSprites, movement, drawing, sound, music and your first games. Start here!\n\n### 🔥 Level 2 · Scratch Creator\n\nScores, timers, quizzes, stories with scenes and clones (copies of sprites). Unlocks after Level 1.\n\n### 🚀 Level 3 · Scratch Game Designer\n\nLists, your own blocks, gravity and jumping, platformers, space games and a first look at Python. Unlocks after Level 2.\n\n## How each session works\n\n| Part | What you do | Time |\n| --- | --- | --- |\n| 🧩 Warm-up | A game or puzzle away from the computer | 10 min |\n| 📖 Learn | Read the notes, look at the blocks, try the Quick check | 15 min |\n| 🛠️ Build | Build the project in Scratch with your partner. ⭐ Core for everyone, ⭐⭐ Extra, ⭐⭐⭐ Expert | 50 min |\n| 🎮 Play | Code Stage missions, block puzzles, bug hunts and quick-fire questions | 25 min |\n| 🏅 Badge | Answer the badge quiz to win the badge and unlock the next session | 10 min |\n| 🎤 Show | Show your project to the class | 10 min |\n\n> **🌟 Pair programming**\n>\n> You work in pairs. The **driver** uses the mouse and keyboard. The **navigator** reads the steps and spots bugs. Swap every 10 minutes!"
+        },
+        {
+          "title": "Scratch rules and staying safe 🛡️",
+          "type": "TEXT",
+          "content": "## Your Scratch account\n\n1. Go to **scratch.mit.edu** and click **Join Scratch** (ask a parent or your instructor to help).\n2. Choose a username that is **not your real name**, like *CodingMango27*.\n3. Use a password you can remember but nobody can guess. Never share it with friends.\n4. No computer at home or no internet? Use the **Scratch app** (scratch.mit.edu/download) and **File › Save to your computer**.\n\n> **🛡️ Stay safe online**\n>\n> - Never put your real name, school, phone number, address or photos of yourself in projects or comments.\n> - Be kind in comments. If someone is unkind, do not reply: tell an adult and click **Report**.\n> - Only share projects you are happy for everyone in the world to see.\n> - Share projects on the Scratch website only together with a parent.\n\n> **🌟 Remixing and credit**\n>\n> On Scratch you can **remix** other people's projects. That is allowed, but always say thank you in the notes: *\"Remixed from CoolCoder99's Racing Game. I added a timer and two new cars.\"*\n\n> **💡 Save, save, save!**\n>\n> Online: **File › Save now** (or Ctrl + S). Offline app: **File › Save to your computer**, and put it in your own folder with a clear name like `Maze_Wanjiku.sb3`."
+        },
+        {
+          "title": "For parents and instructors 👪",
+          "type": "TEXT",
+          "content": "This course has **three levels of 10 sessions** (about 2 hours each). It runs as a **holiday bootcamp** (one level in two weeks, Monday to Friday) or as a **school club** (one level per term, one session a week). A child can start in a bootcamp and continue in the club.\n\n| Level | Best starting age | Big ideas | Ends with |\n| --- | --- | --- | --- |\n| 1 · Explorer | 8+ | Sequences, events, loops, simple if, coordinates, debugging | Showcase project + Level 1 certificate |\n| 2 · Creator | After Level 1 | Variables, random numbers, operators, broadcasts, clones | Capstone game + Level 2 certificate |\n| 3 · Game Designer | After Level 2 (usually 11+) | Lists, My Blocks (functions), game physics, extensions, Python bridge | Capstone + Level 3 certificate |\n\n### Mixed ages in one class\n\nEvery build has three tiers: ⭐ **Core** (everyone finishes), ⭐⭐ **Extra** (most children) and ⭐⭐⭐ **Expert** (keeps fast or older learners busy). Older beginners can skip Level 1 by passing the placement challenge.\n\n### Session plan (2 hours)\n\n| Time | Activity |\n| --- | --- |\n| 0:00 | Unplugged warm-up |\n| 0:10 | New idea + predict puzzle |\n| 0:25 | Guided build in pairs (swap driver every 10 min) |\n| 1:15 | Extra/Expert challenges, bug hunt, Code Stage |\n| 1:40 | Badge quiz |\n| 1:50 | Show and tell |\n\n> **🍎 For the instructor**\n>\n> Before each class: check every computer opens Scratch (online or the app), headphones for sound sessions, and a projector for demos. If a child missed a class, unlock that session for them so they can catch up. At the end of each level, invite parents to a showcase."
+        },
+        {
+          "title": "Placement challenge (for older beginners) 🧪",
+          "type": "TEXT",
+          "content": "Already used Scratch before? Show your instructor you can do this in **15 minutes**, and you can start at Level 2.\n\n1. Add a backdrop and a sprite that is not the cat.\n2. Make the sprite move with the four arrow keys.\n3. When the sprite is clicked, it says something and plays a sound.\n4. Use a **repeat** loop to make it spin around once when you press space.\n5. If it touches the edge, it says \"Ouch!\" (use **if** and **touching edge?**).\n6. Save the project with your name.\n\n> **💡 Not sure?**\n>\n> Start at Level 1. Fast learners zoom through with the ⭐⭐⭐ Expert challenges."
+        }
+      ]
+    },
+    {
+      "key": "s1",
+      "title": "Session 1.1: Hello, Scratch!",
+      "description": "The child learns that programming means giving a computer exact step-by-step instructions, finds their way around the Scratch editor and writes a first program that says \"Habari!\".",
+      "cbc": [
+        "Grade 4 Science & Technology: coding basics (giving clear step-by-step instructions in the right order)",
+        "Grade 5 Science & Technology: introduction to coding with a block-based tool such as Scratch",
+        "Computational concept: sequence (algorithms)",
+        "CBC core competency: digital literacy",
+        "Digital citizenship: safe usernames and passwords"
+      ],
+      "badge": {
+        "key": "scratch-l1-s1-scratch-starter",
+        "name": "Scratch Starter",
+        "emoji": "🚀",
+        "description": "Wrote a first Scratch program and explained what an algorithm is."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Robot teacher game",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Explain what programming and an algorithm are\n- Find your way around Scratch\n- Write your first program: \"Habari!\"\n\n> **🧩 Unplugged: Robot teacher**\n>\n> One person is the **robot**. The robot can only do exactly what it is told: *\"take 2 steps forward\"*, *\"turn left\"*, *\"pick up the pen\"*. The class gives instructions to make the robot walk to the door and open it.\n>\n> What happened when an instruction was not clear? The robot got it wrong! Computers are the same: they do **exactly** what you say.\n\n> **🎮 Think about it**\n>\n> Giving directions to your school: \"Walk straight for 100 metres. Turn right at the big tree. Walk past the church. The school is on your left.\" That is a program for a person!"
+        },
+        {
+          "title": "Learn: What is programming?",
+          "type": "TEXT",
+          "content": "**Programming** (or **coding**) means giving a computer step-by-step instructions to make it do something. A computer is very fast and very obedient, but it is not clever on its own. It does exactly what you tell it, nothing more and nothing less.\n\n## Algorithms\n\nBefore you code, you make a plan called an **algorithm**: a list of steps to solve a problem, in the right order.\n\n| Making a cup of tea ☕ | Making chapati 🫓 |\n| --- | --- |\n| 1. Boil water | 1. Mix flour, salt and water |\n| 2. Put a tea bag in a cup | 2. Knead the dough |\n| 3. Pour in the hot water | 3. Roll it into circles |\n| 4. Wait 3 minutes | 4. Oil and fold |\n| 5. Take out the tea bag | 5. Roll again |\n| 6. Add milk and sugar | 6. Cook on a hot pan, turning |\n| 7. Stir and enjoy! | 7. Serve! |\n\n> **Quick check**\n>\n> What happens if you swap steps 2 and 3 of the tea algorithm?\n>\n> - **A.** Nothing changes\n> - **B.** You pour water into an empty cup, then add the tea bag: it still works but is not the plan\n> - **C.** The water boils twice\n>\n> *Answer:* B. You pour water into an empty cup, then add the tea bag: it still works but is not the plan. Order matters! Computers follow steps in exactly the order you give them.\n\n## What is Scratch?\n\n**Scratch** is a free programming language made by MIT for young people. Instead of typing, you drag colourful blocks that snap together like LEGO bricks. With Scratch you can make:\n\n- 🎮 Games: chase games, quizzes, mazes, platformers\n- 🎬 Animated stories and cartoons\n- 🎵 Music and dance\n- 🎨 Art and drawings\n- 🔬 Science simulations\n\n> **🐍 Why Scratch?**\n>\n> Scratch teaches the same ideas (loops, decisions, variables) used in \"real\" languages like Python and JavaScript. Learn them here and other languages become much easier."
+        },
+        {
+          "title": "Learn: Your Scratch workspace",
+          "type": "TEXT",
+          "content": "> **🖼️ Picture: the Scratch editor**\n>\n> The purple **menu bar** (①) runs across the top. Down the left side are round category buttons: Motion (blue), Looks (purple), Sound (pink), Events (yellow), Control (orange), Sensing (light blue) and Operators (green). Next to them is the **block palette** (②), then the big **code area** (③) in the middle. On the right, the **green flag and red stop sign** (④) sit above the **Stage** (⑤), where the cat stands. Under the Stage is the **sprite list** (⑥) with a purple + button for new sprites, and in the bottom-right corner is the **Stage and backdrops** panel (⑦).\n\n| Part | What it does |\n| --- | --- |\n| ① Menu bar | Save, open and name your project |\n| ② Block palette | All the blocks, sorted by colour |\n| ③ Code area | Drag blocks here to build your program (a **script**) |\n| ④ Green flag / stop | Start and stop your program |\n| ⑤ Stage | Where your project plays, like a TV screen |\n| ⑥ Sprite list | All your characters. Click one to give it code |\n| ⑦ Stage & backdrops | The background pictures |\n\n## Block colours\n\n**🔵 Motion: move things**\n\n- **move 10 steps** (blue Motion): move forward\n- **turn right 15 degrees** (blue Motion): spin\n\n**🟣 Looks: how it looks**\n\n- **say Hello! for 2 seconds** (purple Looks): speech bubble\n- **next costume** (purple Looks): change picture\n\n**🩷 Sound: noises & music**\n\n- **play sound Meow until done** (pink Sound): play a sound\n\n**🟡 Events: start things**\n\n- **when ⚑ clicked** (yellow Events): start when ⚑ clicked\n- **when space key pressed** (yellow Events): start with a key\n\n**🟠 Control: loops & waits**\n\n- **wait 1 seconds** (orange Control): pause\n- **repeat 10** (orange Control): do it again\n\n**🩵 Sensing: notice things**\n\n- **ask What is your name? and wait** (light blue Sensing): ask a question\n\n> **💡 Top tip**\n>\n> A script always needs a yellow **Event** hat block on top. Without it, your blocks just sit there!"
+        },
+        {
+          "title": "Learn: Your first program: Habari!",
+          "type": "TEXT",
+          "content": "1. Open Scratch. You will see the cat on the Stage: it is the starting sprite.\n2. Click **Events** (yellow) and drag **when ⚑ clicked** (yellow Events) into the Code area.\n3. Click **Looks** (purple) and drag **say Hello! for 2 seconds** (purple Looks) under it until it **snaps**.\n4. Click the white box and change the words to **Habari! I am Scratch Cat!**\n5. Click the green flag ⚑ above the Stage. 🎉\n\n**Your first script**\n\n- **when ⚑ clicked** (yellow Events)\n- **say Habari! I am Scratch Cat! for 2 seconds** (purple Looks)\n\nYou just wrote your first program!\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **say Habari! for 2 seconds** (purple Looks)\n> - **say Karibu Kisumu! for 2 seconds** (purple Looks)\n>\n> - **A.** Both messages appear at the same time\n> - **B.** \"Habari!\" for 2 seconds, then \"Karibu Kisumu!\"\n> - **C.** Nothing happens\n>\n> *Answer:* B. \"Habari!\" for 2 seconds, then \"Karibu Kisumu!\". Blocks run from top to bottom, one after another.\n\n> **🐞 Bug hunter tip**\n>\n> Nothing happens? Check the blocks are **snapped together** (no gap) and the yellow hat is on top."
+        },
+        {
+          "title": "Build: Habari Cat",
+          "type": "TEXT",
+          "content": "Make your first Scratch project and write your first algorithm.\n\n## BUILD 1.1: Habari Cat\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Make the cat say **\"Habari! I am Scratch Cat!\"** when the green flag is clicked.\n2. Change it so the cat says **your name**.\n3. Add a second **say** block so the cat says two things, one after the other.\n\n### ⭐⭐ Extra\n\n4. Add a **think** block: the cat thinks \"Hmm... what shall I do today?\"\n5. Add **play sound Meow until done** (pink Sound) at the end.\n6. Write an algorithm on paper for brushing your teeth. How many steps?\n\n### ⭐⭐⭐ Expert\n\n7. Write an algorithm for your favourite recipe (ugali, chapati or mandazi) with at least 8 steps.\n8. Make the cat tell a 4-line joke using say blocks, with the punchline last.\n\n> 💾 **Save it!** Online: **File › Save now**. Offline: **File › Save to your computer** as `Habari_YourName.sb3`.\n\n✅ **You have finished when** the cat says at least two messages in order when you click ⚑, and your project is saved with your name.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nClick ⚑ and let your partner read the cat's messages. Then read your paper algorithm out loud while your partner acts it out like the robot teacher. Did any step need fixing?"
+        },
+        {
+          "title": "Play: Mission: Kobe says Habari",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission\n\nMake Kobe the tortoise say **Habari!** and then say **your first name**.\n\n## Blocks you can use\n\n- **say Habari! for 2 seconds** (purple Looks)\n- **think Hmm... for 2 seconds** (purple Looks)\n- **wait 1 seconds** (orange Control)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n\n## Your checklist\n\n1. Kobe says something with \"Habari\".\n2. Kobe then says a second, different message (your first name).\n3. ⭐⭐ Extra: Kobe also moves or turns.\n\n> **💡 Hint**\n>\n> Every script starts with a yellow hat block. Put **when ⚑ clicked** (yellow Events) on top.\n\nWork with your partner: the **driver** builds in Scratch, the **navigator** reads the mission and checks each step. Swap for the next mission.\n\n## Check your answer\n\nOne script that works:\n\n- **when ⚑ clicked** (yellow Events)\n- **say Habari! for 2 seconds** (purple Looks)\n- **say I am Amani for 2 seconds** (purple Looks)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n\nPut your own first name in place of Amani. The last two blocks are the ⭐⭐ Extra."
+        },
+        {
+          "title": "Play: Which colour is this block?",
+          "type": "TEXT",
+          "content": "⚡ **Quick-fire: Which colour is this block?**\n\nLearn the block colours. Every block family has its own colour!\n\n## How to play with a partner\n\n1. One partner is the **quiz master** and reads a question out loud with its choices.\n2. The other partner answers. If you can, open Scratch and find the block to check.\n3. Swap after every 4 questions.\n4. Count your score. Can you get a streak of 5 in a row?\n\n## Questions\n\n1. \"move 10 steps\" belongs to which family?\n   - **A.** 🔵 Motion\n   - **B.** 🟣 Looks\n   - **C.** 🟡 Events\n   - **D.** 🟢 Pen\n\n2. \"say Hello! for 2 seconds\" belongs to which family?\n   - **A.** 🔵 Motion\n   - **B.** 🩷 Sound\n   - **C.** 🟠 Control\n   - **D.** 🟣 Looks\n\n3. \"when green flag clicked\" belongs to which family?\n   - **A.** 🩵 Sensing\n   - **B.** 🟢 Operators\n   - **C.** 🟡 Events\n   - **D.** 🟠 Control\n\n4. \"repeat 10\" belongs to which family?\n   - **A.** 🟣 Looks\n   - **B.** 🟠 Control\n   - **C.** 🟡 Events\n   - **D.** 🔵 Motion\n\n5. \"play sound Meow until done\" belongs to which family?\n   - **A.** 🩷 Sound\n   - **B.** 🟣 Looks\n   - **C.** 🟡 Events\n   - **D.** 🔵 Motion\n\n6. \"ask What is your name? and wait\" belongs to which family?\n   - **A.** 🟣 Looks\n   - **B.** 🟠 Control\n   - **C.** 🟢 Operators\n   - **D.** 🩵 Sensing\n\n7. \"pen down\" belongs to which family?\n   - **A.** 🟣 Looks\n   - **B.** 🟡 Events\n   - **C.** 🟢 Pen (extension)\n   - **D.** 🔵 Motion\n\n8. \"wait 1 seconds\" belongs to which family?\n   - **A.** 🔵 Motion\n   - **B.** 🟠 Control\n   - **C.** 🟡 Events\n   - **D.** 🩵 Sensing\n\n9. \"go to x: 0 y: 0\" belongs to which family?\n   - **A.** 🔵 Motion\n   - **B.** 🟣 Looks\n   - **C.** 🟠 Control\n   - **D.** 🟢 Pen\n\n10. \"next costume\" belongs to which family?\n   - **A.** 🔵 Motion\n   - **B.** 🩷 Sound\n   - **C.** 🟠 Control\n   - **D.** 🟣 Looks\n\n11. \"pick random 1 to 10\" belongs to which family?\n   - **A.** 🩵 Sensing\n   - **B.** 🟡 Events\n   - **C.** 🟢 Operators\n   - **D.** 🟠 Control\n\n12. \"set score to 0\" belongs to which family?\n   - **A.** 🟣 Looks\n   - **B.** 🟧 Variables\n   - **C.** 🟢 Operators\n   - **D.** 🟡 Events\n\n## Check your answer\n\n1. **A.** 🔵 Motion. Motion blocks are blue and move sprites.\n2. **D.** 🟣 Looks. Looks blocks are purple: speech, costumes, size, effects.\n3. **C.** 🟡 Events. Events start scripts. They are yellow hat blocks.\n4. **B.** 🟠 Control. Control: loops, waits and if blocks.\n5. **A.** 🩷 Sound. Sound blocks are pink.\n6. **D.** 🩵 Sensing. Sensing blocks notice things: questions, touching, keys, the mouse.\n7. **C.** 🟢 Pen (extension). Pen is an extension: Add Extension › Pen.\n8. **B.** 🟠 Control. Waits are Control blocks.\n9. **A.** 🔵 Motion. Anything about position and direction is Motion.\n10. **D.** 🟣 Looks. Costumes are about how a sprite looks.\n11. **C.** 🟢 Operators. Operators are green: maths, random numbers, joining words.\n12. **B.** 🟧 Variables. Variables are orange: they remember things like the score."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. When the robot got an instruction wrong, whose mistake was it: the robot's or the person giving the instruction?\n2. What other things in your day follow an algorithm? Think of getting ready for school or making uji.\n3. Why do you think Scratch uses blocks that snap together instead of typing?\n\n## 🏠 Take it home\n\n**Screen-free:** be the robot at home. Ask a parent or a brother or sister to give you exact instructions to make a cup of tea or lay the table. Only do exactly what they say! Then swap. Write the best algorithm on paper.\n\n**With Scratch at home** (with a parent): open Scratch or the Scratch app and make the cat greet your family in English and Kiswahili: \"Habari! Good morning!\"\n\n## 👪 For parents\n\nToday your child learned that a program is a list of exact instructions, and that a computer does exactly what it is told. They found their way around Scratch and made the cat say \"Habari!\". Ask them: *\"What is an algorithm? Can you give me one for making chapati?\"* Let them boss you around as a robot for two minutes. They will love it, and it is real computational thinking."
+        },
+        {
+          "title": "Badge quiz: Scratch Starter 🚀",
+          "type": "QUIZ",
+          "content": "🚀 **Win the \"Scratch Starter\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Scratch Starter 🚀",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is programming?",
+                "options": [
+                  "Playing games",
+                  "Giving a computer step-by-step instructions",
+                  "Fixing broken computers",
+                  "Typing fast"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "A step-by-step plan to solve a problem is called…",
+                "options": [
+                  "A sprite",
+                  "An algorithm",
+                  "A backdrop",
+                  "A costume"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Who made Scratch?",
+                "options": [
+                  "MIT",
+                  "Safaricom",
+                  "Google",
+                  "The Scratch Cat"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block starts a script when you click ⚑?",
+                "options": [
+                  "when ⚑ clicked",
+                  "say Hello! for 2 seconds",
+                  "move 10 steps"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Where does your project play?",
+                "options": [
+                  "Code area",
+                  "Stage",
+                  "Block palette",
+                  "Menu bar"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What colour are Looks blocks?",
+                "options": [
+                  "Blue",
+                  "Purple",
+                  "Yellow",
+                  "Green"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s2",
+      "title": "Session 1.2: Sprites, Costumes & Backdrops",
+      "description": "The child adds and paints sprites, changes backdrops and makes animation by switching costumes, then brings the letters of their name to life.",
+      "cbc": [
+        "Grade 4 Science & Technology: coding basics (sequencing and simple animation)",
+        "Computational concept: loops (forever) and events (when this sprite clicked)",
+        "Creative Arts: drawing and design (frames and flipbooks)",
+        "CBC core competency: creativity and imagination"
+      ],
+      "badge": {
+        "key": "scratch-l1-s2-sprite-designer",
+        "name": "Sprite Designer",
+        "emoji": "🎨",
+        "description": "Added sprites and backdrops and animated a sprite with costumes."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Flipbook magic",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Add, paint and delete sprites\n- Change backdrops\n- Animate a sprite with costumes\n- Make an animated name\n\n> **🧩 Unplugged: Flipbook**\n>\n> Draw a stick person on 4 sticky notes, each a little different (arms up, arms down…). Flip them fast. It moves! Each drawing is a **costume**. Switching costumes quickly makes animation, just like cartoons."
+        },
+        {
+          "title": "Learn: Sprites",
+          "type": "TEXT",
+          "content": "A **sprite** is any character or object in your project. Each sprite has its own code, so many sprites can do different things at the same time.\n\n## Adding a sprite\n\nHover over the round **Choose a Sprite** button at the bottom right of the Sprite list:\n\n| Button | What it does |\n| --- | --- |\n| 🔍 Choose a Sprite | Pick from hundreds of animals, people, objects and letters |\n| 🖌️ Paint | Draw your own |\n| ✨ Surprise | Scratch picks one for you |\n| ⬆️ Upload | Use your own picture (PNG, JPG, SVG or GIF) |\n\nTo delete a sprite, right-click it in the Sprite list and choose **delete**.\n\n## Sprite info\n\nUnder the Stage you can rename the sprite, show or hide it, change its size and direction. Always give sprites good names like *Lion* or *Player*, not *Sprite3*.\n\n> **💡 Top tip**\n>\n> Drag sprites on the Stage with the mouse to place them where you want."
+        },
+        {
+          "title": "Learn: Backdrops and costumes",
+          "type": "TEXT",
+          "content": "## Backdrops\n\nClick the **Stage** (bottom right), then the **Backdrops** tab. Choose from the library (Savanna, Blue Sky, Beach, Space…), paint your own, or upload a photo.\n\n## Costumes\n\nClick a sprite, then the **Costumes** tab. Many sprites have 2 or more costumes. Switch between them quickly and the sprite looks like it is walking or dancing.\n\n**Animate!**\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **next costume** (purple Looks)\n  - **wait 0.3 seconds** (orange Control)\n\nThe **forever** loop keeps going until you click the red stop sign.\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **forever** (orange Control)\n>   - **next costume** (purple Looks)\n>\n> - **A.** A smooth, slow walk\n> - **B.** Costumes change so fast it looks like a blur\n> - **C.** Nothing happens\n>\n> *Answer:* B. Costumes change so fast it looks like a blur. Without a wait, Scratch flips costumes super fast. Add a wait to slow it down.\n\n## The Paint editor\n\n- 🖌️ Brush and ⬛ shapes to draw\n- 🪣 Fill colour\n- T Text for letters and names\n- ↔️ Select tool to move and resize\n- Use **Convert to Vector** for smooth shapes you can change later\n\n> **🌟 Make it yours**\n>\n> Right-click a costume › duplicate, then change one small thing (arm position, smile) to make your own animation frames."
+        },
+        {
+          "title": "Build: Animated Name",
+          "type": "TEXT",
+          "content": "Make the letters of your name come alive! Each letter is a sprite that does something when clicked.\n\n## BUILD 1.2: Animated Name\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Delete the cat. Choose a backdrop you like.\n2. Add one sprite for each letter of your first name (search \"Letters\" in Choose a Sprite, or paint them).\n3. For each letter add **when this sprite clicked** (yellow Events) and one action: **turn right 15 degrees** (blue Motion), **change color effect by 25** (purple Looks) or **change size by 10** (purple Looks).\n\n### ⭐⭐ Extra\n\n4. Make each letter do something different (spin, grow, change colour, play a sound).\n5. Use a **repeat (10)** loop so the spin is smooth: repeat 10 × turn 36 degrees.\n\n### ⭐⭐⭐ Expert\n\n6. When the green flag is clicked, all letters go back to normal: **set size to 100 %** (purple Looks), **clear graphic effects** (purple Looks), **point in direction 90** (blue Motion).\n7. Draw your own sprite in the Paint editor (a smiley face, a star or your initials) with 2 costumes and animate it.\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Animated_Name_YourName`.\n\n✅ **You have finished when** every letter of your name reacts when you click it and the project is saved.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nLet your partner click every letter of your name. Can they guess what each letter will do before they click?"
+        },
+        {
+          "title": "Play: Make the dancer dance",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Put the blocks in order so the sprite dances forever, changing costume every half second.\n\n## The blocks (all mixed up)\n\n- **wait 0.5 seconds** (orange Control)\n- **next costume** (purple Looks)\n- **forever** (orange Control)\n- **when ⚑ clicked** (yellow Events)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n> **💡 Hint**\n>\n> Use a sprite with 2 or more costumes, like the cat or a dancer from the **Dance** sprites.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **next costume** (purple Looks)\n  - **wait 0.5 seconds** (orange Control)\n\n**next costume** and **wait** go inside the forever loop, so the dance keeps going."
+        },
+        {
+          "title": "Play: Too fast to see",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 This script should make the sprite walk slowly. It is a blur! Find the bug.\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **next costume** (purple Looks)\n  - **wait 0 seconds** (orange Control)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. Look at the numbers. Is any number too small?\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **wait 0 seconds** (orange Control).\n\n**Fix:** the wait is **0** seconds, so there is no pause. Change it to **0.3**."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. How is a Scratch costume like one page of a flipbook?\n2. Which letter of your name did the coolest thing? How did you make it do that?\n3. Why is it a good idea to give sprites names like Lion instead of Sprite3?\n\n## 🏠 Take it home\n\n**Screen-free:** make a flipbook from the corner of an old exercise book. Draw a ball bouncing or a bird flapping its wings, one small change on each page, then flip!\n\n**With Scratch at home** (with a parent): paint a sprite of your favourite Kenyan animal with two costumes and make it move with **forever**, **next costume** and **wait**.\n\n## 👪 For parents\n\nToday your child learned about sprites (characters), backdrops (scenes) and costumes, and made animation by switching costumes quickly. They built a project where the letters of their name spin, grow and change colour. Ask them: *\"What happens if you change costumes without a wait block?\"* (It is too fast to see!)"
+        },
+        {
+          "title": "Badge quiz: Sprite Designer 🎨",
+          "type": "QUIZ",
+          "content": "🎨 **Win the \"Sprite Designer\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Sprite Designer 🎨",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is a sprite?",
+                "options": [
+                  "A backdrop",
+                  "A character or object in your project",
+                  "A sound",
+                  "A block"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Where do you change how a sprite looks?",
+                "options": [
+                  "Sounds tab",
+                  "Costumes tab",
+                  "Menu bar",
+                  "Code area"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What do you call the background picture?",
+                "options": [
+                  "Costume",
+                  "Backdrop",
+                  "Sprite",
+                  "Script"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Switching costumes quickly makes…",
+                "options": [
+                  "Sound",
+                  "Animation",
+                  "A new sprite",
+                  "An error"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which loop keeps going until you click stop?",
+                "options": [
+                  "repeat (10)",
+                  "forever",
+                  "wait (1)",
+                  "say"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "How do you delete a sprite?",
+                "options": [
+                  "Right-click it in the Sprite list › delete",
+                  "Press the green flag",
+                  "Change its costume",
+                  "Drag it off the Stage"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s3",
+      "title": "Session 1.3: Motion & Coordinates: Safari Race",
+      "description": "The child learns that the Stage is a map where every spot has an x and a y number, and uses motion blocks to move, glide and bounce animals in a safari race.",
+      "cbc": [
+        "Grade 4 Science & Technology: coding basics (precise instructions for movement)",
+        "Mathematics: position and direction on a grid, number lines with negative numbers",
+        "Computational practice: testing and debugging",
+        "CBC core competency: critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l1-s3-safari-navigator",
+        "name": "Safari Navigator",
+        "emoji": "🦒",
+        "description": "Found spots on the Stage with x and y and raced animals with motion blocks."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Human coordinates",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Find any spot on the Stage with x and y\n- Use motion blocks to move, turn, glide and bounce\n- Build a safari animal race\n\n> **🧩 Unplugged: Classroom map**\n>\n> Make a big + on the floor with tape. The middle is **(0, 0)**. Steps to the right are **+x**, left **−x**, forward **+y**, back **−y**. Call out \"x: 3, y: −2!\" and a student walks there. Then the student calls the next one."
+        },
+        {
+          "title": "Learn: The Stage is a map",
+          "type": "TEXT",
+          "content": "The Stage has an invisible grid. Every spot has two numbers: **x** (left and right) and **y** (up and down).\n\n> **🖼️ Picture: the Stage map**\n>\n> The Stage is drawn as a grid with a + in the middle. The line across is the **x** line (x → grows to the right) and the line up and down is the **y** line (y ↑ grows upwards). The centre is **(0, 0)**. The corners are (-240, 180) top-left, (240, 180) top-right, (-240, -180) bottom-left and (240, -180) bottom-right. A mango 🥭 sits at **x: 120, y: 80** (right of centre and up) and a giraffe 🦒 stands at **x: -140, y: -100** (left of centre and down).\n\n| Spot | x | y |\n| --- | --- | --- |\n| Centre | 0 | 0 |\n| Top-left corner | -240 | 180 |\n| Top-right corner | 240 | 180 |\n| Bottom-left corner | -240 | -180 |\n| Bottom-right corner | 240 | -180 |\n\n> **💡 Top tip**\n>\n> Move your mouse over the Stage in Scratch: the x and y numbers under the Stage change as you move. Use this to find exact spots.\n\n> **Quick check**\n>\n> Where is x: 0, y: 180?\n>\n> - **A.** Middle of the right edge\n> - **B.** Middle of the top edge\n> - **C.** Bottom-left corner\n> - **D.** Centre\n>\n> *Answer:* B. Middle of the top edge. x = 0 is the middle (left and right), y = 180 is the very top."
+        },
+        {
+          "title": "Learn: Motion blocks",
+          "type": "TEXT",
+          "content": "**🔵 Motion blocks**\n\n- **move 10 steps** (blue Motion): forward in the direction it faces\n- **turn right 15 degrees** (blue Motion): clockwise\n- **turn left 15 degrees** (blue Motion): anticlockwise\n- **go to x: 0 y: 0** (blue Motion): jump straight to a spot\n- **glide 1 secs to x: 0 y: 0** (blue Motion): slide smoothly to a spot\n- **point in direction 90** (blue Motion): 90 right · 0 up · -90 left · 180 down\n- **change x by 10** (blue Motion): right (+) or left (−)\n- **change y by 10** (blue Motion): up (+) or down (−)\n- **if on edge, bounce** (blue Motion): turn around at the edge\n\n## Walking cat\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **move 10 steps** (blue Motion)\n  - **if on edge, bounce** (blue Motion)\n  - **next costume** (purple Looks)\n  - **wait 0.1 seconds** (orange Control)\n\n> **⚠️ Upside-down cat?**\n>\n> Cat walking upside down after bouncing? Click the sprite, then **Direction** under the Stage and choose the **left/right** rotation style ↔. Or add the block **set rotation style left-right** (blue Motion).\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **go to x: 0 y: 0** (blue Motion)\n> - **glide 2 secs to x: 200 y: 0** (blue Motion)\n>\n> - **A.** Jumps to the right edge\n> - **B.** Slides from the centre towards the right for 2 seconds\n> - **C.** Slides up\n>\n> *Answer:* B. Slides from the centre towards the right for 2 seconds. Glide moves smoothly. Positive x is to the right."
+        },
+        {
+          "title": "Build: Safari Race",
+          "type": "TEXT",
+          "content": "Three animals race across the savanna to the finish line!\n\n## BUILD 1.3: Safari Race\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Choose the **Savanna** backdrop (or paint a road and a finish line).\n2. Add 3 animals. Put them on the left at x: -200, each at a different y.\n3. Give each animal: **when ⚑ clicked** (yellow Events), **go to x: -200 y: 100** (blue Motion) (its own y), then **glide 3 secs to x: 200 y: 100** (blue Motion).\n\n### ⭐⭐ Extra\n\n4. Make each animal glide at a different speed (2, 3 and 4 seconds). Who wins?\n5. When an animal finishes, it says \"I win!\" or \"Next time!\"\n\n### ⭐⭐⭐ Expert\n\n6. Use **glide pick random 2 to 5 secs to x: 200 y: 100** (blue Motion) (from Operators) so the winner is different every race!\n7. Add a referee sprite that counts \"3… 2… 1… GO!\" before the race starts (use wait blocks on the animals).\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Safari_Race_YourName`.\n\n✅ **You have finished when** all three animals start on the left and race to the right when ⚑ is clicked.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nRun the race three times while your partner guesses the winner each time. Explain how you chose each animal's y number."
+        },
+        {
+          "title": "Play: Find the spot!",
+          "type": "TEXT",
+          "content": "📍 **Coordinates game**\n\nThe online version asked you to click a spot or find the mango 🥭. You can play it in Scratch with your partner.\n\n## Game 1: Go to the spot\n\n1. Open Scratch and move your mouse over the Stage. Watch the **x** and **y** numbers under the Stage change.\n2. Your partner calls out a spot, like \"x: 120, y: 80!\"\n3. Move the mouse to that spot. Your partner checks the numbers.\n4. Swap. Get 5 in a row! 🎯\n\nSpots to try: x: 120, y: 80 · x: -140, y: -100 · x: 200, y: 0 · x: 0, y: -160 · x: -220, y: 160.\n\n## Game 2: Where is the mango?\n\nDrag a fruit sprite (or any sprite) to a spot, then read its x and y under the Stage. Now answer these on paper first:\n\n1. The mango is at **x: 0, y: 160**. Is it near the top, the bottom or the middle?\n2. The mango is at **x: -200, y: 150**. Which corner is it close to?\n3. The mango is at **x: 200, y: 0**. Where is it?\n4. The mango is in the bottom-right part of the Stage. Which spot fits: **x: 160, y: -120** or **x: -160, y: 120**?\n5. The mango is at the very centre. What are its coordinates?\n\n> **💡 Remember**\n>\n> x goes left and right. y goes up and down.\n\n## Check your answer\n\n1. Near the top, in the middle (x: 0 is the middle, y: 160 is high).\n2. The top-left corner (negative x is left, big y is up).\n3. The middle of the right side.\n4. **x: 160, y: -120** (positive x is right, negative y is down).\n5. **x: 0, y: 0**."
+        },
+        {
+          "title": "Play: Mission: Star hunt",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Star hunt\n\nKobe is at the centre (x: 0, y: 0). Visit the three stars **in order**: ⭐1, then ⭐2, then ⭐3. Use **go to x: y:** or **glide** with the right numbers.\n\n## Set up\n\nAdd three Star sprites. Click each one and type its x and y in the sprite info under the Stage:\n\n| Star | x | y |\n| --- | --- | --- |\n| ⭐1 | 150 | 100 |\n| ⭐2 | -160 | 80 |\n| ⭐3 | -100 | -120 |\n\n## Your checklist\n\n1. Visit star 1 at x: 150, y: 100.\n2. Then star 2 at x: -160, y: 80.\n3. Then star 3 at x: -100, y: -120.\n4. ⭐⭐ Extra: use **glide** so Kobe slides smoothly.\n\nWork with your partner: the **driver** builds in Scratch, the **navigator** reads the mission and checks each step. Swap for the next mission.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **go to x: 0 y: 0** (blue Motion)\n- **glide 1 secs to x: 150 y: 100** (blue Motion)\n- **glide 1 secs to x: -160 y: 80** (blue Motion)\n- **glide 1 secs to x: -100 y: -120** (blue Motion)\n\nUsing **go to** instead of glide also works, but Kobe jumps instead of sliding."
+        },
+        {
+          "title": "Play: The giraffe goes the wrong way",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 The giraffe should glide to the TOP of the Stage. It goes down! Find the bug.\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when ⚑ clicked** (yellow Events)\n- **go to x: 0 y: 0** (blue Motion)\n- **glide 2 secs to x: 0 y: -150** (blue Motion)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. Is y for the top a positive or a negative number?\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **glide 2 secs to x: 0 y: -150** (blue Motion).\n\n**Fix:** y: **-150** is near the bottom. For the top use **y: 150**."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. Where is x: 0, y: 0 on the Stage? How would you explain it to a friend who has never seen Scratch?\n2. In the Safari Race, how could you make the race fair? How could you make it surprising?\n3. Where else do people use numbers to find places? Think of maps and phones.\n\n## 🏠 Take it home\n\n**Screen-free:** draw a big + on paper and label the middle (0, 0). Hide a small object (a bottle top is perfect) on a spot and give a family member the x and y to find it. Then swap.\n\n**With Scratch at home** (with a parent): make a zebra, a giraffe and an elephant race to Lake Victoria. Who wins when you change the glide seconds?\n\n## 👪 For parents\n\nToday your child learned that the Scratch Stage is a map: x tells how far left or right, and y tells how far up or down. They made animals glide in a Safari Race. This is early work with coordinates and negative numbers. Ask them: *\"Where would a sprite at y: 170 be?\"* (Near the top.)"
+        },
+        {
+          "title": "Badge quiz: Safari Navigator 🦒",
+          "type": "QUIZ",
+          "content": "🦒 **Win the \"Safari Navigator\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Safari Navigator 🦒",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What are the coordinates of the centre of the Stage?",
+                "options": [
+                  "x: 240, y: 180",
+                  "x: 0, y: 0",
+                  "x: 100, y: 100",
+                  "x: -240, y: -180"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which number tells how far left or right?",
+                "options": [
+                  "x",
+                  "y",
+                  "direction",
+                  "size"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "A sprite at y: 170 is…",
+                "options": [
+                  "Near the top",
+                  "Near the bottom",
+                  "At the left",
+                  "In the centre"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block slides smoothly?",
+                "options": [
+                  "go to x: 0 y: 0",
+                  "glide 1 secs to x: 0 y: 0",
+                  "move 10 steps"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Direction 90 means the sprite faces…",
+                "options": [
+                  "Up",
+                  "Right",
+                  "Left",
+                  "Down"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "The cat walks upside down after bouncing. What do you change?",
+                "options": [
+                  "The backdrop",
+                  "The rotation style to left-right",
+                  "The costume",
+                  "The sound"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s4",
+      "title": "Session 1.4: Pen & Loops: Shape Art",
+      "description": "The child draws with the Pen, uses repeat loops to make code shorter and discovers the shape secret: turn angle = 360 ÷ number of sides, ending with the Kenyan flag.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (loops and patterns)",
+        "Mathematics: geometry (2D shapes, angles and turns, a full turn is 360°)",
+        "Social Studies: citizenship (the national flag as a national symbol)",
+        "Computational concept: loops and nested loops"
+      ],
+      "badge": {
+        "key": "scratch-l1-s4-loop-artist",
+        "name": "Loop Artist",
+        "emoji": "🌀",
+        "description": "Drew shapes with the Pen and used repeat loops and the shape secret."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Walk a square",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Draw with the Pen extension\n- Use repeat loops to make code shorter\n- Discover the shape secret: 360 ÷ sides\n- Draw the Kenyan flag\n\n> **🧩 Unplugged: Walk a square**\n>\n> A volunteer walks a square: \"walk 4 steps, turn right; walk 4 steps, turn right…\" How many times did we say the same thing? **4!** Instead we can say: **\"repeat 4 times: walk 4 steps, turn right\"**. That is a **loop**."
+        },
+        {
+          "title": "Learn: Drawing with the Pen",
+          "type": "TEXT",
+          "content": "The Pen blocks make your sprite draw a line wherever it moves, like a pen on paper. They are an **Extension**:\n\n1. Click the blue **Add Extension** button at the bottom left.\n2. Choose **Pen**.\n3. Green Pen blocks appear in the palette.\n\n**🟢 Pen blocks**\n\n- **erase all** (green Pen): clear all drawings\n- **pen down** (green Pen): start drawing\n- **pen up** (green Pen): stop drawing\n- **set pen color to red** (green Pen): choose a colour\n- **change pen color by 10** (green Pen): rainbow!\n- **set pen size to 1** (green Pen): line thickness\n- **stamp** (green Pen): print a copy of the sprite\n\n## A square the long way\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n- **move 100 steps** (blue Motion)\n- **turn right 90 degrees** (blue Motion)\n- **pen up** (green Pen)\n\n## A square with a loop\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat 4** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 90 degrees** (blue Motion)\n- **pen up** (green Pen)\n\nSame square, much less code! The blocks **inside** the loop run 4 times."
+        },
+        {
+          "title": "Learn: The shape secret",
+          "type": "TEXT",
+          "content": "> **🌟 The shape secret**\n>\n> **Turn angle = 360 ÷ number of sides**. Square: 360 ÷ 4 = 90°. Triangle: 360 ÷ 3 = 120°. Hexagon: 360 ÷ 6 = 60°.\n\n| Shape | Sides | Turn |\n| --- | --- | --- |\n| Triangle | 3 | 120° |\n| Square | 4 | 90° |\n| Pentagon | 5 | 72° |\n| Hexagon | 6 | 60° |\n| Octagon | 8 | 45° |\n| Circle (almost!) | 360 | 1° |\n| 5-pointed star ⭐ | 5 | 144° |\n\n**Star**\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat 5** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 144 degrees** (blue Motion)\n- **pen up** (green Pen)\n\n## Loops inside loops\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat 36** (orange Control)\n  - **repeat 4** (orange Control)\n    - **move 80 steps** (blue Motion)\n    - **turn right 90 degrees** (blue Motion)\n  - **turn right 10 degrees** (blue Motion)\n\nThis draws 36 squares, each turned a little: a beautiful flower!\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **pen down** (green Pen)\n> - **repeat 3** (orange Control)\n>   - **move 100 steps** (blue Motion)\n>   - **turn right 120 degrees** (blue Motion)\n>\n> - **A.** A square\n> - **B.** A triangle\n> - **C.** A straight line\n> - **D.** A circle\n>\n> *Answer:* B. A triangle. 3 sides and 120° turns: a triangle!"
+        },
+        {
+          "title": "Build: Shape Art and the Kenyan Flag",
+          "type": "TEXT",
+          "content": "Make a gallery of shapes, then draw the Kenyan flag with a thick pen.\n\n## BUILD 1.4: Shape Art and the Kenyan Flag\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Add the Pen extension. Draw a square and a triangle using **repeat**.\n2. Draw a hexagon (6 sides, turn 60°).\n3. Use **set pen color to red** (green Pen) to give each shape a different colour.\n\n### ⭐⭐ Extra\n\n4. Draw a 5-pointed star (repeat 5, turn 144°).\n5. Draw a rainbow pattern: put **change pen color by 10** (green Pen) inside your loop.\n6. Draw the letter of your first name with pen blocks.\n\n### ⭐⭐⭐ Expert\n\n7. **Kenyan flag:** set pen size to 80, then draw black, red and green stripes using go to x: y: and move. Add thin white lines between them.\n8. Draw a flower with nested loops (repeat 36: repeat 4 square, turn 10).\n9. Draw a spiral: move 1, 2, 3… steps getting longer each time (hint: ask your instructor about variables!).\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Shape_Art_and_the_Kenyan_Flag_YourName`.\n\n✅ **You have finished when** you have at least 3 different shapes drawn with repeat loops, in different colours.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nShow your gallery of shapes. Point to one loop and tell your partner the turn angle and how you worked it out."
+        },
+        {
+          "title": "Play: Shape secret explorer",
+          "type": "TEXT",
+          "content": "🔷 **Shape secret explorer**\n\nThe online version drew shapes for you. You can explore the same secret in Scratch with the Pen.\n\n## Build the explorer\n\n1. Add the **Pen** extension.\n2. Build this script. The two numbers marked **N** and **T** are the ones you change.\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat N** (orange Control)\n  - **move 80 steps** (blue Motion)\n  - **turn right T degrees** (blue Motion)\n- **pen up** (green Pen)\n\n3. Pick a number of sides **N** from 3 to 12. Work out the turn **T = 360 ÷ N**. Click ⚑ and watch.\n4. For big numbers of sides, make the move smaller (try 40 steps) so the shape stays on the Stage.\n\n## Star secret (odd numbers only)\n\nFor a star with **N** points (5, 7, 9…) the turn is **180 − 180 ÷ N**. Try N = 5 and N = 7.\n\n## Fill in the table with your partner\n\n| Sides N | Shape | Turn T |\n| --- | --- | --- |\n| 3 | ? | ? |\n| 4 | ? | ? |\n| 5 | ? | ? |\n| 6 | ? | ? |\n| 8 | ? | ? |\n| 10 | ? | ? |\n| 5 (star) | ? | ? |\n\n## Check your answer\n\n| Sides N | Shape | Turn T |\n| --- | --- | --- |\n| 3 | triangle | 120° |\n| 4 | square | 90° |\n| 5 | pentagon | 72° |\n| 6 | hexagon | 60° |\n| 8 | octagon | 45° |\n| 10 | decagon | 36° |\n| 5 (star) | 5-pointed star | 144° |\n\nA 7-pointed star turns 180 − 180 ÷ 7, which is about 154.3°."
+        },
+        {
+          "title": "Play: Mission: Square",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Square\n\nDraw a **square** with sides of 100 steps. Then make your script shorter with a **repeat** loop. Add the **Pen** extension first.\n\n## Your checklist\n\n1. Draw a closed square (4 equal sides, 90° turns).\n2. Use a repeat loop.\n3. ⭐⭐ Extra: your script has 5 blocks or fewer (not counting the hat block).\n\n> **💡 Hint**\n>\n> Walk a square in your head: move, turn, move, turn… What repeats? How many times?\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **pen down** (green Pen)\n- **repeat 4** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 90 degrees** (blue Motion)\n\nThat is only 4 blocks under the hat, so it passes the ⭐⭐ Extra too."
+        },
+        {
+          "title": "Play: Mission: Triangle",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Triangle\n\nDraw a **triangle** with 3 equal sides. Hint: the turn is 360 ÷ 3.\n\n## Your checklist\n\n1. Draw a closed triangle (3 equal sides).\n2. Use a repeat loop.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **pen down** (green Pen)\n- **repeat 3** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 120 degrees** (blue Motion)\n\n360 ÷ 3 = 120, so each turn is 120 degrees."
+        },
+        {
+          "title": "Play: Mission: Honeycomb hexagon",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Honeycomb hexagon\n\nDraw a **hexagon** (6 sides), like a cell in a honeycomb 🐝. Turn = 360 ÷ 6.\n\n## Your checklist\n\n1. Draw a closed hexagon.\n2. Use a repeat loop.\n3. ⭐⭐ Extra: each side a different colour (use **change pen color by 10** (green Pen)).\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **pen down** (green Pen)\n- **repeat 6** (orange Control)\n  - **move 80 steps** (blue Motion)\n  - **turn right 60 degrees** (blue Motion)\n  - **change pen color by 10** (green Pen)\n\nThe **change pen color** block inside the loop gives every side a new colour."
+        },
+        {
+          "title": "Play: Mission: Star",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Star\n\nDraw a **5-pointed star**. Secret: repeat 5 times, turn 144 degrees!\n\n## Your checklist\n\n1. Draw a closed 5-pointed star.\n2. Use a repeat loop.\n3. ⭐⭐ Extra: a thick, coloured star (pen size 5 or more, and a colour that is not the starting blue).\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **set pen size to 5** (green Pen)\n- **set pen color to yellow** (green Pen)\n- **pen down** (green Pen)\n- **repeat 5** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 144 degrees** (blue Motion)\n\nThe first two blocks are the ⭐⭐ Extra."
+        },
+        {
+          "title": "Play: Mission: Kenyan flag",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Kenyan flag 🇰🇪\n\n⭐⭐⭐ Expert: draw the three big stripes of the **Kenyan flag**: black at the top, red in the middle, green at the bottom. Use a big pen size (about 80) and **go to x: y:** to start each stripe.\n\n> **💡 Tip**\n>\n> Start each stripe at x: -200 and move 400 steps. Lift the pen with **pen up** before you jump to the next stripe. To choose a colour, click the colour circle in the **set pen color to** block and slide it to black, red or green.\n\n## Your checklist\n\n1. A thick black stripe.\n2. A thick red stripe below the black.\n3. A thick green stripe below the red.\n4. ⭐⭐ Extra: thin white lines between the stripes.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **set pen size to 80** (green Pen)\n- **point in direction 90** (blue Motion)\n- **pen up** (green Pen)\n- **go to x: -200 y: 80** (blue Motion)\n- **set pen color to black** (green Pen)\n- **pen down** (green Pen)\n- **move 400 steps** (blue Motion)\n- **pen up** (green Pen)\n- **go to x: -200 y: 0** (blue Motion)\n- **set pen color to red** (green Pen)\n- **pen down** (green Pen)\n- **move 400 steps** (blue Motion)\n- **pen up** (green Pen)\n- **go to x: -200 y: -80** (blue Motion)\n- **set pen color to green** (green Pen)\n- **pen down** (green Pen)\n- **move 400 steps** (blue Motion)\n- **pen up** (green Pen)\n\nFor the ⭐⭐ Extra, set the pen size to 8 and the colour to white, then draw two more lines from x: -200 at **y: 40** and **y: -40**."
+        },
+        {
+          "title": "Play: Mission: Flower (nested loops)",
+          "type": "TEXT",
+          "content": "In the online course this was a Code Stage mission with **Kobe the tortoise** 🐢. Here you do it in Scratch itself. Choose any animal sprite to be Kobe (or paint a tortoise in the Paint editor).\n\n## 🎯 Mission: Flower (nested loops)\n\n⭐⭐⭐ Expert: draw a **flower**: repeat a square 12 times, turning 30 degrees after each square. That is a loop inside a loop!\n\n## Your checklist\n\n1. Use a repeat inside a repeat (a nested loop).\n2. Draw at least 48 lines (12 squares of 4 sides).\n\n> **💡 Hint**\n>\n> 12 × 30 = 360, so the flower goes all the way round.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat 12** (orange Control)\n  - **repeat 4** (orange Control)\n    - **move 80 steps** (blue Motion)\n    - **turn right 90 degrees** (blue Motion)\n  - **turn right 30 degrees** (blue Motion)\n  - **change pen color by 10** (green Pen)\n\nThe **change pen color** block is optional, for a rainbow flower."
+        },
+        {
+          "title": "Play: Draw a triangle",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Put the blocks in order to draw a triangle.\n\n## The blocks (all mixed up)\n\n- **repeat 3** (orange Control)\n- **turn right 120 degrees** (blue Motion)\n- **erase all** (green Pen)\n- **when ⚑ clicked** (yellow Events)\n- **move 100 steps** (blue Motion)\n- **pen up** (green Pen)\n- **pen down** (green Pen)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n> **💡 Hint**\n>\n> Add the **Pen** extension first. Clean the Stage, put the pen down, draw, then lift the pen.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **erase all** (green Pen)\n- **pen down** (green Pen)\n- **repeat 3** (orange Control)\n  - **move 100 steps** (blue Motion)\n  - **turn right 120 degrees** (blue Motion)\n- **pen up** (green Pen)"
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. Why is a loop better than copying the same blocks again and again?\n2. How did you work out the turn for a hexagon? Could you do the same for an 8-sided shape?\n3. Where do you see shapes like hexagons and stars around you in Kenya?\n\n## 🏠 Take it home\n\n**Screen-free:** walk a square in the compound or the corridor with a family member calling \"repeat 4: walk 4 steps, turn right\". Then try a triangle. How big is each turn?\n\n**With Scratch at home** (with a parent): draw the Kenyan flag 🇰🇪 with the Pen, or a honeycomb pattern of hexagons.\n\n## 👪 For parents\n\nToday your child used the Pen to draw shapes and learned that a **repeat loop** makes code shorter. They also found the shape secret: the turn angle is 360 ÷ the number of sides. Ask them: *\"What is the turn angle for a square? And for a triangle?\"* (90° and 120°.) Spotting shapes together on a walk is a lovely follow-up."
+        },
+        {
+          "title": "Badge quiz: Loop Artist 🌀",
+          "type": "QUIZ",
+          "content": "🌀 **Win the \"Loop Artist\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Loop Artist 🌀",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Where do you find the Pen blocks?",
+                "options": [
+                  "Motion",
+                  "Add Extension › Pen",
+                  "Looks",
+                  "Sound"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Why use a repeat loop?",
+                "options": [
+                  "To make code shorter when you do something many times",
+                  "To change the backdrop",
+                  "To add sound",
+                  "To delete sprites"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What is the turn angle for a square?",
+                "options": [
+                  "45°",
+                  "60°",
+                  "90°",
+                  "120°"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What is the turn angle for a hexagon (6 sides)?",
+                "options": [
+                  "60°",
+                  "90°",
+                  "72°",
+                  "30°"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block starts drawing?",
+                "options": [
+                  "pen up",
+                  "pen down",
+                  "erase all",
+                  "stamp"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What does this script draw? pen down, then repeat 5 times: move 100 steps, turn right 144 degrees.",
+                "options": [
+                  "A pentagon",
+                  "A 5-pointed star",
+                  "A square",
+                  "A circle"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s5",
+      "title": "Session 1.5: Looks & Sound: Talking Animals",
+      "description": "The child makes sprites talk, think, grow and change colour, adds sounds and their own recorded voice, and uses wait blocks so two animals take turns in a conversation.",
+      "cbc": [
+        "Grade 4 Science & Technology: coding basics (sequence and timing)",
+        "Languages (English and Kiswahili): dialogue and oral storytelling",
+        "Computational concept: parallelism (two sprites running at the same time)",
+        "CBC core competency: communication and collaboration"
+      ],
+      "badge": {
+        "key": "scratch-l1-s5-story-teller",
+        "name": "Story Teller",
+        "emoji": "🗣️",
+        "description": "Made animals talk in turns with Looks, Sound and wait blocks."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Freeze frame drama",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Make sprites talk and think\n- Take turns using wait blocks\n- Use size, effects, show and hide\n- Add sounds and record your voice\n\n> **🧩 Unplugged: Freeze frame**\n>\n> Two volunteers act a short conversation. The class shouts \"**Wait!**\" between lines. Why is waiting important? If both talk at once, nobody understands. In Scratch, **wait** blocks make sprites take turns."
+        },
+        {
+          "title": "Learn: Looks blocks",
+          "type": "TEXT",
+          "content": "**🟣 Looks blocks**\n\n- **say Hello! for 2 seconds** (purple Looks): speech bubble, then it goes\n- **think Hmm... for 2 seconds** (purple Looks): thought bubble\n- **say Hello!** (purple Looks): bubble stays\n- **switch costume to costume2** (purple Looks): pick a costume\n- **switch backdrop to Savanna** (purple Looks): change the scene\n- **change size by 10** (purple Looks): bigger (+) or smaller (−)\n- **set size to 100 %** (purple Looks): 100% = normal size\n- **show** (purple Looks): appear\n- **hide** (purple Looks): disappear\n- **change color effect by 25** (purple Looks): colour, ghost, whirl, fisheye, pixelate…\n- **clear graphic effects** (purple Looks): back to normal\n\n## A conversation at the waterhole\n\n*Script 1:*\n\n- **when ⚑ clicked** (yellow Events)\n- **say Habari yako, Twiga! for 2 seconds** (purple Looks)\n- **wait 2 seconds** (orange Control)\n- **say Race you to the river! for 2 seconds** (purple Looks)\n\n*Script 2:*\n\n- **when ⚑ clicked** (yellow Events)\n- **wait 2 seconds** (orange Control)\n- **say Nzuri sana! How are you? for 2 seconds** (purple Looks)\n- **wait 2 seconds** (orange Control)\n- **say You are on! for 2 seconds** (purple Looks)\n\n> **💡 Top tip**\n>\n> Add up the seconds: the lion talks for 2, so the giraffe waits 2 before answering. Each sprite waits while the other one speaks.\n\n## Visual effects\n\n- **when this sprite clicked** (yellow Events)\n- **repeat 20** (orange Control)\n  - **change color effect by 10** (purple Looks)\n  - **change size by 5** (purple Looks)\n  - **wait 0.1 seconds** (orange Control)\n- **set size to 100 %** (purple Looks)\n- **clear graphic effects** (purple Looks)"
+        },
+        {
+          "title": "Learn: Sound blocks",
+          "type": "TEXT",
+          "content": "**🩷 Sound blocks**\n\n- **play sound Meow until done** (pink Sound): plays, then the next block\n- **start sound Meow** (pink Sound): plays while the next blocks run\n- **stop all sounds** (pink Sound): silence\n- **change pitch effect by 10** (pink Sound): higher or lower voice\n- **set volume to 100 %** (pink Sound): how loud\n\n1. Click the **Sounds** tab.\n2. Click the speaker button (bottom left) to choose a sound, or the 🎤 to **record your voice**.\n3. Record \"Karibu Digitika Academy!\" and play it when the flag is clicked.\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **start sound Roar** (pink Sound)\n> - **say I am the king! for 2 seconds** (purple Looks)\n>\n> - **A.** The roar plays, then the lion speaks\n> - **B.** The roar plays and the lion speaks at the same time\n> - **C.** Only the roar plays\n>\n> *Answer:* B. The roar plays and the lion speaks at the same time. \"start sound\" does not wait, so the next block runs straight away.\n\n> **⚠️ Headphones**\n>\n> Use headphones in class so everyone can hear their own project!"
+        },
+        {
+          "title": "Build: Talking Animals",
+          "type": "TEXT",
+          "content": "Make a funny conversation between two animals, with sounds and effects.\n\n## BUILD 1.5: Talking Animals\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Choose a backdrop and two animal sprites facing each other.\n2. Write a conversation with at least **4 lines each**, taking turns with wait blocks.\n3. Add one sound for each animal (from the library).\n\n### ⭐⭐ Extra\n\n4. Record your own voice for one line.\n5. When an animal gets excited, it grows and changes colour, then goes back to normal.\n6. Add a **think** bubble for a secret thought.\n\n### ⭐⭐⭐ Expert\n\n7. Make a \"haunted\" scene: dark backdrop, spooky sound, a ghost that appears and disappears with show/hide and the ghost effect.\n8. Add a narrator who introduces the story at the start and says \"The End\" at the finish.\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Talking_Animals_YourName`.\n\n✅ **You have finished when** two animals talk in turns (no talking over each other), with at least one sound.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nPlay your conversation. Your partner listens for any lines that talk over each other. Fix them together."
+        },
+        {
+          "title": "Play: Take turns talking",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Order the giraffe's script so it answers AFTER the lion finishes speaking for 2 seconds.\n\n## The blocks (all mixed up)\n\n- **say Nzuri sana! for 2 seconds** (purple Looks)\n- **when ⚑ clicked** (yellow Events)\n- **wait 2 seconds** (orange Control)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n> **💡 Set up**\n>\n> Give the lion this script first: **when ⚑ clicked** (yellow Events) then **say Habari yako, Twiga! for 2 seconds** (purple Looks). Then build the giraffe's script.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **wait 2 seconds** (orange Control)\n- **say Nzuri sana! for 2 seconds** (purple Looks)\n\nThe giraffe waits 2 seconds while the lion speaks, then answers."
+        },
+        {
+          "title": "Play: Everyone talks at once",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 The two animals should take turns, but both speak at the same time. This is the giraffe's script. Find the bug.\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when ⚑ clicked** (yellow Events)\n- **say Nzuri sana! How are you? for 2 seconds** (purple Looks)\n- **wait 2 seconds** (orange Control)\n- **say You are on! for 2 seconds** (purple Looks)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. The lion's script starts with a 2 second line. What should the giraffe do while the lion is talking?\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **say Nzuri sana! How are you? for 2 seconds** (purple Looks): it runs straight away, at the same time as the lion.\n\n**Fix:** the giraffe needs **wait 2 seconds** (orange Control) **before** its first line, so the lion speaks first."
+        },
+        {
+          "title": "Play: Debug detective: The sound plays over the words",
+          "type": "TEXT",
+          "content": "🕵️ **Debug detective**\n\nHelp a friend fix their talking animal project.\n\nRead each clue with your partner. Talk about which choice is best **before** you look at the answers at the bottom.\n\n## Clue 1\n\nAmani's lion should ROAR, and only then say \"I am the king!\". But the words appear while the roar is still playing. Her script uses **start sound Roar**. What is happening?\n\n- **A.** \"start sound\" plays the sound and goes straight to the next block\n- **B.** The computer is too slow\n\n## Clue 2\n\nHow should she fix it?\n\n- **A.** Delete the sound\n- **B.** Use \"play sound Roar until done\" so Scratch waits for the roar to finish\n\n## Check your answer\n\n- **Clue 1:** A. Speed is not the problem. Look at which sound block she used.\n- **Clue 2:** B. She wants the roar! There is a block that waits for it.\n\n**Case closed!** \"play sound until done\" waits, and \"start sound\" does not. Both are useful: use start sound for background music.\n\nTry it in Scratch: build both versions with a lion sprite and listen to the difference."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. Why did the animals need wait blocks to take turns?\n2. What is the difference between \"start sound\" and \"play sound until done\"?\n3. What story from home, or from a Kenyan folktale, would you turn into a talking-animal project?\n\n## 🏠 Take it home\n\n**Screen-free:** act out a short story with a family member, like Hare and Tortoise (Sungura na Kobe). Shout \"Wait!\" between lines, just like the class did. Write the conversation on paper as a script for two sprites.\n\n**With Scratch at home** (with a parent): record a family member saying \"Karibu!\" in the Sounds tab and make a sprite play it when clicked. Keep it to first names or greetings only, and keep the project on your computer.\n\n## 👪 For parents\n\nToday your child made animals talk, think and change size and colour, and added sounds and their own voice. They learned that **wait** blocks help sprites take turns, just like people in a conversation. Ask them: *\"How did you stop your animals talking at the same time?\"* If they want to record your voice for a project, it is a great chance to talk about keeping recordings private."
+        },
+        {
+          "title": "Badge quiz: Story Teller 🗣️",
+          "type": "QUIZ",
+          "content": "🗣️ **Win the \"Story Teller\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Story Teller 🗣️",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block shows a thought bubble?",
+                "options": [
+                  "say Hello! for 2 seconds",
+                  "think Hmm... for 2 seconds",
+                  "show"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "How do you make two sprites take turns talking?",
+                "options": [
+                  "Use wait blocks",
+                  "Use bigger fonts",
+                  "Delete one sprite",
+                  "Use pen down"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block makes a sprite disappear?",
+                "options": [
+                  "hide",
+                  "show",
+                  "clear graphic effects"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "set size to (100) % means…",
+                "options": [
+                  "Very big",
+                  "Normal size",
+                  "Invisible",
+                  "Half size"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which sound block waits until the sound finishes?",
+                "options": [
+                  "start sound Meow",
+                  "play sound Meow until done",
+                  "stop all sounds"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Where do you record your own voice?",
+                "options": [
+                  "Costumes tab",
+                  "Sounds tab",
+                  "Backdrops tab",
+                  "Menu bar"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s6",
+      "title": "Session 1.6: Music & Dance Party",
+      "description": "The child uses the Music extension to play notes and drums, builds beats with loops and runs several scripts at the same time in a dance party.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (loops and patterns)",
+        "Creative Arts: music (beat, rhythm, pitch and tempo)",
+        "Computational concept: loops and parallelism",
+        "CBC core competency: creativity and imagination"
+      ],
+      "badge": {
+        "key": "scratch-l1-s6-dj-coder",
+        "name": "DJ Coder",
+        "emoji": "🎧",
+        "description": "Made music and beats with the Music extension and loops."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Body percussion",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Play notes and drums with the Music extension\n- Make beats with loops\n- Build a dance party with music, dancers and flashing lights\n\n> **🧩 Unplugged: Clap the loop**\n>\n> The class claps a pattern: **clap, clap, stamp**. Repeat it 4 times. That is a loop! Now one group plays a different loop at the same time. That is two scripts running together, like two sprites in Scratch."
+        },
+        {
+          "title": "Learn: The Music extension",
+          "type": "TEXT",
+          "content": "Add the **Music** extension (bottom-left blue button). You get instrument and drum blocks.\n\n**🎵 Music blocks**\n\n- **play drum (1) Snare Drum for 0.25 beats** (green Music): a drum hit\n- **rest for 0.25 beats** (green Music): a silent pause\n- **play note 60 for 0.5 beats** (green Music): a note: 60 is middle C (Do)\n- **set instrument to (1) Piano** (green Music): piano, guitar, marimba (19)…\n- **set tempo to 60** (green Music): speed in beats per minute\n\n| Note | Do | Re | Mi | Fa | Sol | La | Ti | Do |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Number | 60 | 62 | 64 | 65 | 67 | 69 | 71 | 72 |\n\n**Do Re Mi Fa Sol on marimba**\n\n- **when ⚑ clicked** (yellow Events)\n- **set instrument to (19) Marimba** (green Music)\n- **play note 60 for 0.5 beats** (green Music)\n- **play note 62 for 0.5 beats** (green Music)\n- **play note 64 for 0.5 beats** (green Music)\n- **play note 65 for 0.5 beats** (green Music)\n- **play note 67 for 1 beats** (green Music)\n\n## A beat that loops\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **play drum (1) Snare Drum for 0.5 beats** (green Music)\n  - **play drum (2) Bass Drum for 0.25 beats** (green Music)\n  - **play drum (2) Bass Drum for 0.25 beats** (green Music)\n\n> **💡 Top tip**\n>\n> Each sprite can play its own loop. Give the drums to one sprite and the melody to another, and they play together like a band!"
+        },
+        {
+          "title": "Learn: Making things dance",
+          "type": "TEXT",
+          "content": "*Script 1:*\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **next costume** (purple Looks)\n  - **turn right 15 degrees** (blue Motion)\n  - **wait 0.25 seconds** (orange Control)\n  - **turn left 15 degrees** (blue Motion)\n  - **wait 0.25 seconds** (orange Control)\n\n*Script 2:*\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **change color effect by 25** (purple Looks)\n  - **wait 0.5 seconds** (orange Control)\n\nSearch the sprite library for **Dance** to find sprites with many dance costumes.\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **repeat 4** (orange Control)\n>   - **play note 60 for 0.5 beats** (green Music)\n> - **play note 72 for 1 beats** (green Music)\n>\n> - **A.** 4 low notes, then 1 high note\n> - **B.** 1 high note, then 4 low notes\n> - **C.** 5 notes all the same\n>\n> *Answer:* A. 4 low notes, then 1 high note. The loop plays note 60 four times, then the block after the loop plays 72."
+        },
+        {
+          "title": "Build: Dance Party",
+          "type": "TEXT",
+          "content": "Make a dance party with music, dancers and flashing lights!\n\n## BUILD 1.6: Dance Party\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Choose a dance backdrop (e.g. Spotlight or Concert) and 2 dancer sprites.\n2. Make each dancer dance forever with next costume and a wait.\n3. Add the Music extension and make a drum beat that loops forever.\n\n### ⭐⭐ Extra\n\n4. Play a short melody (try Twinkle Twinkle: 60 60 67 67 69 69 67).\n5. Make the backdrop flash colours with change color effect.\n6. Press space to make a dancer jump (change y by 50, wait, change y by -50).\n\n### ⭐⭐⭐ Expert\n\n7. Play your school anthem or a song you know with play note blocks.\n8. Make the dancers speed up when you press the up arrow (change tempo by 20).\n9. Add a DJ sprite: click it to switch to a different song.\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Dance_Party_YourName`.\n\n✅ **You have finished when** at least one dancer moves and music plays when you click ⚑.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nStart the party! Tell your partner which sprite plays the beat and which plays the melody, and how they play at the same time."
+        },
+        {
+          "title": "Play: Notes and beats",
+          "type": "TEXT",
+          "content": "⚡ **Quick-fire: Notes and beats**\n\nQuick questions about the Music extension. Have Scratch open with the Music extension added, so you can test a block when you are not sure.\n\n## How to play with a partner\n\n1. One partner is the **quiz master** and reads a question out loud with its choices.\n2. The other partner answers. If you can, open Scratch and find the block to check.\n3. Swap after every 4 questions.\n4. Count your score. Can you get a streak of 5 in a row?\n\n## Questions\n\n1. Note 60 is…\n   - **A.** Middle C (Do)\n   - **B.** A drum\n   - **C.** Silence\n   - **D.** Very high\n\n2. Note 72 is…\n   - **A.** Lower than 60\n   - **B.** A drum\n   - **C.** Silence\n   - **D.** One octave higher than 60 (high Do)\n\n3. Which block plays a drum?\n   - **A.** start sound\n   - **B.** say\n   - **C.** play drum\n   - **D.** play note\n\n4. What does \"rest for 0.5 beats\" do?\n   - **A.** Stops everything\n   - **B.** A short silence\n   - **C.** Speeds up\n   - **D.** Plays a drum\n\n5. Tempo 120 is ___ than tempo 60.\n   - **A.** Twice as fast\n   - **B.** Slower\n   - **C.** The same\n   - **D.** Quieter\n\n6. Which instrument number is Marimba?\n   - **A.** 1\n   - **B.** 5\n   - **C.** 60\n   - **D.** 19\n\n7. To play drums and a tune together…\n   - **A.** It cannot be done\n   - **B.** Use pen down\n   - **C.** Use two sprites or two scripts\n   - **D.** Use one script only\n\n8. A forever loop with drums makes…\n   - **A.** An error\n   - **B.** A beat that keeps going\n   - **C.** One drum hit\n   - **D.** Silence\n\n## Check your answer\n\n1. **A.** Middle C (Do). Higher numbers are higher notes.\n2. **D.** One octave higher than 60 (high Do). 12 numbers make one octave.\n3. **C.** play drum. Music extension › play drum.\n4. **B.** A short silence. Rests are pauses in music.\n5. **A.** Twice as fast. Tempo is beats per minute.\n6. **D.** 19. 1 is Piano.\n7. **C.** Use two sprites or two scripts. Scripts on different sprites run at the same time.\n8. **B.** A beat that keeps going. Loops are great for beats."
+        },
+        {
+          "title": "Play: Silent song",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 This script should play a little tune, but you hear nothing. What is wrong?\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when ⚑ clicked** (yellow Events)\n- **set instrument to (1) Piano** (green Music)\n- **play note 60 for 0 beats** (green Music)\n- **play note 64 for 0 beats** (green Music)\n- **play note 67 for 0 beats** (green Music)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. Look at how long each note lasts.\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **play note 60 for 0 beats** (green Music) (and the two notes after it have the same problem).\n\n**Fix:** every note lasts **0 beats**, so it is silent. Use 0.5 beats."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. How is a drum beat in a forever loop like the \"clap, clap, stamp\" game?\n2. How can a drum and a melody play at the same time in Scratch?\n3. What song would you like to code next? It could be a school song or a song you sing at home.\n\n## 🏠 Take it home\n\n**Screen-free:** make a beat with a family member using a tin, a bucket or your hands. One person plays a loop over and over, the other plays a different loop at the same time. That is two scripts running together!\n\n**With Scratch at home** (with a parent): use the note numbers table to play a short song you know, or \"Jambo Bwana\" if you know the tune.\n\n## 👪 For parents\n\nToday your child used the Music extension to play notes and drums, made beats with loops and ran several scripts at the same time in a Dance Party. Ask them: *\"What number is middle C?\"* (60.) and *\"What does tempo mean?\"* (How fast the music is.) Music is a friendly way to practise loops at home with no computer at all."
+        },
+        {
+          "title": "Badge quiz: DJ Coder 🎧",
+          "type": "QUIZ",
+          "content": "🎧 **Win the \"DJ Coder\" badge!**\n\nAnswer all 5 questions. Get 3 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: DJ Coder 🎧",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Where do you find the Music blocks?",
+                "options": [
+                  "Sound category",
+                  "Add Extension › Music",
+                  "Looks",
+                  "Events"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What note is number 60?",
+                "options": [
+                  "Middle C (Do)",
+                  "A drum",
+                  "Very high Ti",
+                  "Silence"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block makes a silent pause in music?",
+                "options": [
+                  "rest for 0.25 beats",
+                  "stop all sounds",
+                  "play note 60 for 0.5 beats"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "How can drums and a melody play at the same time?",
+                "options": [
+                  "Put them in different sprites (or different scripts)",
+                  "It is impossible",
+                  "Use one long script",
+                  "Use pen down"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Tempo means…",
+                "options": [
+                  "Volume",
+                  "Speed of the music",
+                  "Which instrument",
+                  "Which costume"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s7",
+      "title": "Session 1.7: Events: Interactive Pet",
+      "description": "The child learns that events (keys, clicks, backdrop changes and sounds) start scripts, and builds a virtual pet that reacts to the keyboard, the mouse and the microphone.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (events and responses)",
+        "Science & Technology: using digital devices (keyboard, mouse and microphone as inputs)",
+        "Computational concept: events",
+        "Computational practice: testing and debugging"
+      ],
+      "badge": {
+        "key": "scratch-l1-s7-event-master",
+        "name": "Event Master",
+        "emoji": "🐶",
+        "description": "Used events to build a pet that reacts to keys, clicks and sounds."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Simon says events",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Start scripts with different events: keys, clicks, backdrops, sound\n- Control a sprite with arrow keys and the mouse\n- Build a virtual pet you can feed and play with\n\n> **🧩 Unplugged: Simon says**\n>\n> \"**When** I clap, jump! **When** I say Mango, sit down!\" Each rule waits for an **event** (a trigger), then runs an action. Scratch scripts work the same way: the yellow hat block waits, then runs the blocks below."
+        },
+        {
+          "title": "Learn: Event blocks",
+          "type": "TEXT",
+          "content": "**Events** are the triggers that start your scripts, like a starting pistol at a race.\n\n**🟡 Event blocks**\n\n- **when ⚑ clicked** (yellow Events): the ⚑ is clicked\n- **when space key pressed** (yellow Events): a key is pressed\n- **when this sprite clicked** (yellow Events): you click this sprite\n- **when backdrop switches to Night** (yellow Events): the scene changes\n- **when loudness > 10** (yellow Events): the microphone hears a loud sound\n- **when I receive message1** (yellow Events): a message arrives (Level 2)\n\n## Arrow-key control\n\n*Script 1:*\n\n- **when up arrow key pressed** (yellow Events)\n- **change y by 10** (blue Motion)\n\n*Script 2:*\n\n- **when down arrow key pressed** (yellow Events)\n- **change y by -10** (blue Motion)\n\n*Script 3:*\n\n- **when right arrow key pressed** (yellow Events)\n- **change x by 10** (blue Motion)\n\n*Script 4:*\n\n- **when left arrow key pressed** (yellow Events)\n- **change x by -10** (blue Motion)\n\n## Follow the mouse\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **point towards mouse-pointer** (blue Motion)\n  - **move 5 steps** (blue Motion)\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when this sprite clicked** (yellow Events)\n> - **say You found me! for 1 seconds** (purple Looks)\n> - **go to random position** (blue Motion)\n>\n> - **A.** The sprite talks, then jumps to a new spot when you click it\n> - **B.** It moves when you press space\n> - **C.** It moves forever\n>\n> *Answer:* A. The sprite talks, then jumps to a new spot when you click it. This is the start of a clicking game!\n\n> **🐞 Bug hunter tip**\n>\n> Script not working? Is the event block the right one (did you choose the correct key)? Is the script on the right sprite? Click the sprite in the Sprite list to see its code."
+        },
+        {
+          "title": "Build: Interactive Pet",
+          "type": "TEXT",
+          "content": "Make a virtual pet that reacts to you, like a Tamagotchi!\n\n## BUILD 1.7: Interactive Pet\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Choose a pet sprite (dog, cat, chick…) and a home backdrop.\n2. When the pet is clicked, it says \"I love you!\" and plays a happy sound.\n3. Arrow keys move the pet around the room.\n\n### ⭐⭐ Extra\n\n4. Press **F** to feed: a food sprite appears (show), the pet says \"Yum!\", then the food hides.\n5. Press **S** to sleep: the backdrop switches to night and the pet thinks \"Zzz…\".\n6. Use **when backdrop switches to Night** (yellow Events) to make the pet lie down (switch costume).\n\n### ⭐⭐⭐ Expert\n\n7. When you make a loud noise (loudness > 30), the pet jumps in surprise.\n8. Make the pet follow the mouse when you press P (play mode).\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Interactive_Pet_YourName`.\n\n✅ **You have finished when** your pet reacts to a click and to at least two different keys.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nHand the keyboard and mouse to your partner. Do not tell them the keys: can they discover everything your pet can do?"
+        },
+        {
+          "title": "Play: Move right and left",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Order the scripts so the sprite moves right with → and left with ←. This puzzle has **two** short scripts.\n\n## The blocks (all mixed up)\n\n- **change x by -10** (blue Motion)\n- **when right arrow key pressed** (yellow Events)\n- **change x by 10** (blue Motion)\n- **when left arrow key pressed** (yellow Events)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n## Check your answer\n\n*Script 1:*\n\n- **when right arrow key pressed** (yellow Events)\n- **change x by 10** (blue Motion)\n\n*Script 2:*\n\n- **when left arrow key pressed** (yellow Events)\n- **change x by -10** (blue Motion)\n\nRight is +x, left is −x."
+        },
+        {
+          "title": "Play: The pet will not move up",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 Pressing ↑ should move the pet up. It moves down instead! Find the bug.\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when up arrow key pressed** (yellow Events)\n- **change y by -10** (blue Motion)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. Which way is +y? Which way is −y?\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **change y by -10** (blue Motion).\n\n**Fix:** up is **+y**. Change it to **change y by 10** (blue Motion)."
+        },
+        {
+          "title": "Play: Events quick-fire",
+          "type": "TEXT",
+          "content": "⚡ **Events quick-fire**\n\nWhich event starts which script?\n\n## How to play with a partner\n\n1. One partner is the **quiz master** and reads a question out loud with its choices.\n2. The other partner answers. If you can, open Scratch and find the block to check.\n3. Swap after every 4 questions.\n4. Count your score. Can you get a streak of 5 in a row?\n\n## Questions\n\n1. You want something to happen when the player presses space. Use…\n   - **A.** when space key pressed\n   - **B.** when green flag clicked\n   - **C.** when this sprite clicked\n   - **D.** forever\n\n2. You want a sprite to talk when you click it. Use…\n   - **A.** when backdrop switches\n   - **B.** when green flag clicked\n   - **C.** repeat\n   - **D.** when this sprite clicked\n\n3. You want the owl to wake up when the scene changes to \"Night\". Use…\n   - **A.** when this sprite clicked\n   - **B.** say\n   - **C.** when backdrop switches to Night\n   - **D.** when space key pressed\n\n4. You want the dog to bark when you clap loudly. Use…\n   - **A.** wait\n   - **B.** when loudness > 30\n   - **C.** when green flag clicked\n   - **D.** when this sprite clicked\n\n5. How many event hat blocks can a sprite have?\n   - **A.** As many as you like\n   - **B.** Only one\n   - **C.** Two\n   - **D.** None\n\n6. Which is NOT an event block?\n   - **A.** when green flag clicked\n   - **B.** when this sprite clicked\n   - **C.** when key pressed\n   - **D.** move 10 steps\n\n7. The up arrow should move a sprite up. Use…\n   - **A.** change x by 10\n   - **B.** turn right\n   - **C.** change y by 10\n   - **D.** change y by -10\n\n8. The left arrow should move a sprite left. Use…\n   - **A.** point in direction 0\n   - **B.** change x by -10\n   - **C.** change x by 10\n   - **D.** change y by 10\n\n## Check your answer\n\n1. **A.** when space key pressed. Choose the key in the dropdown.\n2. **D.** when this sprite clicked. Clicking a sprite is an event.\n3. **C.** when backdrop switches to Night. Backdrop changes are events too.\n4. **B.** when loudness > 30. This needs a microphone.\n5. **A.** As many as you like. Each hat starts its own script.\n6. **D.** move 10 steps. move is a Motion block.\n7. **C.** change y by 10. Up is +y.\n8. **B.** change x by -10. Left is −x."
+        },
+        {
+          "title": "Play: Debug detective: The sprite will not move",
+          "type": "TEXT",
+          "content": "🕵️ **Debug detective**\n\nA classic bug: help solve it!\n\nRead each clue with your partner. Talk about which choice is best **before** you look at the answers at the bottom.\n\n## Clue 1\n\nBrian clicks the green flag but his car does not move. What do you check first?\n\n- **A.** Buy a new computer\n- **B.** Is there a \"when green flag clicked\" hat on top, snapped to the other blocks?\n\n## Clue 2\n\nThe hat block is there, but there is a small gap between it and the move blocks. What does a gap mean?\n\n- **A.** The blocks are not connected, so they never run\n- **B.** Gaps are fine\n\n## Clue 3\n\nBrian joins the blocks. Still nothing! He looks again: the code is on the **Stage**, not the car. What now?\n\n- **A.** Change the backdrop\n- **B.** Drag the script onto the car sprite in the Sprite list to copy it there\n\n## Check your answer\n\n- **Clue 1:** B. Bugs are almost always in the code. Check the script first!\n- **Clue 2:** A. Blocks must snap together to run as one script.\n- **Clue 3:** B. The Stage cannot move. The code must be on the car.\n\n**Case closed!** It works! Bug hunter checklist: hat block on top? Blocks snapped together? Code on the right sprite?"
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. What is an event? Name three events your pet project listens for.\n2. Which events happen in real life, like a school bell or a matatu horn? What do people do when they hear them?\n3. Your pet would not move. What are the first three things you would check?\n\n## 🏠 Take it home\n\n**Screen-free:** play \"Simon says events\" at home: \"When I clap, touch your nose! When I say Mango, sit down!\" Let each family member make up an event and an action.\n\n**With Scratch at home** (with a parent): give your pet a new trick on a new key. What does it do when you press T?\n\n## 👪 For parents\n\nToday your child learned about **events**: things that start a script, like pressing a key, clicking a sprite or a loud sound. They built a virtual pet that reacts to the keyboard, the mouse and the microphone. Ask them: *\"What happens when you press F on your pet?\"* and let them demonstrate the bug hunter's checklist: hat block on top, blocks snapped together, code on the right sprite."
+        },
+        {
+          "title": "Badge quiz: Event Master 🐶",
+          "type": "QUIZ",
+          "content": "🐶 **Win the \"Event Master\" badge!**\n\nAnswer all 5 questions. Get 3 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Event Master 🐶",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What do event blocks do?",
+                "options": [
+                  "Draw lines",
+                  "Start scripts when something happens",
+                  "Play music",
+                  "Hide sprites"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block runs when you click the sprite?",
+                "options": [
+                  "when ⚑ clicked",
+                  "when this sprite clicked",
+                  "when space key pressed"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "To move a sprite UP with the arrow key, use…",
+                "options": [
+                  "change y by 10",
+                  "change y by -10",
+                  "change x by 10"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block makes a sprite chase the mouse (inside forever with move)?",
+                "options": [
+                  "point towards mouse-pointer",
+                  "go to x: 0 y: 0",
+                  "hide"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "A script without a yellow hat block will…",
+                "options": [
+                  "Run by itself",
+                  "Never start",
+                  "Run twice",
+                  "Delete itself"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s8",
+      "title": "Session 1.8: Decisions & Sensing: Maze Runner",
+      "description": "The child makes decisions with if and if-else, senses touching colours and sprites, builds a maze game with smooth controls and practises a bug hunter's routine.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (decisions and debugging)",
+        "Computational concept: conditionals (true or false)",
+        "Computational practice: testing and debugging",
+        "CBC core competency: critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l1-s8-maze-master",
+        "name": "Maze Master",
+        "emoji": "🧭",
+        "description": "Used if and if-else, sensing and debugging to build a maze game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: If it rains…",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Make decisions with if and if-else\n- Detect touching colours and sprites\n- Use forever + if for smooth game controls\n- Find and fix bugs like a pro\n\n> **🧩 Unplugged: Decision game**\n>\n> \"**If** it is raining, **then** take an umbrella, **else** wear a cap.\" Everyone stands. \"If you are wearing black shoes, sit down. Else, clap!\" Computers make decisions the same way, using **conditions** that are true or false."
+        },
+        {
+          "title": "Learn: if and if-else",
+          "type": "TEXT",
+          "content": "**if**\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **if touching mouse-pointer? then** (orange Control)\n    - **say Hey! Do not touch me! for 1 seconds** (purple Looks)\n\n**if-else**\n\n- **when ⚑ clicked** (yellow Events)\n- **ask What is the capital of Kenya? and wait** (light blue Sensing)\n- **if answer = Nairobi then** (orange Control)\n  - **say Correct! Well done! for 2 seconds** (purple Looks)\n- **else** (orange Control)\n  - **say Oops! It is Nairobi. for 2 seconds** (purple Looks)\n\nThe hexagon shapes are **conditions**: they are either **true** or **false**.\n\n## Smooth game movement\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **if key right arrow pressed? then** (orange Control)\n    - **change x by 5** (blue Motion)\n  - **if key left arrow pressed? then** (orange Control)\n    - **change x by -5** (blue Motion)\n  - **if key up arrow pressed? then** (orange Control)\n    - **change y by 5** (blue Motion)\n  - **if key down arrow pressed? then** (orange Control)\n    - **change y by -5** (blue Motion)\n\n> **💡 Top tip**\n>\n> \"when key pressed\" runs once per press and stutters. \"if key pressed?\" inside forever checks all the time: smooth, fast movement for games!\n\n> **🔮 Predict**\n>\n> What will happen when you click the green flag?\n> \n> - **when ⚑ clicked** (yellow Events)\n> - **forever** (orange Control)\n>   - **if touching edge? then** (orange Control)\n>     - **say Ouch! for 1 seconds** (purple Looks)\n>   - **move 5 steps** (blue Motion)\n>\n> - **A.** It never stops moving and never talks\n> - **B.** It moves until it reaches the edge, then says Ouch!\n> - **C.** It says Ouch! straight away\n>\n> *Answer:* B. It moves until it reaches the edge, then says Ouch!. The condition is only true when the sprite is touching the edge."
+        },
+        {
+          "title": "Learn: Sensing and debugging",
+          "type": "TEXT",
+          "content": "**🩵 Sensing blocks**\n\n- **touching Wall?** (light blue Sensing): touching another sprite?\n- **touching color blue?** (light blue Sensing): touching a colour?\n- **key space pressed?** (light blue Sensing): is a key held down?\n- **mouse down?** (light blue Sensing): is the mouse button pressed?\n- **distance to mouse-pointer** (light blue Sensing): how far away\n\n> **💡 Top tip**\n>\n> To choose a colour in **touching color blue?** (light blue Sensing), click the colour box, then the 🎯 dropper, then click the wall on the Stage.\n\n> **🐞 The bug hunter's routine**\n>\n> 1. **Read it out loud.** Say each block. Does it make sense?\n> 2. **Check the start.** Is there an event hat? Is it on the right sprite?\n> 3. **Test small.** Click one block or script on its own to see what it does.\n> 4. **Change one thing** at a time, then test again.\n> 5. **Ask your navigator**, then the instructor.\n\n> **Quick check**\n>\n> The maze player walks through walls. What is the most likely bug?\n>\n> - **A.** The touching color is not exactly the wall colour\n> - **B.** The backdrop is too big\n> - **C.** There is no sound\n> - **D.** The sprite is too small\n>\n> *Answer:* A. The touching color is not exactly the wall colour. Use the dropper to pick the exact wall colour."
+        },
+        {
+          "title": "Build: Maze Runner",
+          "type": "TEXT",
+          "content": "Guide a player through a maze. Touch a wall and you go back to the start!\n\n## BUILD 1.8: Maze Runner\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Paint a maze backdrop: thick walls all in **one colour**, a start and a green finish square.\n2. Add a small player sprite (shrink it to about 30%). It starts at the start with go to x: y:.\n3. Use forever + if key pressed? to move the player with the arrow keys.\n4. If the player touches the wall colour, it goes back to the start.\n\n### ⭐⭐ Extra\n\n5. If the player touches the green finish, it says \"You win!\" and plays a sound.\n6. Add a moving enemy (a bat) that glides back and forth. Touch it and you go back to the start.\n\n### ⭐⭐⭐ Expert\n\n7. Draw a second maze as another backdrop. When you finish maze 1, switch to maze 2.\n8. Add collectable stars that hide when touched.\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Maze_Runner_YourName`.\n\n✅ **You have finished when** the player moves with arrows, gets sent back by walls, and wins at the finish.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nLet your partner play your maze. Watch where they get stuck. Is the maze too easy, too hard, or just right?"
+        },
+        {
+          "title": "Play: Walking through walls",
+          "type": "TEXT",
+          "content": "🐞 **Bug hunt**\n\n🎯 The player should go back to the start when touching a blue wall. Find the bug.\n\n## The buggy script\n\nBuild this script in Scratch exactly as it is, then click ⚑ and watch what goes wrong.\n\n- **when ⚑ clicked** (yellow Events)\n- **go to x: -200 y: -150** (blue Motion)\n- **forever** (orange Control)\n  - **if touching color red? then** (orange Control)\n    - **go to x: -200 y: -150** (blue Motion)\n\n## Find the bug\n\n1. Read the script out loud with your partner, one block at a time.\n2. One block is wrong. Point to it before you change anything.\n3. Paint a maze with **blue** walls to test it. What colour is the script checking for?\n4. Fix it in Scratch and test again.\n\n## Check your answer\n\nThe bug is in **if touching color red? then** (orange Control).\n\n**Fix:** the colour checked is **red**, but the walls are **blue**. Use the dropper to pick the wall colour."
+        },
+        {
+          "title": "Play: Debug detective: Walking through walls",
+          "type": "TEXT",
+          "content": "🕵️ **Debug detective**\n\nInvestigate why the maze does not work.\n\nRead each clue with your partner. Talk about which choice is best **before** you look at the answers at the bottom.\n\n## Clue 1\n\nFaith's maze player walks straight through the walls. Her code: forever, if touching color ? then go back to start. What do you check first?\n\n- **A.** That the colour in the block is exactly the wall colour\n- **B.** That the sprite is pretty\n\n## Clue 2\n\nThe colour looks blue, like the walls, but it is a slightly different blue. How do you pick the exact colour?\n\n- **A.** Guess the colour with the sliders\n- **B.** Click the colour box, then the dropper 🎯, then click a wall on the Stage\n\n## Clue 3\n\nNow it works for most walls, but some walls are a different shade because she used a brush. Best fix?\n\n- **A.** Repaint all walls with the same fill colour (or use the rectangle tool) so they are one colour\n- **B.** Add 10 more if blocks\n\n## Check your answer\n\n- **Clue 1:** A. Looks do not matter. Check the colour in the condition.\n- **Clue 2:** B. Guessing rarely matches exactly. The dropper picks the real colour.\n- **Clue 3:** A. Adding more if blocks is possible, but messy. One wall colour is cleaner.\n\n**Case closed!** Maze walls should all be one solid colour, picked with the dropper."
+        },
+        {
+          "title": "Play: Smooth movement",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Build smooth left and right movement for a game.\n\n## The blocks (all mixed up)\n\n- **change x by -5** (blue Motion)\n- **if key right arrow pressed? then** (orange Control)\n- **forever** (orange Control)\n- **change x by 5** (blue Motion)\n- **when ⚑ clicked** (yellow Events)\n- **if key left arrow pressed? then** (orange Control)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n> **💡 Hint**\n>\n> Find **key space pressed?** in light blue Sensing and drop it into the hexagon space of the **if** block. Then choose the arrow key in the dropdown.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **forever** (orange Control)\n  - **if key right arrow pressed? then** (orange Control)\n    - **change x by 5** (blue Motion)\n  - **if key left arrow pressed? then** (orange Control)\n    - **change x by -5** (blue Motion)\n\nBoth **if** blocks sit inside **forever**, and each **change x** sits inside its own **if**."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. Give an \"if, then, else\" from your own day. For example: if it is raining, then take an umbrella, else wear a cap.\n2. Why does \"if key pressed?\" inside forever give smoother movement than \"when key pressed\"?\n3. Which step of the bug hunter's routine helped you the most today?\n\n## 🏠 Take it home\n\n**Screen-free:** draw a maze on paper with a ruler. Write the rules of your game as \"if\" sentences: \"If you touch a wall, go back to the start. If you reach the green square, you win.\"\n\n**With Scratch at home** (with a parent): add a second level to your Maze Runner, or a moving bat to make it harder.\n\n## 👪 For parents\n\nToday your child learned how a computer makes decisions with **if** and **if-else**, using conditions that are true or false. They built a maze game and practised a five-step routine for finding bugs. Ask them: *\"What is a condition?\"* and *\"What do you do first when your code has a bug?\"* (Read it out loud.) Calm, step-by-step debugging is a skill that helps far beyond coding."
+        },
+        {
+          "title": "Badge quiz: Maze Master 🧭",
+          "type": "QUIZ",
+          "content": "🧭 **Win the \"Maze Master\" badge!**\n\nAnswer all 6 questions. Get 4 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Maze Master 🧭",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "A condition is always…",
+                "options": [
+                  "A number",
+                  "True or false",
+                  "A sound",
+                  "A sprite"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which shape are condition blocks?",
+                "options": [
+                  "Rectangle",
+                  "Hexagon (pointed ends)",
+                  "Circle",
+                  "Hat"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "When is the \"else\" part used?",
+                "options": [
+                  "When the condition is true",
+                  "When the condition is false",
+                  "Always",
+                  "Never"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "For smooth game movement, use…",
+                "options": [
+                  "when key pressed",
+                  "forever + if key pressed?",
+                  "say blocks",
+                  "stamp"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "First step of the bug hunter's routine?",
+                "options": [
+                  "Delete everything",
+                  "Read the script out loud",
+                  "Restart the computer",
+                  "Add more blocks"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block checks the maze wall colour?",
+                "options": [
+                  "touching color blue?",
+                  "mouse down?",
+                  "key space pressed?"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s9",
+      "title": "Session 1.9: My First Game: Lion Chase",
+      "description": "The child plans a game on paper (player, goal, obstacle, feedback, game over), then combines events, motion, loops and if to build a Lion Chase game and balance it.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (planning an algorithm, then building and testing it)",
+        "Computational concepts: sequence, loops, events and conditionals together",
+        "Computational practice: experimenting and iterating",
+        "CBC core competency: creativity and imagination"
+      ],
+      "badge": {
+        "key": "scratch-l1-s9-game-maker",
+        "name": "Game Maker",
+        "emoji": "🦁",
+        "description": "Planned and built a chase game that can be won and lost."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Tag, the computer way",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Plan a game before coding it\n- Combine events, motion, loops and if\n- Build a chase game with a winner and a loser\n\n> **🧩 Unplugged: Game plan**\n>\n> Play a quick game of tag. Now describe it like a game designer: **Player?** (the runner) **Goal?** (don't get caught) **Obstacle?** (the chaser) **How do you lose?** (get tagged). Every game has these parts."
+        },
+        {
+          "title": "Learn: Plan your game",
+          "type": "TEXT",
+          "content": "| Game part | Lion Chase |\n| --- | --- |\n| 🧑 Player | A gazelle you move with the arrow keys |\n| 🎯 Goal | Survive and reach the waterhole |\n| 🦁 Obstacle | A lion that chases the gazelle |\n| 🔊 Feedback | Sounds and speech when something happens |\n| 💥 Game over | The lion touches the gazelle |\n\n## The chaser\n\n- **when ⚑ clicked** (yellow Events)\n- **go to x: 200 y: 150** (blue Motion)\n- **wait 2 seconds** (orange Control)\n- **forever** (orange Control)\n  - **point towards Gazelle** (blue Motion)\n  - **move 2 steps** (blue Motion)\n  - **if touching Gazelle? then** (orange Control)\n    - **say Caught you! for 2 seconds** (purple Looks)\n    - **stop all** (orange Control)\n\n> **💡 Top tip**\n>\n> Make the lion slower than the player (move 2 steps vs the player's 5) or the game is impossible! Testing and changing speeds is called **balancing** a game.\n\n> **🌟 Game design process**\n>\n> 1. Plan on paper first.\n> 2. Make the player move.\n> 3. Add one feature at a time and test it.\n> 4. Make it look and sound great last."
+        },
+        {
+          "title": "Build: Lion Chase",
+          "type": "TEXT",
+          "content": "Make your first real game!\n\n## BUILD 1.9: Lion Chase\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Savanna backdrop, a gazelle (or any player) and a lion.\n2. The player moves smoothly with forever + if key pressed?.\n3. The lion chases the player (point towards + move inside forever).\n4. If the lion touches the player: \"Caught you!\" and stop all.\n\n### ⭐⭐ Extra\n\n5. Add a waterhole sprite. If the player reaches it: \"I am safe!\" and stop all.\n6. Add sounds for winning and losing.\n7. The lion waits 2 seconds before starting, so the player can get ready.\n\n### ⭐⭐⭐ Expert\n\n8. Make the lion get faster every 5 seconds (hint: repeat with move getting bigger, or ask about variables in Level 2!).\n9. Add a second chaser (a hyena) with a different speed.\n10. Make a start screen backdrop that says \"Press space to start\".\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `Lion_Chase_YourName`.\n\n✅ **You have finished when** the game can be won and lost, and a friend can play it without your help.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nYour partner plays your game without any help from you. Can they win? Can they lose? Change one speed to balance the game if needed."
+        },
+        {
+          "title": "Play: Lion chaser script",
+          "type": "TEXT",
+          "content": "🧩 **Block puzzle**\n\n🎯 Put the lion's blocks in order.\n\n## The blocks (all mixed up)\n\n- **move 2 steps** (blue Motion)\n- **forever** (orange Control)\n- **go to x: 200 y: 150** (blue Motion)\n- **point towards Gazelle** (blue Motion)\n- **when ⚑ clicked** (yellow Events)\n\n## What to do\n\n1. Open Scratch and find each block in its colour family.\n2. Drag the blocks into the Code area and snap them together in the right order. Some blocks go **inside** a loop.\n3. Click ⚑ to test. Does it work? If not, read the script out loud with your partner and move one block at a time.\n\n> **💡 Set up**\n>\n> You need two sprites: a **Lion** and a sprite named **Gazelle** (rename any animal). Move the gazelle with the mouse while the lion chases.\n\n## Check your answer\n\n- **when ⚑ clicked** (yellow Events)\n- **go to x: 200 y: 150** (blue Motion)\n- **forever** (orange Control)\n  - **point towards Gazelle** (blue Motion)\n  - **move 2 steps** (blue Motion)\n\nThe lion starts in the top-right corner, then keeps turning towards the gazelle and stepping closer."
+        },
+        {
+          "title": "Play: Level 1 review",
+          "type": "TEXT",
+          "content": "⚡ **Level 1 review**\n\nMixed questions from all of Level 1. Get 10 in a row!\n\n## How to play with a partner\n\n1. One partner is the **quiz master** and reads a question out loud with its choices.\n2. The other partner answers. If you can, open Scratch and find the block to check.\n3. Swap after every 4 questions.\n4. Count your score. Can you get a streak of 5 in a row?\n\n## Questions\n\n1. What is an algorithm?\n   - **A.** A step-by-step plan\n   - **B.** A sprite\n   - **C.** A sound\n   - **D.** A virus\n\n2. Where is x: 0, y: 0?\n   - **A.** Top-left\n   - **B.** Bottom-right\n   - **C.** Off the Stage\n   - **D.** The centre of the Stage\n\n3. Which number is the top of the Stage?\n   - **A.** x: 240\n   - **B.** x: -240\n   - **C.** y: 180\n   - **D.** y: -180\n\n4. Turn angle for a hexagon?\n   - **A.** 45°\n   - **B.** 60°\n   - **C.** 90°\n   - **D.** 120°\n\n5. Turn angle for a 5-pointed star?\n   - **A.** 144°\n   - **B.** 72°\n   - **C.** 90°\n   - **D.** 60°\n\n6. Without a wait, next costume in a forever loop…\n   - **A.** Is slow\n   - **B.** Does nothing\n   - **C.** Stops\n   - **D.** Is too fast to see\n\n7. Two sprites talk at once. Fix?\n   - **A.** Use pen up\n   - **B.** Make them bigger\n   - **C.** Add wait blocks\n   - **D.** Remove the backdrop\n\n8. A condition in an if block is…\n   - **A.** A costume\n   - **B.** True or false\n   - **C.** A number\n   - **D.** A sound\n\n9. The maze player walks through walls. Likely bug?\n   - **A.** Wrong colour in touching color\n   - **B.** Too many sounds\n   - **C.** Wrong costume\n   - **D.** Backdrop too big\n\n10. The cat walks upside down. Fix?\n   - **A.** Change the backdrop\n   - **B.** Add a sound\n   - **C.** Delete the cat\n   - **D.** Rotation style left-right\n\n11. Which makes code shorter for repeated steps?\n   - **A.** A bigger Stage\n   - **B.** A new backdrop\n   - **C.** A repeat loop\n   - **D.** More sprites\n\n12. What should go on top of every script?\n   - **A.** A pen block\n   - **B.** An event hat block\n   - **C.** A wait block\n   - **D.** A sound\n\n13. Which block slides a sprite smoothly?\n   - **A.** glide\n   - **B.** go to\n   - **C.** turn\n   - **D.** show\n\n14. Your username should be…\n   - **A.** Your full name and school\n   - **B.** Your phone number\n   - **C.** Your password\n   - **D.** Not your real name\n\n## Check your answer\n\n1. **A.** A step-by-step plan. Plan first, then code.\n2. **D.** The centre of the Stage. It is the middle of the map.\n3. **C.** y: 180. y goes from -180 (bottom) to 180 (top).\n4. **B.** 60°. 360 ÷ 6 = 60.\n5. **A.** 144°. Repeat 5, turn 144.\n6. **D.** Is too fast to see. Add a wait of 0.2 to 0.5 seconds.\n7. **C.** Add wait blocks. Taking turns needs waits.\n8. **B.** True or false. Conditions are hexagon-shaped blocks.\n9. **A.** Wrong colour in touching color. Pick the wall colour with the dropper.\n10. **D.** Rotation style left-right. Set the rotation style.\n11. **C.** A repeat loop. Loops repeat blocks.\n12. **B.** An event hat block. Without it the script never starts.\n13. **A.** glide. go to jumps instantly.\n14. **D.** Not your real name. Stay safe online."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. What are the five parts of a game plan? Which part was hardest to decide?\n2. How did you make Lion Chase not too easy and not too hard?\n3. If you were a game designer, which Kenyan animal or place would your next game be about?\n\n## 🏠 Take it home\n\n**Screen-free:** design a board or playground game on paper. Write its player, goal, obstacle, feedback and how you lose. Play it with your family and change one rule to make it fairer.\n\n**With Scratch at home** (with a parent): let a family member play Lion Chase without your help. Watch them play and write down one thing to improve.\n\n## 👪 For parents\n\nToday your child planned a game on paper and then built **Lion Chase**, a real game that can be won and lost. They learned that changing speeds to make a game fair is called **balancing**. Ask them to let you play it, and ask: *\"How did you plan it before you started coding?\"* Losing to your child's game is allowed!"
+        },
+        {
+          "title": "Badge quiz: Game Maker 🦁",
+          "type": "QUIZ",
+          "content": "🦁 **Win the \"Game Maker\" badge!**\n\nAnswer all 5 questions. Get 3 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Game Maker 🦁",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which is NOT a part of a game plan?",
+                "options": [
+                  "Player",
+                  "Goal",
+                  "Obstacle",
+                  "Printer"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which blocks make a sprite chase another?",
+                "options": [
+                  "point towards Gazelle + move 2 steps inside forever",
+                  "hide only",
+                  "pen down only"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does stop all do?",
+                "options": [
+                  "Stops all scripts: game over",
+                  "Stops only sounds",
+                  "Hides the lion",
+                  "Restarts"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Making a game not too hard and not too easy is called…",
+                "options": [
+                  "Balancing",
+                  "Debugging",
+                  "Painting",
+                  "Saving"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What should you do first when making a game?",
+                "options": [
+                  "Choose sounds",
+                  "Plan it on paper",
+                  "Make a start screen",
+                  "Share it"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "s10",
+      "title": "Session 1.10: Level 1 Showcase",
+      "description": "The child plans, builds and polishes a project of their own choice using Level 1 skills, presents it to the class and parents and earns the Level 1 certificate.",
+      "cbc": [
+        "Grade 4 to 5 Science & Technology: coding (design, build, test and improve a project)",
+        "Computational practices: experimenting, debugging, reusing and remixing",
+        "CBC core competencies: communication and collaboration, self-efficacy, learning to learn",
+        "Digital citizenship: saving work and sharing safely"
+      ],
+      "badge": {
+        "key": "scratch-l1-s10-scratch-explorer",
+        "name": "Scratch Explorer",
+        "emoji": "🏆",
+        "description": "Completed Level 1: built and presented an own Scratch project."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Showcase day plan",
+          "type": "TEXT",
+          "content": "### 🎯 Today you will\n\n- Plan, build and polish your own project\n- Present it to the class and parents\n- Earn your Level 1 certificate\n\nToday you make a project **of your own choice** using what you learned in Level 1. Then you present it. 🎤\n\n| Choose one | Skills |\n| --- | --- |\n| 🎬 Animated story (3 scenes) | Looks, sound, backdrops, waits |\n| 🧭 Maze game | Motion, if, touching colour |\n| 🎧 Dance party or music video | Music, loops, costumes |\n| 🦁 Chase game | Events, chasing, game over |\n| 🎨 Art machine | Pen, loops, shapes |\n| 💡 Your own idea | Ask your instructor |"
+        },
+        {
+          "title": "Learn: Presenting like a pro",
+          "type": "TEXT",
+          "content": "1. Say your name and your project title.\n2. Show the project working (click ⚑).\n3. Explain **one** script you are proud of.\n4. Tell us one bug you fixed and how.\n5. Say what you would add next.\n6. Ask: \"Any questions?\"\n\n> **🌟 Showcase checklist**\n>\n> - Project has a title (on a start screen or in the project name).\n> - Instructions on screen or in the notes (\"Use the arrow keys…\").\n> - Works from the green flag every time.\n> - Saved with your name.\n\n> **👪 Parents**\n>\n> Thank you for coming! Ask your child to show you their badge board and how they fixed a bug. Level 2 (Scratch Creator) continues next holiday or next term."
+        },
+        {
+          "title": "Showcase: My Level 1 Project",
+          "type": "TEXT",
+          "content": "Build your showcase project in pairs or alone.\n\n## SHOWCASE PROJECT: My Level 1 Project\n\n- **Time:** about 70 minutes\n- **Work:** in pairs (swap driver every 10 min)\n- **You need:** a computer with Scratch (online or the Scratch app)\n\n### ⭐ Core: everyone\n\n1. Write a game or story plan on paper and show your instructor.\n2. Build the main part so it works from the green flag.\n3. Use at least: one event, one loop and one motion block.\n4. Test it with a friend and fix any bugs.\n\n### ⭐⭐ Extra\n\n5. Add sounds or music.\n6. Add a start screen and an ending (\"The End\" or \"Game over\").\n7. Use an if block.\n\n### ⭐⭐⭐ Expert\n\n8. Use 3 or more sprites working together.\n9. Use the Pen or Music extension.\n10. Write instructions in the project notes on scratch.mit.edu.\n\n> 💾 **Save it!** File › Save now (online) or File › Save to your computer. Name it `My_Level_1_Project_YourName`.\n\n✅ **You have finished when** your project works, you present it, and your instructor ticks the rubric.\n\n🏅 **Points:** 10 for finishing this build.\n\n## 🤝 Show your partner\n\nPractise your presentation with your partner using the six steps from \"Presenting like a pro\". Your partner asks you one question at the end."
+        },
+        {
+          "title": "Badge: Your Level 1 certificate 🎓",
+          "type": "TEXT",
+          "content": "🏆\n\nDigitika Academy · Kisumu\n\n## Scratch Explorer\n\nThis certifies that a young coder has completed **Level 1** of Scratch Programming: sprites, motion, coordinates, pen and loops, looks and sound, music, events, decisions and a first game.\n\n*Ask your instructor to sign your printed certificate at the showcase.*\n\n## What is next?\n\n### 🔥 Level 2 · Scratch Creator\n\nScores and timers, quizzes, random numbers, stories with scenes, and clones for falling-fruit and space games."
+        },
+        {
+          "title": "Wrap-up: Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\nTalk with your partner or your class:\n\n1. Which script in your project are you most proud of? Why?\n2. What was the hardest bug you fixed in Level 1, and how did you find it?\n3. What would you like to learn in Level 2?\n\n## 🏠 Take it home\n\n**Screen-free:** make a poster or a comic strip about your Level 1 project: its title, how to play and one thing you learned.\n\n**With Scratch at home** (with a parent): show your family your project and teach one person how to make a sprite say \"Habari!\". Teaching someone else is the best way to remember. If your family decides to share the project on the Scratch website, do it together with a parent and never add your real name, school or photos.\n\n## 👪 For parents\n\nCongratulations! Your child has completed **Level 1: Scratch Explorer**. They planned, built, tested and presented a project of their own, using sequences, events, loops, decisions and coordinates. Ask them to show you their badges and to explain one bug they fixed and how. If you share a project online together, please keep it free of names, school details and photos. Level 2 (Scratch Creator) continues next holiday or next term."
+        },
+        {
+          "title": "Badge quiz: Scratch Explorer 🏆",
+          "type": "QUIZ",
+          "content": "🏆 **Win the \"Scratch Explorer\" badge!**\n\nAnswer all 8 questions. Get 5 or more right to win the badge and unlock the next session.",
+          "quiz": {
+            "title": "Badge quiz: Scratch Explorer 🏆",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block repeats something 10 times?",
+                "options": [
+                  "repeat 10",
+                  "forever",
+                  "wait 10 seconds"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What is the turn angle to draw a triangle?",
+                "options": [
+                  "90°",
+                  "120°",
+                  "60°",
+                  "144°"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Where is x: -240, y: 0?",
+                "options": [
+                  "Middle of the left edge",
+                  "Middle of the top",
+                  "Centre",
+                  "Bottom-right"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block starts a script when you press a key?",
+                "options": [
+                  "when space key pressed",
+                  "when this sprite clicked",
+                  "say Hello!"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Two sprites talk over each other. How do you fix it?",
+                "options": [
+                  "Add wait blocks so they take turns",
+                  "Delete a sprite",
+                  "Use pen up",
+                  "Change the backdrop"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does if on edge, bounce do?",
+                "options": [
+                  "Turns the sprite around at the edge",
+                  "Hides it",
+                  "Plays a sound",
+                  "Draws a line"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Smooth game movement uses…",
+                "options": [
+                  "forever + if key pressed?",
+                  "when key pressed only",
+                  "say blocks",
+                  "erase all"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What should you always do with your project?",
+                "options": [
+                  "Save it with your name",
+                  "Delete it",
+                  "Share your password",
+                  "Put your phone number in it"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

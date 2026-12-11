@@ -1,0 +1,1386 @@
+{
+  "courseId": "kids-scratch-l2",
+  "level": 2,
+  "levelName": "Scratch Creator",
+  "course": {
+    "name": "Scratch Programming Level 2: Scratch Creator",
+    "shortName": "Scratch Creator",
+    "description": "For young coders who finished Scratch Explorer. Make games with scores, timers and lives, a Kenya quiz show, stories with scenes, and clone games like Mango Rain. Ten sessions, a badge every session.",
+    "longDescription": "Scratch Creator is Level 2 of Scratch Programming at Digitika Academy, for children about 8 to 12 who have finished Level 1. Children learn the ideas that turn simple animations into real games: variables, timers, typed input, random numbers, broadcasts, scenes and clones.\n\nEvery session has an unplugged warm-up, short notes with worked scripts, a build in pairs with Core, Extra and Expert challenges, bug hunts and a badge quiz. Projects are set in places children know: Kibuye Market, Lake Victoria, a maize shamba and the road to Kisumu. The level ends with a capstone game and a showcase for parents.",
+    "outcomes": [
+      "Make variables and use set and change to keep score, lives and time",
+      "Build countdown timers and end a game with repeat until and stop",
+      "Ask the player questions, check answers and build messages with join",
+      "Use pick random and maths operators in games and quizzes",
+      "Coordinate sprites with broadcast and when I receive",
+      "Direct a story with scenes using backdrop events, show and hide",
+      "Create and delete clones, and give each clone its own variable",
+      "Plan, build, playtest and present a full game with levels and a high score"
+    ],
+    "prerequisites": [
+      "Level 1: Scratch Explorer completed, or the placement challenge passed",
+      "Can read short sentences and type simple words",
+      "Access to a computer with Scratch online or the Scratch app"
+    ],
+    "careerPaths": [
+      "Game designer",
+      "Animator",
+      "App developer",
+      "Maths and science teacher"
+    ],
+    "includes": [
+      "10 sessions of about 2 hours each",
+      "Unplugged warm-up games",
+      "Step-by-step build guides with Core, Extra and Expert challenges",
+      "Bug hunts and partner challenges",
+      "A badge quiz and badge every session",
+      "Capstone game and parent showcase",
+      "Level 2 certificate"
+    ],
+    "stack": "Scratch 3, Scratch app (offline), Variables, Operators, Broadcasts, Clones",
+    "highlights": [
+      "Scores, timers and lives in real games",
+      "Kenya Quiz Show with typed answers",
+      "Stories with scenes set in Kisumu",
+      "Clone games: Mango Rain and Shamba Defender",
+      "Capstone: Lake Victoria Fishing Challenge",
+      "Badge every session, certificate at the end"
+    ],
+    "ageRange": "8-12",
+    "curriculum": [
+      {
+        "week": 1,
+        "title": "Variables and scores",
+        "topics": [
+          "Session 2.1: Score! Variables in a Mango Catcher",
+          "Make a Variable, set and change, monitors"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Timers and lives",
+        "topics": [
+          "Session 2.2: Beat the Clock: Timers and Lives",
+          "repeat until, wait until, stop all, the built-in timer"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Quizzes and input",
+        "topics": [
+          "Session 2.3: Ask Me Anything: Kenya Quiz Show",
+          "ask and wait, answer, join, and, or"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Random numbers and maths",
+        "topics": [
+          "Session 2.4: Number Magic: Random Numbers and Maths",
+          "pick random, + - * /, mod, round"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Broadcasts and scenes",
+        "topics": [
+          "Session 2.5: Broadcasts: Sprites Talking Together",
+          "Session 2.6: Stories with Scenes: A Day in Kisumu",
+          "broadcast and wait, when backdrop switches to, storyboards"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Clones",
+        "topics": [
+          "Session 2.7: Clones: Mango Rain",
+          "create clone, when I start as a clone, delete this clone"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Clone games and the capstone",
+        "topics": [
+          "Session 2.8: Clones in Action: Shamba Defender",
+          "Session 2.9: Capstone Game: Lake Victoria Fishing Challenge",
+          "Variables for this sprite only, high scores, game states, levels"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Showcase",
+        "topics": [
+          "Session 2.10: Level 2 Showcase",
+          "Plan, build, polish and present",
+          "Level 2 certificate"
+        ]
+      }
+    ]
+  },
+  "levelBadge": {
+    "key": "scratch-l2-creator",
+    "name": "Scratch Creator",
+    "emoji": "🔥",
+    "description": "Completed Level 2 of Scratch Programming: variables, timers, quizzes, random numbers, broadcasts, scenes and clones."
+  },
+  "showcaseBadge": {
+    "key": "scratch-l2-showcase",
+    "name": "Creator Showcase Star",
+    "emoji": "🌟",
+    "description": "Presented a Level 2 showcase project that met the rubric for idea, code, creativity and presentation."
+  },
+  "modules": [
+    {
+      "key": "l2s1",
+      "title": "Session 2.1: Score! Variables in a Mango Catcher",
+      "description": "Meet variables, the labelled boxes that remember things. Make a score that goes up every time a basket catches a falling mango.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Mathematics (Upper Primary): whole numbers, counting on and back",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s1",
+        "name": "Score Keeper",
+        "emoji": "🥭",
+        "description": "Made a variable and used it to keep score in a game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: The score box",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make your first **variable** and give it a good name\n- **Set** a score at the start and **change** it during the game\n- Build a Mango Catcher game with a score on the Stage\n\n## 🧩 Unplugged: The score box\n\nKaribu to Level 2! You need a small box (or a cup) with a label that says **score**, a piece of paper and a pencil.\n\n1. Your instructor stands at the front with a basket. Everyone takes turns throwing a paper \"mango\" into it.\n2. One child is the **score keeper**. At the start they write **0** on the paper and put it in the box. That is **set score to 0**.\n3. Every time a mango lands in the basket, the score keeper takes out the paper, adds 1, and puts it back. That is **change score by 1**.\n4. Now try a new rule: a mango that misses is **change score by -1**.\n\n**Think:** the box can only hold **one number at a time**. When you write a new number, the old one is gone. A computer variable works exactly like this box."
+        },
+        {
+          "title": "Learn: Variables are labelled boxes",
+          "type": "TEXT",
+          "content": "A **variable** is a labelled box that holds one value, like a score, a time or a name. In Level 1 your games could not count. Now they can!\n\n> 📝 **How scripts are written in this course.** Each line is one block. **[square brackets]** are dropdowns or words you type. **(round brackets)** are numbers or round reporter blocks. Blocks that are pushed in (indented) sit inside the C block above them, and **end** shows where that C block closes.\n\n## 🟠 Making a variable\n\n1. Click the orange **Variables** category.\n2. Click **Make a Variable**.\n3. Type a clear name, like **score** (not \"a\" or \"my variable\").\n4. Choose **For all sprites** for now. Every sprite can then see and change it.\n5. Click **OK**. A box with the score appears on the Stage. That box is called a **monitor**.\n\n## 🟠 Variable blocks (Variables, orange)\n\n| Block | What it does |\n|---|---|\n| **set [score] to (0)** | Puts a new value in the box. The old value is thrown away. |\n| **change [score] by (1)** | Adds to the value. Use a minus number like **-1** to take away. |\n| **show variable [score]** | Shows the monitor on the Stage. |\n| **hide variable [score]** | Hides the monitor. |\n| **(score)** | A round reporter block. It tells other blocks what is in the box. |\n\n## A worked example\n\nThis goes on the **Basket** sprite. It makes the score start at zero every game.\n\n```text\nwhen green flag clicked\n  set [score] to (0)\n  show variable [score]\n```\n\nThis goes on the **Mango** sprite. It falls, and the score goes up when the basket catches it.\n\n```text\nwhen green flag clicked\n  go to x: (pick random (-220) to (220)) y: (170)\n  forever\n    change y by (-5)\n    if touching [Basket]? then\n      change [score] by (1)\n      start sound [Pop]\n      go to x: (pick random (-220) to (220)) y: (170)\n    end\n  end\n```\n\n**pick random (-220) to (220)** is a green **Operators** block. It picks a new number each time, so the mango never falls in the same place twice. You will learn much more about it in Session 2.4.\n\n> 💡 **Top tip:** Always **set** a variable at the start, under **when green flag clicked**. If you forget, the score keeps the number from the last game!\n\n## ✅ Quick check\n\nWanjiru forgot the **set [score] to (0)** block. She scores 7 and clicks the green flag again. What does the score show at the start of the new game?\n\n- A) 0\n- B) 7\n- C) It disappears\n\n**Answer:** B. The box still holds 7, because nothing put a new value in it."
+        },
+        {
+          "title": "Build: Mango Catcher",
+          "type": "TEXT",
+          "content": "Catch the falling mangoes in a basket. Every catch adds a point!\n\n**BUILD 2.1: Mango Catcher**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Choose or paint a backdrop: a shamba, or the fruit stalls at Kibuye Market.\n2. Add a **Basket** sprite (Bowl works too). Put it near the bottom: **go to x: (0) y: (-140)**.\n3. Make the basket move left and right with **forever** and **if key [right arrow] pressed? then**, just like in Level 1.\n4. Make a variable called **score** (For all sprites).\n5. On the basket, add **when green flag clicked** then **set [score] to (0)**.\n6. Add a **Mango** sprite (the Apple or Orange sprite is fine, or paint a mango). Copy the falling script from the Learn page.\n7. Test it: does the score go up by exactly 1 each catch?\n\n## ⭐⭐ Extra\n\n8. If the mango falls off the bottom (**y position** less than -170), send it back to the top at a new random x.\n9. Add a **Banana** sprite that falls faster and is worth **2** points.\n\n## ⭐⭐⭐ Expert\n\n10. Add a rotten mango (paint it brown). Catching it does **change [score] by (-1)**.\n11. Make a second variable called **speed**. Set it to 5 at the start. Use **change y by ((0) - (speed))** for the fall, and add 1 to **speed** every time you catch a mango. The game gets harder as you play!\n\n## 🐞 Test and debug\n\n- Score jumps up by lots in one catch? The mango is still touching the basket for a few moments. Make sure it moves back to the top straight after **change [score] by (1)**.\n- Score never changes? Check the variable in the dropdown says **score**, not **my variable**.\n- Right-click the monitor on the Stage and choose **large readout** for a big scoreboard.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Mango_Catcher_YourNickname**.\n\n**You have finished when** the basket moves, the mango falls at random places, and the score starts at 0 and goes up by 1 for each catch."
+        },
+        {
+          "title": "Play: Score bugs and predictions",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The score that never resets\n\nBaraka's score keeps growing from game to game. Here is his basket script:\n\n```text\nwhen green flag clicked\n  forever\n    if key [right arrow] pressed? then\n      change x by (8)\n    end\n    if key [left arrow] pressed? then\n      change x by (-8)\n    end\n  end\n```\n\nWith your partner, find what is missing and where it should go.\n\n## 🔮 Challenge 2: Predict the score\n\nThe navigator reads this script out loud. The driver writes down the score after each line. Do not run it until you both agree!\n\n```text\nwhen green flag clicked\n  set [score] to (10)\n  repeat (3)\n    change [score] by (2)\n  end\n  change [score] by (-5)\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** there is no **set [score] to (0)**. Put it straight under **when green flag clicked**, before **forever**.\n- **Challenge 2:** 10, then 12, 14, 16, then 16 - 5 = **11**."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Where do you see scores or counters in real life? (A matatu fare counter, a football scoreboard, the M-Pesa balance on a phone.)\n- Why is **score** a better name than **a**?\n\n## 🏠 Take it home\n\nKeep score at home for one evening: how many glasses of water your family drinks. Start at 0 and add 1 each glass. You are being a variable!\n\n## 👪 For parents\n\nToday your child learned about **variables**, which are named places where a program stores a value. This is one of the most important ideas in all programming, and it is listed in the Grade 7 Computer Science design. Ask them to show you the Mango Catcher and explain what **set** and **change** do."
+        },
+        {
+          "title": "Badge quiz: Score Keeper 🥭",
+          "type": "QUIZ",
+          "content": "Win the **Score Keeper** badge 🥭! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Score Keeper 🥭",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is a variable?",
+                "options": [
+                  "A type of backdrop",
+                  "A sound effect",
+                  "A labelled box that holds a value",
+                  "A sprite that moves"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which block puts a brand new value in a variable?",
+                "options": [
+                  "say (score)",
+                  "set [score] to (0)",
+                  "change [score] by (1)",
+                  "show variable [score]"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "How do you take 1 point away from the score?",
+                "options": [
+                  "set [score] to (1)",
+                  "change [score] by (-1)",
+                  "change [score] by (1)",
+                  "hide variable [score]"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Where should set [score] to (0) usually go?",
+                "options": [
+                  "Inside the forever loop",
+                  "On the backdrop only",
+                  "At the very end of the game",
+                  "Under when green flag clicked, at the start"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What is the box on the Stage that shows a variable called?",
+                "options": [
+                  "A sprite",
+                  "A monitor",
+                  "A clone",
+                  "A costume"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "The score is 4. The script runs change [score] by (3). What is the score now?",
+                "options": [
+                  "7",
+                  "4",
+                  "12",
+                  "3"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which is the best name for a variable that counts mangoes caught?",
+                "options": [
+                  "mangoes caught",
+                  "aaa",
+                  "x",
+                  "thing"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s2",
+      "title": "Session 2.2: Beat the Clock: Timers and Lives",
+      "description": "Use variables to count down time and count lives. Build Matatu Dash, a game with a 30-second countdown and three lives.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Mathematics (Upper Primary): measurement of time in seconds and minutes",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s2",
+        "name": "Time Keeper",
+        "emoji": "⏱️",
+        "description": "Built a countdown timer and a lives counter that end the game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Countdown freeze",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Build a **countdown timer** with a variable and a loop\n- Use **lives** so the player can make mistakes\n- Use **repeat until** and **stop [all]** to end the game\n\n## 🧩 Unplugged: Countdown freeze\n\n1. Everyone starts with **3 lives**: hold up three fingers.\n2. The instructor counts down from 20, one number every second. While the count runs, you do star jumps.\n3. When the instructor shouts \"Freeze!\", anyone still moving loses a life (put one finger down).\n4. When the count reaches 0, the round ends. Anyone with 0 fingers left was out.\n\n**Think:** two numbers changed during the game. The **time** went down by 1 every second. **Lives** went down by 1 each mistake. The game stopped when time reached 0 **or** lives reached 0. Today you will teach Scratch to do the same."
+        },
+        {
+          "title": "Learn: Countdowns and lives",
+          "type": "TEXT",
+          "content": "## 🟠 A countdown timer variable\n\nMake a variable called **time left**. This script can go on the Stage (click the Stage, then add the code).\n\n```text\nwhen green flag clicked\n  set [time left] to (30)\n  repeat until ((time left) = (0))\n    wait (1) seconds\n    change [time left] by (-1)\n  end\n  say [Hongera! You beat the clock!]   (on the player sprite)\n  stop [all]\n```\n\n| Block | Category | What it does |\n|---|---|---|\n| **repeat until** | Control (gold) | Repeats the blocks inside until the condition becomes true. |\n| **wait until** | Control (gold) | Pauses this script until the condition is true. |\n| **stop [all]** | Control (gold) | Ends every script. Game over! |\n| **( ) = ( )** | Operators (green) | True when both sides are the same. |\n| **( ) < ( )** and **( ) > ( )** | Operators (green) | Less than and greater than. |\n\n> 💡 The Stage cannot use **say**. Put the \"Hongera\" message on a sprite, or switch to a \"You win\" backdrop.\n\n## ❤️ Lives\n\nMake a variable called **lives**. Put this on the player:\n\n```text\nwhen green flag clicked\n  set [lives] to (3)\n  forever\n    if touching [Pothole]? then\n      change [lives] by (-1)\n      start sound [Oops]\n      repeat (10)\n        change [ghost] effect by (5)\n        wait (0.1) seconds\n      end\n      clear graphic effects\n    end\n    if (lives) = (0) then\n      switch backdrop to [Game Over]\n      stop [all]\n    end\n  end\n```\n\nThe fading **ghost** effect gives the player a short \"safe moment\". Without it, one pothole can take all three lives at once, because the player is still touching it.\n\n## 🩵 Scratch's own stopwatch\n\nThe light blue **Sensing** category has a built-in stopwatch called **(timer)**. It counts up in seconds from when the project starts. **reset timer** sets it back to 0. It is great for \"How fast did you finish?\" games.\n\n## ✅ Quick check\n\nWhat does **repeat until ((time left) = (0))** do when **time left** is 5?\n\n- A) Stops straight away\n- B) Keeps repeating the blocks inside\n- C) Sets time left to 0\n\n**Answer:** B. It only stops when the condition becomes true, so it keeps going until time left reaches 0."
+        },
+        {
+          "title": "Build: Matatu Dash",
+          "type": "TEXT",
+          "content": "Drive the matatu up the road for 30 seconds. Dodge the potholes. You have 3 lives!\n\n**BUILD 2.2: Matatu Dash**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Paint a road backdrop: grey road, white lines, green grass on both sides. Also paint a second backdrop called **Game Over**.\n2. Paint or choose a vehicle and name it **Matatu**. Put it at **go to x: (0) y: (-130)**. Make it move left and right with the arrow keys.\n3. Paint a dark brown **Pothole** sprite. Make it start at the top at a random x and move down the road: **change y by (-6)** inside **forever**. When **y position** is less than -170, send it back to the top at a new random x.\n4. Make the variables **time left** and **lives**. Add the countdown script to the Stage and the lives script to the matatu.\n5. Test: hit a pothole on purpose. Do you lose exactly one life?\n\n## ⭐⭐ Extra\n\n6. When **time left** reaches 0, switch to a **You Made It** backdrop that shows \"Karibu Kisumu!\"\n7. Add a second pothole that falls at a different speed.\n\n## ⭐⭐⭐ Expert\n\n8. Add a **distance** variable that goes up by 1 every half second while you are alive. Show it as \"km driven\".\n9. Add a passenger sprite that appears sometimes. Collecting it gives one extra life, but **lives** can never go above 5. (Hint: **if (lives) < (5) then**.)\n\n## 🐞 Test and debug\n\n- Lives go down by 2 or 3 at once? Check that the ghost fade (the safe moment) is inside the **if touching** block.\n- Timer counts too fast? You may have **wait (1) seconds** missing, or two copies of the countdown script.\n- Game never ends? Check the spelling: **(lives) = (0)**, not **(lives) = (O)** with the letter O.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Matatu_Dash_YourNickname**.\n\n**You have finished when** the game ends with a win after 30 seconds, or with Game Over when lives reach 0."
+        },
+        {
+          "title": "Play: Timer bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The never-ending countdown\n\nThis timer should stop at 0, but the number goes to -1, -2, -3 and keeps going.\n\n```text\nwhen green flag clicked\n  set [time left] to (9)\n  repeat until ((time left) = (0))\n    wait (1) seconds\n    change [time left] by (-2)\n  end\n```\n\nTalk with your partner: why does it never equal exactly 0? Give two different fixes.\n\n## 🔮 Challenge 2: Lives maths\n\nThe game starts with **set [lives] to (3)**. The player hits a pothole, picks up an extra life (**change [lives] by (1)**), then hits two more potholes. How many lives are left? Is the game over?\n\n## ✅ Check your answer\n\n- **Challenge 1:** counting down by 2 from 9 goes 7, 5, 3, 1, -1. It jumps over 0, so **(time left) = (0)** is never true. Fixes: change by **(-1)**, or use **repeat until ((time left) < (1))**, which still works if the number jumps past 0.\n- **Challenge 2:** 3 - 1 + 1 - 2 = **1 life left**. The game is not over yet."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Why do many games give you more than one life?\n- Is a 30-second game more exciting than a 5-minute one? Why?\n\n## 🏠 Take it home\n\nUse a kitchen timer or a phone clock (with a parent's permission). Time how long it takes to tidy your shoes. Then try to beat your time. That is a real \"beat the clock\" game!\n\n## 👪 For parents\n\nYour child used variables that count down (a timer) and a **repeat until** loop that stops when a condition is true. These are the \"control structures\" named in Grade 7 Computer Science. Ask them how many lives their matatu has and what happens at zero."
+        },
+        {
+          "title": "Badge quiz: Time Keeper ⏱️",
+          "type": "QUIZ",
+          "content": "Win the **Time Keeper** badge ⏱️! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Time Keeper ⏱️",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block keeps looping until a condition becomes true?",
+                "options": [
+                  "forever",
+                  "when green flag clicked",
+                  "wait (1) seconds",
+                  "repeat until"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "A countdown starts at 30. Which block makes it go down by one?",
+                "options": [
+                  "change [time left] by (-1)",
+                  "reset timer",
+                  "change [time left] by (1)",
+                  "set [time left] to (30)"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block ends every script in the project?",
+                "options": [
+                  "hide",
+                  "wait until",
+                  "clear graphic effects",
+                  "stop [all]"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Why do we add a short safe moment after losing a life?",
+                "options": [
+                  "To make the game louder",
+                  "To change the backdrop",
+                  "So one pothole does not take all the lives at once",
+                  "To reset the score"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What does the built-in (timer) block do?",
+                "options": [
+                  "Counts up in seconds",
+                  "Counts down from 10",
+                  "Counts sprites",
+                  "Shows the date"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which condition is true when lives has reached zero?",
+                "options": [
+                  "(time left) = (30)",
+                  "(lives) = (0)",
+                  "(lives) > (0)",
+                  "(lives) = (3)"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "The Stage cannot use which block?",
+                "options": [
+                  "switch backdrop to [Game Over]",
+                  "set [lives] to (3)",
+                  "say [Hello]",
+                  "wait (1) seconds"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s3",
+      "title": "Session 2.3: Ask Me Anything: Kenya Quiz Show",
+      "description": "Ask the player questions, check their answers and keep score. Join words together to make friendly messages in a Kenya quiz show.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Social Studies (Upper Primary): our country Kenya, counties and physical features",
+        "CBC core competencies: communication and collaboration, self-efficacy"
+      ],
+      "badge": {
+        "key": "scratch-l2-s3",
+        "name": "Quiz Master",
+        "emoji": "❓",
+        "description": "Built a quiz that asks questions, checks answers and keeps score."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Human quiz show",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Use **ask and wait** to get typed input from the player\n- Check the **answer** with **if then else**\n- Use **join** to build sentences, and **or** to accept two answers\n\n## 🧩 Unplugged: Human quiz show\n\nMake groups of three: a **host**, a **player** and a **judge**.\n\n1. The host has a card with a question on the front and the correct answer on the back.\n2. The host reads the question. The player answers.\n3. The judge looks at the back of the card. If the answer matches, the player gets a point. Else, the host says the right answer.\n4. Swap jobs after three questions.\n\n**Think:** the judge is very strict. If the card says \"Mount Kenya\" and the player says \"Kirinyaga\", is that right? People can be kind about this. A computer only checks if the words match. Today you will learn how to help it."
+        },
+        {
+          "title": "Learn: ask, answer and join",
+          "type": "TEXT",
+          "content": "In Level 1 you saw a quick **ask** example. Now we build a full quiz with a score.\n\n## 🩵 Sensing (light blue) and 🟢 Operators (green)\n\n| Block | Category | What it does |\n|---|---|---|\n| **ask [What is your nickname?] and wait** | Sensing | Shows a question and a typing box. The script waits for the player. |\n| **(answer)** | Sensing | Holds whatever the player typed last. |\n| **join [Habari ] (answer)** | Operators | Sticks two pieces of text together. |\n| **( ) = ( )** | Operators | True when both sides match. Scratch does not mind capital letters: \"nairobi\" = \"Nairobi\" is true. |\n| **( ) or ( )** | Operators | True if either side is true. |\n| **( ) and ( )** | Operators | True only if both sides are true. |\n\n## A worked quiz script\n\nPut this on the host sprite. Make a **score** variable first.\n\n```text\nwhen green flag clicked\n  set [score] to (0)\n  ask [Jambo! What is your nickname?] and wait\n  say (join [Karibu, ] (answer)) for (2) seconds\n  ask [What is the capital city of Kenya?] and wait\n  if ((answer) = [Nairobi]) then\n    change [score] by (1)\n    say [Correct!] for (1) seconds\n  else\n    say [It is Nairobi.] for (2) seconds\n  end\n  ask [Which lake is Kisumu next to?] and wait\n  if (((answer) = [Lake Victoria]) or ((answer) = [Victoria])) then\n    change [score] by (1)\n    say [Correct!] for (1) seconds\n  else\n    say [It is Lake Victoria.] for (2) seconds\n  end\n  say (join [Your score is ] (score)) for (3) seconds\n```\n\n> 🛡️ **Stay safe:** ask for a **nickname**, never a real full name, school or phone number. Your project might be shared one day.\n\n> 💡 **join** does not add spaces. Put a space at the end of the first word, like **[Karibu, ]**, or the words stick together: \"Karibu,Amani\".\n\n## ✅ Quick check\n\nThe player types **mount kenya**. The check is **(answer) = [Mount Kenya]**. Is it true?\n\n- A) No, because of the small letters\n- B) Yes, Scratch ignores capital letters when comparing\n- C) Only on Tuesdays\n\n**Answer:** B. Spaces and spelling still matter, but capitals do not."
+        },
+        {
+          "title": "Build: Kenya Quiz Show",
+          "type": "TEXT",
+          "content": "Host a quiz show about Kenya. Ask questions, check answers, keep score and cheer the player on.\n\n**BUILD 2.3: Kenya Quiz Show**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Choose a stage-like backdrop (Spotlight or Theater) and a host sprite. A giraffe host in a bow tie is welcome!\n2. Make a variable **score**. Set it to 0 at the start.\n3. Ask for the player's **nickname** and greet them with **join**.\n4. Ask at least **4 questions** about Kenya. Here are some to start:\n   - How many counties does Kenya have? (47)\n   - What is the highest mountain in Kenya? (Mount Kenya)\n   - How many colours are on the Kenyan flag? (4: black, red, green and white)\n   - Which ocean is on Kenya's coast? (Indian Ocean)\n5. Each question uses **if then else**: right answers add 1 to the score.\n6. At the end, say the score using **join**.\n\n## ⭐⭐ Extra\n\n7. Use **or** so that two answers count, like \"47\" or \"forty seven\".\n8. Add a happy sound for right answers and a gentle sound for wrong ones.\n\n## ⭐⭐⭐ Expert\n\n9. At the end, give a message that depends on the score: 4 = \"Bingwa! (Champion!)\", 2 or 3 = \"Vizuri sana!\", 0 or 1 = \"Try again!\". Use **if (score) > (3) then**.\n10. Use **(timer)** and **reset timer** to tell the player how many seconds the quiz took.\n\n## 🐞 Test and debug\n\n- A correct answer is marked wrong? Look for an extra space in your answer box, like **[Nairobi ]**.\n- The score says 0 at the end? Check the **change [score] by (1)** is inside the **if** part, not the **else** part.\n- Ask your partner to play without looking at your code. Did any question confuse them?\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Kenya_Quiz_YourNickname**.\n\n**You have finished when** the quiz greets the player, asks 4 questions, and tells them their score at the end."
+        },
+        {
+          "title": "Play: Quiz show bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The quiz that marks too early\n\nAkinyi's quiz always says \"Wrong\" before she can type. Look at the order:\n\n```text\nwhen green flag clicked\n  if ((answer) = [47]) then\n    say [Correct!] for (1) seconds\n  else\n    say [Wrong!] for (1) seconds\n  end\n  ask [How many counties does Kenya have?] and wait\n```\n\n## 🔮 Challenge 2: Predict the join\n\nWhat will the sprite say for each block? Write it down, then test in Scratch.\n\n1. **say (join [Habari ] [Otieno])**\n2. **say (join [Asante] [sana])**\n3. **say (join (join [I scored ] (score)) [ points])** when **score** is 3\n\n## ✅ Check your answer\n\n- **Challenge 1:** the **ask** block must come **before** the **if**. The script checks the answer before the question is asked, so **answer** is still empty.\n- **Challenge 2:** 1) \"Habari Otieno\" 2) \"Asantesana\" (no space!) 3) \"I scored 3 points\"."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Why should a quiz ask for a nickname and not your real name?\n- How did you make your quiz fair when people spell answers in different ways?\n\n## 🏠 Take it home\n\nWrite three quiz questions about your county or your favourite place in Kenya. Bring them next time and test them on a friend.\n\n## 👪 For parents\n\nYour child built a program that takes **input** (what the player types), makes a **decision** and gives **output**. Input, processing and output are core ideas in the KICD Computer Science design. We also talked about never typing real names or personal details into projects. Please play their quiz and see if you can beat their score!"
+        },
+        {
+          "title": "Badge quiz: Quiz Master ❓",
+          "type": "QUIZ",
+          "content": "Win the **Quiz Master** badge ❓! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Quiz Master ❓",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block gets the player to type something?",
+                "options": [
+                  "when this sprite clicked",
+                  "think [Hmm]",
+                  "ask [ ] and wait",
+                  "say [Hello]"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Where does Scratch keep what the player typed?",
+                "options": [
+                  "In (answer)",
+                  "In (timer)",
+                  "In (x position)",
+                  "In the backdrop"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does join [Karibu ] [Amani] give?",
+                "options": [
+                  "Karibu Amani",
+                  "Karibu",
+                  "Amani Karibu",
+                  "KaribuAmani"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Is (answer) = [Kisumu] true when the player types \"kisumu\"?",
+                "options": [
+                  "Only in the Scratch app",
+                  "Only if the score is 0",
+                  "No, the capitals are different",
+                  "Yes, Scratch ignores capital letters"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which block makes two different answers both count?",
+                "options": [
+                  "not ( )",
+                  "join",
+                  "( ) or ( )",
+                  "( ) and ( )"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "In a quiz, where should change [score] by (1) go?",
+                "options": [
+                  "Before the ask block",
+                  "On the backdrop",
+                  "In the if part, when the answer is right",
+                  "In the else part"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What should a quiz ask you for, to keep you safe?",
+                "options": [
+                  "Your full name",
+                  "Your phone number",
+                  "A nickname",
+                  "Your school"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s4",
+      "title": "Session 2.4: Number Magic: Random Numbers and Maths",
+      "description": "Use pick random and the green maths blocks to make a market maths trainer that never asks the same question twice.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Mathematics (Upper Primary): multiplication, money in Kenya shillings, odd and even numbers",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s4",
+        "name": "Number Wizard",
+        "emoji": "🎲",
+        "description": "Used random numbers and maths operators to build a maths game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Human dice",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Use **pick random** to make surprise numbers\n- Store random numbers in variables so you can use them twice\n- Use the maths blocks **+ - * /**, **mod** and **round**\n\n## 🧩 Unplugged: Human dice\n\n1. Write the numbers 1 to 6 on small papers and put them in a cup.\n2. One child pulls out a number without looking. That is **pick random (1) to (6)**.\n3. Pull out **two** numbers. Everyone multiplies them in their head. First to shout the answer gets a point.\n4. Now a trick question: the instructor pulls a number, puts it back, and pulls again. Is it the same number? Maybe, maybe not!\n\n**Think:** if you want to use the same random number two times (to ask a question and then check the answer), you must **write it down** first. In Scratch, you write it down in a variable."
+        },
+        {
+          "title": "Learn: Random numbers and maths blocks",
+          "type": "TEXT",
+          "content": "## 🟢 Operators (green)\n\n| Block | What it gives | Example |\n|---|---|---|\n| **pick random (1) to (6)** | A surprise whole number | 4 |\n| **( ) + ( )** | Add | (7) + (5) = 12 |\n| **( ) - ( )** | Subtract | (20) - (8) = 12 |\n| **( ) * ( )** | Multiply (the star means times) | (6) * (4) = 24 |\n| **( ) / ( )** | Divide | (20) / (4) = 5 |\n| **( ) mod ( )** | What is left over after dividing | (7) mod (2) = 1 |\n| **round ( )** | Nearest whole number | round (4.6) = 5 |\n\n**mod** is great for odd and even: if **(number) mod (2) = (0)**, the number is even.\n\n## A worked example: Mama Mboga's market maths\n\nMake variables **price**, **items** and **score**.\n\n```text\nwhen green flag clicked\n  set [score] to (0)\n  repeat (5)\n    set [price] to (pick random (2) to (9))\n    set [items] to (pick random (2) to (5))\n    ask (join (join [Tomatoes cost ] (price)) (join [ shillings each. How much for ] (join (items) [?]))) and wait\n    if ((answer) = ((price) * (items))) then\n      change [score] by (1)\n      say [Sawa sawa! Correct!] for (1) seconds\n    else\n      say (join [It was ] ((price) * (items))) for (2) seconds\n    end\n  end\n  say (join (join [You got ] (score)) [ out of 5]) for (3) seconds\n```\n\nThe question might say: \"Tomatoes cost 7 shillings each. How much for 3?\" The answer is 7 * 3 = 21.\n\n> 💡 **Why store the numbers?** If you put **pick random** straight into the question **and** again into the check, Scratch picks two different numbers. The player's right answer would be marked wrong!\n\n## ✅ Quick check\n\nWhat can **pick random (1) to (6)** never give?\n\n- A) 1\n- B) 6\n- C) 7\n\n**Answer:** C. It only picks from 1 up to 6."
+        },
+        {
+          "title": "Build: Market Maths Trainer",
+          "type": "TEXT",
+          "content": "Help Mama Mboga at her vegetable stall. Your game asks maths questions with random prices, so every round is different.\n\n**BUILD 2.4: Market Maths Trainer**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Paint a market stall backdrop with tomatoes, onions and sukuma wiki. Add a seller sprite.\n2. Make the variables **price**, **items** and **score**.\n3. Inside **repeat (5)**, set **price** and **items** to random numbers.\n4. Ask the question using **join**. Check the answer with **( ) * ( )**.\n5. Count the right answers and say the final score.\n\n## ⭐⭐ Extra\n\n6. Add an **easy / hard** choice. Ask \"Easy or hard?\" at the start. For hard, prices go up to 50 shillings.\n7. Use **mod** to say a fun fact at the end: \"Your score is even!\" or \"Your score is odd!\"\n\n## ⭐⭐⭐ Expert\n\n8. Give the customer money. Ask \"The customer pays 100 shillings. How much change?\" The answer is **(100) - ((price) * (items))**. Make sure prices are small enough that the change is never below 0.\n9. Add a **Dice Duel** sprite: two dice costumes change to **pick random (1) to (6)**, and the higher roll wins a point.\n\n## 🐞 Test and debug\n\n- Right answers marked wrong? Check you are using the **variables** in the check, not new **pick random** blocks.\n- Strange decimal answers like 3.3333? You used **/** where you wanted *****.\n- Test with your partner: one plays while the other checks the maths on paper.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Market_Maths_YourNickname**.\n\n**You have finished when** the game asks 5 random questions, checks them correctly and gives a score."
+        },
+        {
+          "title": "Play: Random number puzzles",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The unfair maths game\n\nEvery answer Juma gives is marked wrong, even when he is right. Why?\n\n```text\nwhen green flag clicked\n  ask (join [What is 5 times ] (pick random (1) to (10))) and wait\n  if ((answer) = ((5) * (pick random (1) to (10)))) then\n    say [Correct!] for (1) seconds\n  else\n    say [Wrong!] for (1) seconds\n  end\n```\n\n## 🔮 Challenge 2: Operator quick-fire\n\nWork these out with your partner. No computer!\n\n1. **(15) mod (4)**\n2. **round ((10) / (4))**\n3. **((3) + (4)) * (2)**\n4. Is **(pick random (1) to (10)) > (10)** ever true?\n\n## ✅ Check your answer\n\n- **Challenge 1:** the question and the check each use a **new** pick random, so the numbers are different. Fix: **set [number] to (pick random (1) to (10))** first, then use **(number)** in both places.\n- **Challenge 2:** 1) 3 (15 divided by 4 is 3, remainder 3) 2) 10 / 4 = 2.5, which rounds to **3** 3) 14 4) Never, because 10 is the biggest it can pick and 10 is not greater than 10."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Where does randomness make games fun? (Dice in ludo, cards, which fruit falls next.)\n- Could a game be too random? When does it stop feeling fair?\n\n## 🏠 Take it home\n\nAt the market or shop with a grown-up, pick one item and work out the cost of 3 of them in your head. Check with the grown-up!\n\n## 👪 For parents\n\nToday linked coding with Upper Primary Mathematics: multiplication, money and odd and even numbers. Your child learned that a random number must be stored in a variable before it is used twice. Try their Market Maths Trainer and see who scores higher."
+        },
+        {
+          "title": "Badge quiz: Number Wizard 🎲",
+          "type": "QUIZ",
+          "content": "Win the **Number Wizard** badge 🎲! Answer all 8 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Number Wizard 🎲",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block gives a surprise number?",
+                "options": [
+                  "set [score] to (0)",
+                  "round ( )",
+                  "pick random (1) to (10)",
+                  "( ) mod ( )"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "In Scratch, which symbol means multiply?",
+                "options": [
+                  "+",
+                  "x",
+                  "/",
+                  "*"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What is (9) mod (2)?",
+                "options": [
+                  "2",
+                  "0",
+                  "1",
+                  "4.5"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Why do we store a random number in a variable first?",
+                "options": [
+                  "To make it bigger",
+                  "So the number stays the same when we use it again",
+                  "To make it a word",
+                  "Scratch needs it to start"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What does round (6.4) give?",
+                "options": [
+                  "6.4",
+                  "64",
+                  "6",
+                  "7"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Tomatoes cost 5 shillings each. Which block works out the cost of 4?",
+                "options": [
+                  "(5) + (4)",
+                  "(5) / (4)",
+                  "(5) * (4)",
+                  "(5) - (4)"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "A number is even when...",
+                "options": [
+                  "(number) mod (2) = (1)",
+                  "(number) > (2)",
+                  "(number) mod (2) = (0)",
+                  "(number) = (2)"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What can pick random (1) to (6) never give?",
+                "options": [
+                  "0",
+                  "3",
+                  "6",
+                  "1"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s5",
+      "title": "Session 2.5: Broadcasts: Sprites Talking Together",
+      "description": "Send messages between sprites with broadcast so they take turns perfectly. Tell the folk tale of Sungura the clever hare.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Languages (English and Kiswahili): oral literature, narratives and folk tales",
+        "CBC core competencies: communication and collaboration, self-efficacy"
+      ],
+      "badge": {
+        "key": "scratch-l2-s5",
+        "name": "Message Master",
+        "emoji": "📣",
+        "description": "Used broadcast messages to make sprites work together in order."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Pass the message",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- **Broadcast** a message from one sprite to others\n- Start scripts with **when I receive**\n- Use **broadcast and wait** to make sprites take turns in a story\n\n## 🧩 Unplugged: Pass the message\n\n1. Split into three teams: **Rain**, **Thunder** and **Sun**.\n2. The instructor holds up a card that says **storm**. When the Rain team sees it, they tap their fingers on the desk. When the Thunder team sees **storm**, they stamp their feet.\n3. The card **sunshine** makes the Sun team stand up and stretch.\n4. Nobody tells the teams what to do one by one. One card goes up, and every team that is listening for that card reacts.\n\n**Think:** in Level 1, you made sprites take turns with **wait** blocks. If one sprite talked longer, the timing broke. A broadcast is like the card: one sprite holds it up, and everyone listening reacts at the right moment."
+        },
+        {
+          "title": "Learn: broadcast and when I receive",
+          "type": "TEXT",
+          "content": "## 🟡 Events (yellow)\n\n| Block | What it does |\n|---|---|\n| **broadcast [elephant speaks]** | Sends a message to every sprite and the Stage, then carries on straight away. |\n| **broadcast [elephant speaks] and wait** | Sends the message, then waits until every script that received it has finished. |\n| **when I receive [elephant speaks]** | A hat block. Its script starts when that message arrives. |\n\nTo make a new message, click the dropdown on **broadcast** and choose **New message**. Give it a clear name, like **elephant speaks**, not **message1**.\n\n## A worked example: Sungura and Ndovu\n\nSungura the hare is a famous trickster in East African stories. Here he meets Ndovu the elephant.\n\n**Sungura (the hare):**\n\n```text\nwhen green flag clicked\n  say [Ndovu! I am stronger than you!] for (2) seconds\n  broadcast [elephant speaks] and wait\n  say [Let us have a tug of war to find out.] for (3) seconds\n  broadcast [tug of war]\n```\n\n**Ndovu (the elephant):**\n\n```text\nwhen I receive [elephant speaks]\n  say [Ha! You are tiny, little hare.] for (2) seconds\n\nwhen I receive [tug of war]\n  say [I accept!] for (2) seconds\n  glide (1) secs to x: (-150) y: (-60)\n```\n\nSungura waits until Ndovu has finished speaking, however long that takes. No more counting seconds!\n\n> 💡 **broadcast** or **broadcast and wait**? Use **and wait** when the next thing must happen **after** the others finish (stories, turns). Use plain **broadcast** when everyone should act **at the same time** (a \"start game\" signal).\n\n## ✅ Quick check\n\nWhich block starts a script when a message arrives?\n\n- A) broadcast [start]\n- B) when I receive [start]\n- C) wait until\n\n**Answer:** B. **broadcast** sends; **when I receive** listens."
+        },
+        {
+          "title": "Build: Sungura the Clever Hare",
+          "type": "TEXT",
+          "content": "Animate a folk tale where three characters take turns using broadcasts. You can use a story you know from home, too.\n\n**BUILD 2.5: Sungura the Clever Hare**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Choose a savanna or forest backdrop. Add three animal sprites, for example **Sungura** (hare), **Ndovu** (elephant) and **Kiboko** (hippo). Name each sprite properly.\n2. Plan the conversation on paper first: who speaks, then who answers, then who.\n3. Give Sungura a **when green flag clicked** script that starts the story.\n4. Use **broadcast [ ] and wait** each time another character must answer. Make at least **4** messages with clear names.\n5. Each other character uses **when I receive** to say their lines.\n6. Test: does every line appear in the right order, with no two animals talking at once?\n\n## ⭐⭐ Extra\n\n7. Add a **Start** button sprite. When it is clicked, it hides and broadcasts **story start**. Change Sungura's hat block to **when I receive [story start]**.\n8. Use a broadcast to make two characters do something **at the same time**, like both jumping with joy at the end.\n\n## ⭐⭐⭐ Expert\n\n9. Let the player choose the ending. Ask \"Should Sungura say sorry? (yes or no)\". Broadcast **happy ending** or **funny ending** depending on the **answer**.\n10. Add sound effects that are triggered by messages, for example a drum roll on the Stage **when I receive [tug of war]**.\n\n## 🐞 Test and debug\n\n- A character never speaks? Open its dropdown on **when I receive**. Is the message name exactly the same as the one being broadcast?\n- Two animals talk at once? Change **broadcast** to **broadcast and wait**.\n- Lines appear too fast to read? Use longer **say for ( ) seconds** times: 1 second for every 5 words is a good rule.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Sungura_Story_YourNickname**.\n\n**You have finished when** three characters tell a story in the right order, using at least four broadcast messages."
+        },
+        {
+          "title": "Play: Message mix-ups",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The silent hippo\n\nKiboko should say \"Who woke me up?\" but nothing happens.\n\n```text\nSungura:\nwhen green flag clicked\n  broadcast [wake hippo] and wait\n\nKiboko:\nwhen I receive [wake up hippo]\n  say [Who woke me up?] for (2) seconds\n```\n\n## 🔮 Challenge 2: Who speaks first?\n\nRead these scripts. Which line appears on the Stage first, second and third?\n\n```text\nSungura:\nwhen green flag clicked\n  broadcast [hello]\n  say [Line A] for (2) seconds\n\nNdovu:\nwhen I receive [hello]\n  wait (1) seconds\n  say [Line B] for (2) seconds\n\nKiboko:\nwhen I receive [hello]\n  wait (3) seconds\n  say [Line C] for (2) seconds\n```\n\nNow change Sungura's block to **broadcast [hello] and wait**. What changes?\n\n## ✅ Check your answer\n\n- **Challenge 1:** the names do not match: **wake hippo** and **wake up hippo** are different messages. Pick one name and use it in both places.\n- **Challenge 2:** with plain **broadcast**: Line A appears at once, Line B after 1 second, Line C after 3 seconds. With **broadcast and wait**: Sungura waits until Kiboko finishes (5 seconds), so the order becomes B, C, then A."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which folk tales do your parents or grandparents tell? Could you turn one into a Scratch story?\n- Why is **broadcast and wait** better than counting seconds?\n\n## 🏠 Take it home\n\nAsk a grown-up at home to tell you a short story they heard as a child, in any language. Write down who speaks and in what order. That is a storyboard for your next project!\n\n## 👪 For parents\n\nYour child learned **broadcasts**: one part of a program sends a message and other parts respond. Real apps use messages like this all the time (a phone shows a notification when a message arrives). Today's story linked coding with oral literature, so a family folk tale is a lovely thing to share with them."
+        },
+        {
+          "title": "Badge quiz: Message Master 📣",
+          "type": "QUIZ",
+          "content": "Win the **Message Master** badge 📣! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Message Master 📣",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What does broadcast [start] do?",
+                "options": [
+                  "Sends a message to all sprites and the Stage",
+                  "Hides all sprites",
+                  "Stops the project",
+                  "Plays a sound"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which block listens for a message?",
+                "options": [
+                  "ask [ ] and wait",
+                  "when I receive [go]",
+                  "broadcast [go]",
+                  "wait until"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "When should you use broadcast and wait?",
+                "options": [
+                  "When the next part must happen after the others finish",
+                  "When you want a sound",
+                  "Never",
+                  "Only for the backdrop"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "A sprite never reacts to a message. What should you check first?",
+                "options": [
+                  "The sprite size",
+                  "The colour of the backdrop",
+                  "The score",
+                  "That the message names match exactly"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which is the best name for a message?",
+                "options": [
+                  "x",
+                  "elephant speaks",
+                  "message1",
+                  "aaa"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Why are broadcasts better than wait blocks for taking turns?",
+                "options": [
+                  "They save the project",
+                  "They are louder",
+                  "They make sprites bigger",
+                  "Each sprite reacts at the right moment, however long the others take"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "How do you make a new message?",
+                "options": [
+                  "Click the green flag",
+                  "Paint a new costume",
+                  "Click Make a Variable",
+                  "Choose New message in the broadcast dropdown"
+                ],
+                "correctIndex": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s6",
+      "title": "Session 2.6: Stories with Scenes: A Day in Kisumu",
+      "description": "Plan a storyboard and direct a story with several scenes. The Stage switches backdrops and every sprite knows when to appear.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Languages (English and Kiswahili): creative writing and storytelling",
+        "Creative Arts (Upper Primary): picture making and storyboards",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s6",
+        "name": "Scene Director",
+        "emoji": "🎬",
+        "description": "Directed a story with three or more scenes using backdrop events and broadcasts."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Freeze-frame film set",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Plan a story with a **storyboard**\n- Change scenes with backdrops and **when backdrop switches to**\n- Make sprites **show** and **hide** at the right time\n\n## 🧩 Unplugged: Freeze-frame film set\n\nMake groups of four. One child is the **director**; the others are actors.\n\n1. The director chooses three scenes, for example: **Dunga Beach at sunrise**, **Kibuye Market**, **Impala Sanctuary**.\n2. The director calls \"Scene 1!\" Actors who are in that scene make a frozen picture. Actors who are not in it turn their backs (they are hidden).\n3. The director calls \"Scene 2!\" Actors change places. Some appear, some hide.\n4. Swap directors.\n\n**Think:** every actor had to know two things: **which scene is it now?** and **am I in this scene?** In Scratch, each sprite will answer those two questions for itself."
+        },
+        {
+          "title": "Learn: Scenes, backdrops and layers",
+          "type": "TEXT",
+          "content": "## 🟣 Looks (purple) and 🟡 Events (yellow)\n\n| Block | Category | What it does |\n|---|---|---|\n| **switch backdrop to [Market]** | Looks | Changes the scene. |\n| **switch backdrop to [Market] and wait** | Looks (Stage only) | Changes the scene and waits for every **when backdrop switches to** script to finish. |\n| **next backdrop** | Looks | Goes to the next backdrop in the list. |\n| **(backdrop [name])** | Looks | Reports the name or number of the current backdrop. |\n| **show** / **hide** | Looks | Makes a sprite appear or disappear. |\n| **go to [front] layer** | Looks | Puts a sprite in front of all the others. |\n| **when backdrop switches to [Market]** | Events | Starts a script when that scene begins. |\n\n## The director pattern\n\nThe **Stage** is the director. It controls the scenes. Each sprite only listens and decides \"show or hide?\".\n\n**Stage:**\n\n```text\nwhen green flag clicked\n  switch backdrop to [Dunga Beach] and wait\n  switch backdrop to [Kibuye Market] and wait\n  switch backdrop to [Impala Sanctuary] and wait\n  switch backdrop to [The End]\n```\n\n**Fisherman sprite (only in scene 1):**\n\n```text\nwhen green flag clicked\n  hide\n\nwhen backdrop switches to [Dunga Beach]\n  show\n  say [Habari ya asubuhi! Good morning from the lake!] for (3) seconds\n  glide (2) secs to x: (200) y: (-80)\n  hide\n```\n\nBecause the Stage uses **and wait**, scene 2 only starts after the fisherman has finished his lines. That is the same idea as **broadcast and wait** from last session.\n\n> 💡 Every sprite should **hide** when the green flag is clicked, then **show** only in its own scenes. That stops a market seller from popping up on the beach!\n\n## ✅ Quick check\n\nWhich block should be at the top of a sprite's script for scene 2?\n\n- A) when backdrop switches to [scene 2]\n- B) switch backdrop to [scene 2]\n- C) next costume\n\n**Answer:** A. The sprite listens for its scene. The Stage does the switching."
+        },
+        {
+          "title": "Build: A Day in Kisumu",
+          "type": "TEXT",
+          "content": "Make a story in three scenes about a day out. Use Kisumu places or your own home town.\n\n**BUILD 2.6: A Day in Kisumu**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Draw a **storyboard** on paper: three boxes, one per scene. Write who is in each scene and what they say.\n2. Paint or choose 4 backdrops: three scenes plus **The End**. Name them clearly (not backdrop1).\n3. Add at least 3 sprites, for example a fisherman, a market seller selling omena, and an impala.\n4. Give the Stage the director script using **switch backdrop to [ ] and wait**.\n5. Every sprite: **hide** on the green flag, **show** in its own scene with **when backdrop switches to**.\n6. Play the whole story from the green flag. Does every scene start and end cleanly?\n\n## ⭐⭐ Extra\n\n7. Add a **narrator** sprite that appears at the start of each scene and says where we are, like \"Later, at Kibuye Market...\".\n8. Use **go to [front] layer** so the speaking sprite is never hidden behind another.\n\n## ⭐⭐⭐ Expert\n\n9. Instead of a timed story, add a **Next** arrow sprite. When it is clicked, the Stage changes to the next scene. (Hint: **when this sprite clicked** then **broadcast [next scene]**; the Stage uses **when I receive [next scene]** and **next backdrop**.)\n10. Add a scene where the reader chooses: \"Go to the lake or to the market?\" Use **ask** and **if then else** to switch to different backdrops.\n\n## 🐞 Test and debug\n\n- A sprite appears in the wrong scene? It is missing a **hide** at the end of its scene, or on the green flag.\n- Scene changes before the talking ends? Use **switch backdrop to [ ] and wait** on the Stage.\n- **when backdrop switches to** never runs? Check the backdrop name in the dropdown. A renamed backdrop may need choosing again.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Day_in_Kisumu_YourNickname**.\n\n**You have finished when** the story plays three scenes in order, and each sprite only appears in its own scenes."
+        },
+        {
+          "title": "Play: Scene bugs and a storyboard",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The seller on the beach\n\nThe market seller should only be in the market scene, but she stands on Dunga Beach at the start of the story.\n\n```text\nwhen backdrop switches to [Kibuye Market]\n  show\n  say [Omena! Fresh omena!] for (3) seconds\n  hide\n```\n\nWhat is missing, and where?\n\n## 🎨 Challenge 2: Storyboard swap\n\nDraw a 4-box storyboard for a different story: **\"The Lost Goat\"**. Give it to another pair. They must tell you:\n\n- How many backdrops are needed?\n- Which sprites appear in which scenes?\n- Which blocks start each sprite's part?\n\n## ✅ Check your answer\n\n- **Challenge 1:** she needs **when green flag clicked** then **hide**. Without it, she stays visible from the last time she was shown.\n- **Challenge 2:** a good answer lists one backdrop per box, a table of sprites and scenes, and **when backdrop switches to** for each sprite's scene."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- What makes a story good to watch? (A problem, a surprise, a happy or funny ending.)\n- Why is it useful that the Stage is the \"director\"?\n\n## 🏠 Take it home\n\nDraw a storyboard about your favourite day this year (a trip, a birthday, a match). Three boxes are enough. Bring it next week.\n\n## 👪 For parents\n\nYour child planned a story with a storyboard, then coded scene changes. Planning before coding is something professional animators and game makers always do. Ask them to tell you their Kisumu story and point out which code makes each scene change."
+        },
+        {
+          "title": "Badge quiz: Scene Director 🎬",
+          "type": "QUIZ",
+          "content": "Win the **Scene Director** badge 🎬! Answer all 6 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Scene Director 🎬",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is a storyboard?",
+                "options": [
+                  "A list of variables",
+                  "A Scratch block",
+                  "A plan of the story drawn scene by scene",
+                  "A type of sprite"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which block starts a sprite script when the scene changes to the market?",
+                "options": [
+                  "switch backdrop to [Market]",
+                  "show",
+                  "when backdrop switches to [Market]",
+                  "next backdrop"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Why should every sprite hide when the green flag is clicked?",
+                "options": [
+                  "To make it faster",
+                  "So it only appears in its own scenes",
+                  "To play a sound",
+                  "To save the project"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block changes the scene and waits until the sprites finish?",
+                "options": [
+                  "next backdrop",
+                  "show",
+                  "switch backdrop to [ ] and wait",
+                  "wait (1) seconds"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which block puts a sprite in front of all others?",
+                "options": [
+                  "go to [front] layer",
+                  "show",
+                  "go to x: (0) y: (0)",
+                  "change size by (10)"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "In the director pattern, who switches the scenes?",
+                "options": [
+                  "Every sprite",
+                  "The mouse",
+                  "The Stage",
+                  "Nobody"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s7",
+      "title": "Session 2.7: Clones: Mango Rain",
+      "description": "Make copies of a sprite while the project runs. Turn your Mango Catcher into Mango Rain, with many mangoes falling at once.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s7",
+        "name": "Clone Commander",
+        "emoji": "🧬",
+        "description": "Used create clone, when I start as a clone and delete this clone to make many objects from one sprite."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: The photocopy game",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make **clones**: copies of a sprite made while the game runs\n- Give clones their own script with **when I start as a clone**\n- Tidy up with **delete this clone**\n\n## 🧩 Unplugged: The photocopy game\n\n1. One child is the **parent**. They have a card with the clone rules: \"Walk to the far wall. If you touch the wall, sit down.\"\n2. The parent taps a classmate on the shoulder and says \"Copy!\" That child becomes a **clone** and follows the clone rules.\n3. The parent taps a new classmate every 5 seconds. Soon there are many clones walking.\n4. When a clone sits down, it is **deleted**: it goes back to its seat and is out of the game.\n\n**Think:** the parent did not walk. The parent only made copies. Every copy followed the **same rules**, but each started at a different time and place. That is exactly how Scratch clones work."
+        },
+        {
+          "title": "Learn: Clone blocks",
+          "type": "TEXT",
+          "content": "## 🟧 Control (gold)\n\n| Block | What it does |\n|---|---|\n| **create clone of [myself]** | Makes a copy of this sprite, right where it is. You can also clone another sprite. |\n| **when I start as a clone** | A hat block. Only the clones run this script. |\n| **delete this clone** | Removes this copy. The original sprite cannot be deleted. |\n\nA clone starts as an exact copy: same costume, size, position and variable values. Then it runs its own **when I start as a clone** script.\n\n## A worked example: Mango Rain\n\nPut both scripts on one **Mango** sprite. You do not need lots of mango sprites any more!\n\n```text\nwhen green flag clicked\n  hide\n  forever\n    go to x: (pick random (-220) to (220)) y: (180)\n    create clone of [myself]\n    wait (pick random (0.5) to (1.5)) seconds\n  end\n\nwhen I start as a clone\n  show\n  repeat until ((y position) < (-170))\n    change y by (-4)\n    if touching [Basket]? then\n      change [score] by (1)\n      start sound [Pop]\n      delete this clone\n    end\n  end\n  delete this clone\n```\n\n- The **original** mango hides and works like a mango factory.\n- Each **clone** shows itself, falls, and deletes itself when it is caught or reaches the bottom.\n\n> ⚠️ Scratch allows about **300 clones** at once. If you forget **delete this clone**, the copies pile up, the game slows down, and new clones stop appearing.\n\n## ✅ Quick check\n\nWhich sprites run the **when I start as a clone** script?\n\n- A) Only the original\n- B) Only the clones\n- C) Every sprite in the project\n\n**Answer:** B. The original runs **when green flag clicked**; each new clone runs **when I start as a clone**."
+        },
+        {
+          "title": "Build: Mango Rain",
+          "type": "TEXT",
+          "content": "It is raining mangoes! Catch as many as you can in 30 seconds. One mango sprite makes all of them.\n\n**BUILD 2.7: Mango Rain**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Open your **Mango Catcher** from Session 2.1 and use **File > Save as a copy**, or start a new project with a basket and a mango.\n2. Delete the old mango scripts. Add the two clone scripts from the Learn page.\n3. Keep the **score** variable and the basket controls.\n4. Add the **time left** countdown from Session 2.2 so the game lasts 30 seconds.\n5. Test: are there several mangoes on the screen at once? Does each catch add exactly 1?\n\n## ⭐⭐ Extra\n\n6. Make each clone a little different: **set size to (pick random (60) to (110)) %** and **turn right (pick random (-20) to (20)) degrees** at the start of the clone script.\n7. Add a second clone factory for **stones**. Catching a stone loses a point and plays a \"clunk\".\n\n## ⭐⭐⭐ Expert\n\n8. Make the rain get heavier: the factory's wait time gets shorter as **time left** goes down. (Hint: **wait ((time left) / (30)) seconds**.)\n9. Add a **Firefly** sprite that makes glowing clones in random places at night. Each clone fades out with the **ghost** effect. Clicking a clone (**when this sprite clicked** works on clones too!) catches it for a bonus point.\n\n## 🐞 Test and debug\n\n- Only one mango ever falls? Check **create clone of [myself]** is inside the **forever** loop.\n- No mangoes appear at all? The original is hidden, so its clones start hidden too. Put **show** at the top of the clone script.\n- Game gets slow? Every path in the clone script must end in **delete this clone**.\n- Tip: the number of clones is hard to see. Make a variable **clones** to test: **change [clones] by (1)** when a clone starts and **change [clones] by (-1)** just before it is deleted.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Mango_Rain_YourNickname**.\n\n**You have finished when** many mangoes fall at random places, each catch adds a point, and clones are deleted when caught or missed."
+        },
+        {
+          "title": "Play: Clone explosion bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The clone explosion\n\nKevin's project slows down and then freezes after a few seconds. What happened?\n\n```text\nwhen green flag clicked\n  create clone of [myself]\n\nwhen I start as a clone\n  forever\n    create clone of [myself]\n    change y by (-3)\n  end\n```\n\nHint: count the clones after 1 step, 2 steps, 3 steps.\n\n## 🐞 Challenge 2: Mangoes that never leave\n\nThis mango clone falls, but the bottom of the Stage fills with mangoes that never go away.\n\n```text\nwhen I start as a clone\n  show\n  repeat until ((y position) < (-170))\n    change y by (-4)\n  end\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** each clone makes a new clone every loop, so the number doubles again and again: 1, 2, 4, 8, 16... Soon Scratch reaches its clone limit. Only the original (or one factory) should make clones, and clones should not make more clones.\n- **Challenge 2:** **delete this clone** is missing after the **repeat until** loop."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Where would clones be useful? (Raindrops, stars, a swarm of bees, coins, crowds at a football match.)\n- Why does deleting clones matter?\n\n## 🏠 Take it home\n\nLook around for things that are \"copies made from one pattern\": chapati from the same dough, bottle tops, bricks. Tell your family how a Scratch clone factory is the same idea.\n\n## 👪 For parents\n\nClones are one of the trickiest ideas in Scratch. Your child learned to make copies of a sprite while the program runs and to clean them up afterwards. This careful use of computer resources is a real programming habit. Try Mango Rain and see how many mangoes you can catch."
+        },
+        {
+          "title": "Badge quiz: Clone Commander 🧬",
+          "type": "QUIZ",
+          "content": "Win the **Clone Commander** badge 🧬! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Clone Commander 🧬",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is a clone?",
+                "options": [
+                  "A copy of a sprite made while the project runs",
+                  "A sound",
+                  "A variable",
+                  "A new backdrop"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which hat block do clones run?",
+                "options": [
+                  "when I receive [clone]",
+                  "when I start as a clone",
+                  "when green flag clicked",
+                  "when this sprite clicked"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block removes a clone?",
+                "options": [
+                  "erase all",
+                  "delete this clone",
+                  "stop [all]",
+                  "hide"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Why does the original mango often hide?",
+                "options": [
+                  "It works as a factory that makes clones",
+                  "To make the score go up",
+                  "Scratch needs it to",
+                  "It is broken"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What happens if clones are never deleted?",
+                "options": [
+                  "Nothing",
+                  "They turn into backdrops",
+                  "They pile up, the game slows and new clones stop appearing",
+                  "The score resets"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "A new clone starts with...",
+                "options": [
+                  "A size of 0",
+                  "A random costume",
+                  "The same costume, size and position as its parent",
+                  "No scripts at all"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Each clone makes a new clone every loop. What happens?",
+                "options": [
+                  "The clones delete themselves",
+                  "Only one clone is made",
+                  "Nothing changes",
+                  "The number of clones grows very fast"
+                ],
+                "correctIndex": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s8",
+      "title": "Session 2.8: Clones in Action: Shamba Defender",
+      "description": "Give every clone its own speed with a \"for this sprite only\" variable, launch clones from the player, and keep a high score.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "Agriculture (Upper Primary): protecting crops from pests",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s8",
+        "name": "Shamba Hero",
+        "emoji": "🌽",
+        "description": "Built a clone game where each clone has its own variable, plus a high score."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Everyone gets a speed card",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make **for this sprite only** variables so each clone has its own value\n- Launch clones from the player when a key is pressed\n- Keep a **high score** that beats the old one\n\n## 🧩 Unplugged: Everyone gets a speed card\n\n1. Five children are \"birds\". Each picks a card with a speed: **slow**, **medium** or **fast**.\n2. On \"Go!\", the birds walk towards the \"maize\" at the front of the room at their own speed.\n3. One child is the **farmer** who claps to scare a bird. If a clap lands before a bird reaches the maize, that bird flies back to its seat.\n4. Now try a different rule: there is only **one** speed card for everybody. What happens?\n\n**Think:** with one shared card, all birds move the same. With their own cards, each bird is different. In Scratch, a **for this sprite only** variable gives every clone its own card."
+        },
+        {
+          "title": "Learn: Clone variables and high scores",
+          "type": "TEXT",
+          "content": "## 🟠 For all sprites or for this sprite only?\n\nWhen you click **Make a Variable**, Scratch asks:\n\n| Choice | Who can see it | Clones |\n|---|---|---|\n| **For all sprites** | Every sprite and the Stage | All clones share **one** value. Good for **score** and **lives**. |\n| **For this sprite only** | Only this sprite | Every clone gets **its own copy**. Good for **speed** or **health** of each bird. |\n\n## A worked example: birds with their own speed\n\nOn the **Bird** sprite, make **speed** with **For this sprite only**.\n\n```text\nwhen green flag clicked\n  hide\n  forever\n    go to x: (240) y: (pick random (-40) to (150))\n    create clone of [myself]\n    wait (1) seconds\n  end\n\nwhen I start as a clone\n  set [speed] to (pick random (2) to (6))\n  show\n  repeat until ((x position) < (-200))\n    change x by ((0) - (speed))\n    if touching [Clap]? then\n      change [score] by (1)\n      delete this clone\n    end\n  end\n  change [maize] by (-1)\n  delete this clone\n```\n\nEach clone picks its own speed. Some birds race; others dawdle. A bird that touches a clap flies away (it is deleted) and the score goes up. A bird that reaches the maize eats some.\n\n## Launching clones from the player\n\nOn a **Clap** sprite (a ring of sound waves):\n\n```text\nwhen green flag clicked\n  hide\n  forever\n    wait until key [space] pressed?\n    go to [Farmer]\n    create clone of [myself]\n    wait until not key [space] pressed?\n  end\n\nwhen I start as a clone\n  show\n  repeat until touching [edge]?\n    change y by (8)\n  end\n  delete this clone\n```\n\nThe **bird** checks for the clap, so the clap does not need to check for birds. One sprite owning the \"hit\" check keeps things simple.\n\n**wait until not key [space] pressed?** means one press makes one clap. Holding space does not fire hundreds of claps.\n\n## 🏆 High score\n\nMake **high score** (For all sprites). Do **not** reset it on the green flag. At game over:\n\n```text\nif ((score) > (high score)) then\n  set [high score] to (score)\n  say [New high score! Hongera!] for (2) seconds\nend\n```\n\n> 💡 The high score is saved inside your project file when you save. It is your own record, on your own computer or account.\n\n## ✅ Quick check\n\nAll the birds fly at exactly the same speed, even with **pick random**. What is the most likely bug?\n\n- A) **speed** was made **For all sprites**\n- B) The backdrop is too big\n- C) There is no sound\n\n**Answer:** A. Every clone is changing the same shared box, so the last one to set it wins."
+        },
+        {
+          "title": "Build: Shamba Defender",
+          "type": "TEXT",
+          "content": "Quelea birds love to eat ripe crops. Protect the maize shamba by scaring birds away with claps!\n\n**BUILD 2.8: Shamba Defender**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Paint a shamba backdrop with rows of maize at the bottom left. Add a **Farmer** sprite that moves left and right with the arrow keys.\n2. Make variables: **score** and **maize** (For all sprites, set maize to 10 at the start), and **speed** (For this sprite only, on the Bird).\n3. Add the bird factory and bird clone scripts. Birds fly from the right side towards the maize.\n4. Add a **Clap** sprite with the launch scripts. Press space to send a clap upwards.\n5. When **maize** reaches 0, switch to a **Game Over** backdrop and **stop [all]**.\n\n## ⭐⭐ Extra\n\n6. Add **high score**. Check it before **stop [all]**, and show it on the Stage.\n7. Make birds flap: add **next costume** with a short wait inside the clone loop.\n\n## ⭐⭐⭐ Expert\n\n8. Give birds **health** (For this sprite only). Big birds need 2 claps. When a clap touches a bird, the bird does **change [health] by (-1)** and waits 0.3 seconds (so one clap only counts once). The bird is deleted only when health is 0.\n9. Add levels: every 10 points, birds come faster. (Hint: a **level** variable used in the speed: **pick random (2) to ((4) + (level))**.)\n\n## 🐞 Test and debug\n\n- One clap scares two birds? That is allowed. A loud clap can scare a whole flock!\n- Birds never disappear when a clap reaches them? Check the bird's dropdown says **touching [Clap]?** and the clap sprite is really named **Clap**.\n- Holding space fires a stream of claps? You are missing **wait until not key [space] pressed?**.\n- Birds sometimes all freeze? Check every bird clone ends in **delete this clone**.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Shamba_Defender_YourNickname**.\n\n**You have finished when** birds fly at different speeds, claps scare them away, maize goes down when birds get through, and the game ends."
+        },
+        {
+          "title": "Play: Shared or own?",
+          "type": "TEXT",
+          "content": "## 🔮 Challenge 1: Shared or own?\n\nFor each variable, decide with your partner: **For all sprites** or **For this sprite only**?\n\n1. The team's **score**\n2. The **speed** of each bird clone\n3. The **lives** left in the game\n4. The **health** of each big bird\n5. The **high score**\n\n## 🐞 Challenge 2: The high score that goes down\n\nAchieng's high score went from 25 down to 8 after a bad game. Find the bug:\n\n```text\nwhen I receive [game over]\n  set [high score] to (score)\n  stop [all]\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** 1) all sprites 2) this sprite only 3) all sprites 4) this sprite only 5) all sprites.\n- **Challenge 2:** it always copies the score, even a lower one. Wrap it in **if ((score) > (high score)) then**."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Farmers in Kenya really do work hard to protect crops from quelea birds and other pests. What other farm problems could a game teach about?\n- Was your game too easy or too hard? What number would you change to balance it?\n\n## 🏠 Take it home\n\nAsk a grown-up which crops your family or neighbours grow, and what pests or weather problems they face. Could you design a game about it?\n\n## 👪 For parents\n\nYour child learned the difference between a value every part of the program shares (score) and a value each copy keeps for itself (each bird's speed). This idea, called variable scope, matters in every programming language. The game also links to farming topics in Upper Primary Agriculture."
+        },
+        {
+          "title": "Badge quiz: Shamba Hero 🌽",
+          "type": "QUIZ",
+          "content": "Win the **Shamba Hero** badge 🌽! Answer all 6 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Shamba Hero 🌽",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which kind of variable gives every clone its own value?",
+                "options": [
+                  "For this sprite only",
+                  "A list",
+                  "A broadcast",
+                  "For all sprites"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which variable should be For all sprites?",
+                "options": [
+                  "Each clap's direction",
+                  "Each bird's speed",
+                  "The team score",
+                  "Each bird's health"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Why use wait until not key [space] pressed?",
+                "options": [
+                  "To stop the game",
+                  "To change the backdrop",
+                  "To make claps faster",
+                  "So one press makes only one clap"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which script updates the high score correctly?",
+                "options": [
+                  "if ((score) > (high score)) then set [high score] to (score)",
+                  "change [high score] by (1)",
+                  "set [high score] to (score) every time",
+                  "set [high score] to (0) on the green flag"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "All birds fly at the same speed even with pick random. Why?",
+                "options": [
+                  "The birds are hidden",
+                  "There is no backdrop",
+                  "speed is For all sprites",
+                  "The score is 0"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Where does a clap clone start?",
+                "options": [
+                  "At x: 0 y: 0 always",
+                  "At the top of the Stage",
+                  "At the farmer, using go to [Farmer]",
+                  "At a random place"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s9",
+      "title": "Session 2.9: Capstone Game: Lake Victoria Fishing Challenge",
+      "description": "Plan with a game design sheet, then combine score, timer, lives, levels, broadcasts and clones into one full game with a start screen and game over.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving",
+        "CBC core competencies: communication and collaboration, self-efficacy"
+      ],
+      "badge": {
+        "key": "scratch-l2-s9",
+        "name": "Game Architect",
+        "emoji": "🐟",
+        "description": "Planned and built a full game with a start screen, game states, levels and clones."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: The game design sheet",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Plan a full game on a **game design sheet**\n- Control the game with **states**: start, playing, game over\n- Add **levels** that make the game harder\n\n## 🧩 Unplugged: The game design sheet\n\nIn Level 1 you planned Lion Chase with five parts. A Level 2 game plan has more. With your partner, fill in this sheet on paper for the **Lake Victoria Fishing Challenge**:\n\n| Part | Our plan |\n|---|---|\n| 🧑 Player | A fishing boat that moves left and right on the lake |\n| 🎯 Goal | Catch tilapia and omena (fish clones) |\n| 🌿 Obstacle | Water hyacinth clones that tangle the net |\n| 🔢 Variables | score, lives, time left, level, high score |\n| 📣 Messages | start game, game over |\n| 🖼️ Screens | Title screen, lake, Game Over |\n| 📈 Harder when | Every 10 points: level up, fish swim faster |\n\n**Think:** which part would you build first? (Hint: the player, then one fish, then the rest.)"
+        },
+        {
+          "title": "Learn: Game states and levels",
+          "type": "TEXT",
+          "content": "A big game needs one boss who decides what happens when. That boss is the **Stage**, and it uses broadcasts.\n\n## The game state pattern\n\n**Stage:**\n\n```text\nwhen green flag clicked\n  switch backdrop to [Title]\n  set [game on] to (0)\n\nwhen I receive [start game]\n  switch backdrop to [Lake]\n  set [score] to (0)\n  set [lives] to (3)\n  set [level] to (1)\n  set [time left] to (60)\n  set [game on] to (1)\n  repeat until (((time left) = (0)) or ((lives) = (0)))\n    wait (1) seconds\n    change [time left] by (-1)\n  end\n  broadcast [game over]\n```\n\n**Play button sprite:**\n\n```text\nwhen green flag clicked\n  show\n\nwhen this sprite clicked\n  hide\n  broadcast [start game]\n```\n\nEvery other sprite starts its work with **when I receive [start game]**, and stops with **when I receive [game over]**. The **game on** variable (1 = playing, 0 = not playing) lets clone factories check **if (game on) = (1)** before making clones.\n\n## 📈 Levels\n\n```text\nwhen I receive [start game]\n  repeat until ((game on) = (0))\n    if ((score) > ((level) * (10))) then\n      change [level] by (1)\n      say (join [Level ] (level)) for (1) seconds\n    end\n  end\n```\n\nFish clones then use **change x by ((2) + (level))**, so each level is faster.\n\n> 💡 **Build in small steps.** Make one thing work, test it, then add the next. A game that half-works is much easier to fix than 50 new blocks added at once.\n\n## ✅ Quick check\n\nWhy is **game over** sent only once, after the **repeat until** loop?\n\n- A) If it were inside a **forever** loop, it would be sent again and again\n- B) Broadcasts can only be used once\n- C) To make the fish faster\n\n**Answer:** A. Sending **game over** many times would start the game over scripts many times."
+        },
+        {
+          "title": "Build: Lake Victoria Fishing Challenge",
+          "type": "TEXT",
+          "content": "Your biggest game yet! Catch fish, avoid water hyacinth, level up and set a high score.\n\n**BUILD 2.9: Lake Victoria Fishing Challenge**\n\n- **Time:** about 60 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Make three backdrops: **Title** (game name and \"Click Play\"), **Lake** and **Game Over**.\n2. Add a **Play** button sprite that broadcasts **start game**.\n3. Add the Stage state script from the Learn page. Make all the variables first.\n4. Add a **Boat** sprite that moves left and right with the arrow keys, but only after **start game**.\n5. Add a **Fish** clone factory. Fish swim from one side at random heights. Touching the boat adds 1 to **score** and deletes the clone.\n6. Add a **Hyacinth** clone factory. Touching the boat takes 1 life.\n7. When **game over** arrives, every sprite hides and the Stage shows the Game Over backdrop with the final score.\n\n## ⭐⭐ Extra\n\n8. Add **level** and make fish faster at each level.\n9. Add **high score** and show \"New record!\" when you beat it.\n\n## ⭐⭐⭐ Expert\n\n10. Add a rare golden fish clone worth 5 points that appears only from level 3.\n11. Add a **Play again** button on the Game Over screen that broadcasts **start game** without clicking the green flag.\n\n## 🐞 Test and debug\n\n- Fish keep coming on the Game Over screen? The fish factory must check **if (game on) = (1)**, and clones should delete themselves **when I receive [game over]**.\n- The game starts before Play is clicked? A sprite is using **when green flag clicked** where it should use **when I receive [start game]**.\n- Swap with another pair and **playtest** for 5 minutes. Write down every bug you see.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Fishing_Challenge_YourNickname**.\n\n**You have finished when** the game has a title screen, works through to Game Over, and a friend can play it without help."
+        },
+        {
+          "title": "Play: Playtest and the endless game over",
+          "type": "TEXT",
+          "content": "## 🎮 Challenge 1: Two stars and a wish\n\nSwap computers with another pair. Play their game three times. Then write a feedback card:\n\n- ⭐ One thing that is fun\n- ⭐ One thing that is clever in the code (ask them to show you)\n- 🌠 One wish: something that would make it even better\n\nBe kind and specific. \"The hyacinth is too fast at level 1\" helps more than \"It is hard\".\n\n## 🐞 Challenge 2: The endless game over\n\nWhen lives reach 0, the \"Game Over\" sound plays again and again, and the high score check runs hundreds of times.\n\n```text\nwhen I receive [start game]\n  forever\n    if ((lives) = (0)) then\n      broadcast [game over]\n    end\n  end\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** a good card names a real moment in the game and a real block in the code.\n- **Challenge 2:** the **forever** loop keeps finding lives = 0 and sends **game over** every time. Fixes: add **stop [this script]** after the broadcast, or use **wait until ((lives) = (0))** then **broadcast [game over]** once."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Lake Victoria is Africa's largest lake. Water hyacinth is a real problem for fishers in Kisumu. What did your game teach about the lake?\n- What was the hardest bug you fixed today? How did you find it?\n\n## 🏠 Take it home\n\nExplain your game design sheet to a family member. Ask them for one \"wish\" for your game.\n\n## 👪 For parents\n\nThis was the Level 2 capstone build. Your child combined everything from this level: variables, timers, input, random numbers, broadcasts and clones, and used a plan, testing and feedback like a real development team. Next session is the showcase, and parents are welcome to come and watch."
+        },
+        {
+          "title": "Badge quiz: Game Architect 🐟",
+          "type": "QUIZ",
+          "content": "Win the **Game Architect** badge 🐟! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Game Architect 🐟",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What should you do before building a big game?",
+                "options": [
+                  "Make 20 sprites",
+                  "Share it online",
+                  "Fill in a game design sheet",
+                  "Choose the sounds"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which sprite or object is the best \"boss\" for game states?",
+                "options": [
+                  "The score monitor",
+                  "A fish clone",
+                  "The Stage",
+                  "The hyacinth"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which hat block should game sprites use so they start only after Play is clicked?",
+                "options": [
+                  "when I receive [start game]",
+                  "when this sprite clicked",
+                  "when green flag clicked",
+                  "when I start as a clone"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Why must game over be broadcast only once?",
+                "options": [
+                  "Scratch only allows one broadcast",
+                  "Broadcasts cost points",
+                  "It deletes the project",
+                  "So game over scripts do not run again and again"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "The fish get faster each level using...",
+                "options": [
+                  "change x by ((2) + (level))",
+                  "change x by (2)",
+                  "hide",
+                  "set [level] to (1)"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does playtesting mean?",
+                "options": [
+                  "Letting someone else play and watching for problems",
+                  "Deleting the game",
+                  "Saving the project",
+                  "Painting a new backdrop"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which is the most helpful feedback?",
+                "options": [
+                  "Nice",
+                  "The hyacinth is too fast at level 1",
+                  "It is bad",
+                  "I do not like it"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l2s10",
+      "title": "Session 2.10: Level 2 Showcase",
+      "description": "Plan, build, polish and present your own Level 2 project. Earn the Scratch Creator badge and your Level 2 certificate.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.5 Online Safety Concepts",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.6 Online Identity Safety",
+        "CBC core competencies: communication and collaboration, self-efficacy",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l2-s10",
+        "name": "Creator Presenter",
+        "emoji": "🎤",
+        "description": "Planned, built and presented a Level 2 showcase project."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Choose your showcase project",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Plan, build and polish a project of your own\n- Present it to the class and to parents\n- Earn the **Scratch Creator** badge and your Level 2 certificate\n\n## 🧩 Choose one\n\n| Project idea | Level 2 skills it shows |\n|---|---|\n| 🥭 Catch or dodge game | Score, timer, lives, clones |\n| ❓ Quiz show | ask, answer, join, score, random questions |\n| 🎬 Story with scenes | Storyboard, backdrops, broadcasts, show and hide |\n| 🧮 Maths trainer | pick random, operators, score |\n| 🐟 Full game with levels | Game states, levels, high score, clones |\n| 💡 Your own idea | Ask your instructor |\n\n## 📝 Plan it (10 minutes)\n\nOn paper, write:\n\n1. Your project title\n2. Who or what the player controls (or who is in the story)\n3. At least **three** Level 2 skills you will use (for example a variable, a broadcast and clones)\n4. What you will build **first**\n\nShow your plan to your instructor before you start."
+        },
+        {
+          "title": "Learn: Polish and present like a pro",
+          "type": "TEXT",
+          "content": "## ✨ Polish checklist\n\nA project is \"polished\" when someone new can enjoy it without your help.\n\n- A **title screen** with the name of the project\n- **Instructions** on screen or in the project notes (\"Use the arrow keys. Press space to clap.\")\n- Works from the **green flag** every single time, with all variables **set** at the start\n- Variables have clear names; unused sprites and blocks are deleted\n- Sounds are not too loud and stop at the end\n- Saved with your nickname, not your full name\n\n## 🎤 Presenting\n\n1. Say your **nickname** and your project title.\n2. Show it working (click the green flag).\n3. Explain **one script** you are proud of. Point to the blocks.\n4. Tell us **one bug** you fixed and how you found it.\n5. Say what you would add next.\n6. Ask: \"Any questions?\"\n\n## 📊 Showcase rubric\n\nYour instructor uses this rubric. The words match the CBC report card levels.\n\n| | Exceeds expectations | Meets expectations | Approaches expectations | Below expectations |\n|---|---|---|---|---|\n| **Idea** | Clear, original plan with goal and rules | Clear plan and goal | Plan is unclear in parts | No plan yet |\n| **Code** | 4 or more Level 2 skills, all working | 3 Level 2 skills working | 1 or 2 Level 2 skills | Only Level 1 blocks |\n| **Creativity** | Own art, sounds or twist that surprises us | Some own ideas | Mostly copied from class | Unfinished |\n| **Presentation** | Explains code and a bug fix clearly | Shows project and one script | Shows project only | Did not present |\n\n## 🛡️ Sharing safely\n\nYou may want to share your project on the Scratch website. **Only share with a parent or guardian helping you.** Check there is no real name, school, photo or phone number anywhere in the project, the notes or your username. Be kind in comments, and tell an adult if anyone is unkind.\n\n## ✅ Quick check\n\nWhich of these should never appear in a shared project?\n\n- A) Your nickname\n- B) Your school's name and your phone number\n- C) Instructions\n\n**Answer:** B. Personal details stay private."
+        },
+        {
+          "title": "Build: My Level 2 Project",
+          "type": "TEXT",
+          "content": "Build your showcase project in pairs or alone. Use your plan from the warm-up.\n\n**BUILD 2.10: My Level 2 Project**\n\n- **Time:** about 70 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Build the main part first: the player or first scene working from the green flag.\n2. Use at least **three Level 2 skills**: variables, a timer, ask and answer, random numbers, broadcasts, scenes or clones.\n3. Make sure every variable is **set** at the start.\n4. Test it with a friend. Write down and fix at least one bug.\n\n## ⭐⭐ Extra\n\n5. Add a title screen and an ending (Game Over, You Win or The End).\n6. Add instructions on the screen or in the project notes.\n\n## ⭐⭐⭐ Expert\n\n7. Add a high score, levels or a choice that changes the ending.\n8. Use **five or more** Level 2 skills, and explain each one in your presentation.\n\n## 🐞 Final test\n\n- Click the green flag three times in a row. Does it start fresh every time?\n- Ask a classmate to play without your help. Where did they get stuck?\n- Check the polish checklist on the Learn page.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **My_Level_2_Project_YourNickname**.\n\n## 🎓 Your Level 2 certificate\n\nWhen you present and your instructor ticks the rubric, you earn the **Scratch Creator** badge 🔥 and your **Level 2 certificate**. Your instructor will sign your printed certificate at the showcase.\n\n**What is next?** 🚀 **Level 3: Scratch Game Designer**. Lists, your own blocks, gravity and jumping, platformers, space games and a first look at Python."
+        },
+        {
+          "title": "Play: Showcase warm-up challenges",
+          "type": "TEXT",
+          "content": "## 🎤 Challenge 1: The 60-second pitch\n\nBefore the real showcase, practise with your partner. Set a timer for 60 seconds and present your project using the six steps on the Learn page. Your partner gives you one \"star\" and one \"wish\". Then swap.\n\n## 🐞 Challenge 2: Level 2 mix-up\n\nEach line has one mistake. Find it.\n\n1. **set [score] to (0)** is placed inside the **forever** loop, so the score never goes up.\n2. **when I receive [game over]** listens for a message, but the Stage sends **broadcast [gameover]**.\n3. A clone script ends with **hide** instead of **delete this clone**.\n4. A quiz checks **(answer)** before the **ask** block.\n\n## ✅ Check your answer\n\n- **Challenge 1:** a good pitch fits in 60 seconds and explains one real script.\n- **Challenge 2:** 1) move **set** to the start, under the green flag 2) the names must match exactly 3) hidden clones still count towards the limit; use **delete this clone** 4) **ask** must come before the check."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which Level 2 project are you most proud of? Why?\n- What was the hardest idea in Level 2: variables, broadcasts or clones?\n\n## 🏠 Take it home\n\nShow your family your badge board and your showcase project. Teach one person at home what a variable is, using a cup and a piece of paper.\n\n## 👪 For parents\n\nThank you for supporting your child through Level 2: Scratch Creator. They can now use variables, timers, input, random numbers, broadcasts, scenes and clones, the building blocks of real games and apps. If your child wants to share a project on the Scratch website, please help them and check it contains no personal details. Level 3: Scratch Game Designer continues next holiday or next term."
+        },
+        {
+          "title": "Badge quiz: Creator Presenter 🎤",
+          "type": "QUIZ",
+          "content": "Win the **Creator Presenter** badge 🎤! This quiz covers all of Level 2. Answer all 8 questions and get 60% or more right.",
+          "quiz": {
+            "title": "Badge quiz: Creator Presenter 🎤",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which block makes a variable start at 0 every game?",
+                "options": [
+                  "reset timer",
+                  "set [score] to (0) under when green flag clicked",
+                  "change [score] by (0)",
+                  "show variable [score]"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block gets typed input from the player?",
+                "options": [
+                  "join",
+                  "broadcast",
+                  "say [ ]",
+                  "ask [ ] and wait"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What does pick random (1) to (10) do?",
+                "options": [
+                  "Always gives 10",
+                  "Gives a surprise whole number from 1 to 10",
+                  "Counts to 10",
+                  "Makes 10 clones"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which pair of blocks lets sprites take turns perfectly?",
+                "options": [
+                  "show and hide",
+                  "pen up and pen down",
+                  "say and think",
+                  "broadcast [ ] and wait with when I receive [ ]"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which block starts a script for each new copy of a sprite?",
+                "options": [
+                  "when I start as a clone",
+                  "when backdrop switches to",
+                  "when green flag clicked",
+                  "when this sprite clicked"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Each bird clone should have its own speed. Which variable type?",
+                "options": [
+                  "A backdrop",
+                  "For this sprite only",
+                  "For all sprites",
+                  "A message"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Before sharing a project online you should...",
+                "options": [
+                  "Share your password",
+                  "Ask a parent to help and remove personal details",
+                  "Add your phone number",
+                  "Use your full name as the title"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What does a polished project have?",
+                "options": [
+                  "As many sprites as possible",
+                  "A title screen, instructions and a fresh start every time",
+                  "Loud sounds",
+                  "No instructions"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

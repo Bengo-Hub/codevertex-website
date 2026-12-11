@@ -8,3 +8,7 @@ dist/
 
 /src/generated/prisma
 *.tsbuildinfo
+
+# Digitika learner evidence (photos/video of minors) never goes into this public repo
+docs/scratchjr/clara progress/
+docs/scratchjr/*.zip

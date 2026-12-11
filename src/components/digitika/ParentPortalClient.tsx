@@ -42,7 +42,99 @@ interface Overview {
   enrollments: Enrollment[];
   recentQuizzes: { title: string; scorePct: number; passed: boolean; takenAt: string }[];
   certificates: { certificateNumber: string; courseName: string; issuedAt: string; verifyToken: string }[];
+  badges?: PortalBadge[];
+  assessments?: PortalAssessment[];
   announcements: { title: string; body: string; courseName: string; postedAt: string }[];
+}
+
+interface PortalBadge {
+  courseId: string;
+  name: string;
+  kind: string;
+  emoji: string | null;
+  imageUrl: string | null;
+  description: string;
+  issuedAt: string;
+  verifyToken: string;
+}
+
+interface PortalAssessment {
+  courseId: string;
+  title: string;
+  kind: string;
+  score: number;
+  maxScore: number;
+  assessedOn: string;
+  remarks: string | null;
+}
+
+// Milestones (level, project, recognition) lead; session badges follow in the order earned.
+const MILESTONE_KINDS = new Set(['level', 'project', 'recognition']);
+
+function CourseAchievements({ badges, assessments }: { badges: PortalBadge[]; assessments: PortalAssessment[] }) {
+  if (badges.length === 0 && assessments.length === 0) return null;
+  const milestones = badges.filter((b) => MILESTONE_KINDS.has(b.kind));
+  const sessions = badges.filter((b) => !MILESTONE_KINDS.has(b.kind)).sort((a, b) => a.issuedAt.localeCompare(b.issuedAt));
+  return (
+    <div className="border-t border-border p-5 space-y-4">
+      {milestones.length > 0 && (
+        <div className="grid sm:grid-cols-2 gap-3">
+          {milestones.map((b) => (
+            <Link
+              key={b.verifyToken}
+              href={`/badges/${b.verifyToken}`}
+              className="flex items-center gap-3 rounded-xl border border-amber-300/60 bg-linear-to-br from-amber-50 to-violet-50 dark:from-amber-950/30 dark:to-violet-950/30 p-3 hover:shadow-sm transition-shadow"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 text-2xl ring-2 ring-amber-300/70" aria-hidden>
+                {b.emoji ?? '🏅'}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-foreground">{b.name}</span>
+                <span className="block text-xs text-muted-foreground line-clamp-2">{b.description}</span>
+                <span className="block text-[11px] text-muted-foreground mt-0.5">Earned {fmtDate(b.issuedAt)}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+      {sessions.length > 0 && (
+        <div>
+          <p className="text-xs font-semibold text-muted-foreground mb-2">Session badges ({sessions.length})</p>
+          <ul className="flex flex-wrap gap-2">
+            {sessions.map((b) => (
+              <li key={b.verifyToken}>
+                <Link
+                  href={`/badges/${b.verifyToken}`}
+                  title={b.description}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-medium text-foreground hover:border-primary"
+                >
+                  <span aria-hidden>{b.emoji ?? '🏅'}</span> {b.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {assessments.length > 0 && (
+        <div>
+          <p className="text-xs font-semibold text-muted-foreground mb-2">Tests and assessments</p>
+          <ul className="space-y-1.5">
+            {assessments.map((a, idx) => (
+              <li key={idx} className="flex items-center justify-between gap-3 text-sm">
+                <span className="min-w-0">
+                  <span className="text-foreground">{a.title}</span>
+                  <span className="text-xs text-muted-foreground"> · {fmtDate(a.assessedOn)}{a.remarks ? ` · ${a.remarks}` : ''}</span>
+                </span>
+                <span className="shrink-0 font-semibold text-foreground">
+                  {a.score}/{a.maxScore} <span className="text-xs text-muted-foreground">({Math.round((a.score / a.maxScore) * 100)}%)</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
 }
 
 // children: a signed-in parent account picks which child to open.
@@ -386,6 +478,10 @@ export function ParentPortalClient() {
                     <p className="text-[11px] text-muted-foreground">Payments by M-Pesa or card. Receipts are sent to the email on file.</p>
                   </div>
                 </div>
+                <CourseAchievements
+                  badges={(data.badges ?? []).filter((b) => b.courseId === e.courseId)}
+                  assessments={(data.assessments ?? []).filter((a) => a.courseId === e.courseId)}
+                />
               </section>
             ))}
 

@@ -64,6 +64,8 @@ export interface CourseMetadata {
    * learners pick only the preset plans. See src/lib/installments.ts.
    */
   installmentPolicy?: InstallmentPolicy | null;
+  /** Digital badges this course awards. See src/lib/badge-rules.ts. */
+  badges?: import('@/lib/badge-rules').CourseBadges;
   /** System-owned: last seed revision applied to this row. */
   _seedVersion?: number;
 }

@@ -23,7 +23,12 @@ const PAGE_TITLES: Record<string, string> = {
 };
 
 function getPageTitle(pathname: string): string {
-  return PAGE_TITLES[pathname] ?? 'Admin';
+  if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
+  // Sub-pages (e.g. /admin/courses/x/edit) take their section's title.
+  const section = Object.keys(PAGE_TITLES)
+    .filter((p) => p !== '/admin' && pathname.startsWith(`${p}/`))
+    .sort((a, b) => b.length - a.length)[0];
+  return section ? PAGE_TITLES[section] : 'Admin';
 }
 
 function getInitials(name?: string | null, email?: string | null): string {

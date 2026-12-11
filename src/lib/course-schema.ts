@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { CourseMetadata } from '@/types/course';
 import { installmentPolicySchema } from '@/lib/installments';
 import { ENROLLMENT_MODES } from '@/lib/course-mode';
+import { courseBadgesSchema } from '@/lib/badge-rules';
 
 // Shared validation for admin course create/update (POST /api/admin/courses and
 // PATCH /api/admin/courses/[id]). One schema so both routes accept the same fields.
@@ -43,6 +44,8 @@ export const courseMetadataSchema = z
     highlights: list(8, 80),
     // null turns custom plans off.
     installmentPolicy: installmentPolicySchema.nullable(),
+    // Digital badges the course awards; see src/lib/badge-rules.ts.
+    badges: courseBadgesSchema,
   })
   .partial()
   .strict();

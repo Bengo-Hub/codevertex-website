@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { afterLessonCompleted } from '@/lib/badges';
 
 const bodySchema = z.object({
   completed: z.boolean().default(true),
@@ -29,14 +30,12 @@ export async function POST(
 
   // Don't let progress be recorded on content the student hasn't paid for and
   // isn't a free preview — mirrors the gating in the content GET route.
-  if (!lesson.isPreview) {
-    const enrollment = await prisma.enrollment.findFirst({
-      where: { studentUserId: sid, courseId: lesson.module.courseId },
-    });
-    const paid = enrollment && (enrollment.paymentStatus === 'succeeded' || enrollment.paymentStatus === 'paid');
-    if (!paid) {
-      return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
-    }
+  const enrollment = await prisma.enrollment.findFirst({
+    where: { studentUserId: sid, courseId: lesson.module.courseId },
+  });
+  const paid = Boolean(enrollment && (enrollment.paymentStatus === 'succeeded' || enrollment.paymentStatus === 'paid'));
+  if (!lesson.isPreview && !paid) {
+    return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
   }
 
   const body = await req.json().catch(() => ({}));
@@ -55,6 +54,8 @@ export async function POST(
       ...(data.lastPositionSec !== undefined ? { lastPositionSec: data.lastPositionSec } : {}),
     },
   });
+
+  if (data.completed && paid) await afterLessonCompleted(student, lesson.module.courseId);
 
   return NextResponse.json(progress);
 }

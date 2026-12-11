@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
   GraduationCap, CheckCircle2, Lock, PlayCircle, FileText, Download,
   Award, Loader2, AlertCircle, Megaphone, MessagesSquare, Send, Wifi, WifiOff,
@@ -42,6 +44,7 @@ interface Module {
 
 interface ContentResponse {
   hasAccess: boolean;
+  badges?: { name: string; emoji: string | null; kind: string; verifyToken: string }[];
   modules: Module[];
   progressPct: number;
   completedLessons: number;
@@ -404,6 +407,28 @@ export function LearnClient({ courseId, courseName }: { courseId: string; course
               </div>
             </div>
 
+            {(data.badges?.length ?? 0) > 0 && (
+              <div className="mt-4">
+                <p className="text-xs font-semibold text-muted-foreground mb-2">Your badges ({data.badges!.length})</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.badges!.map((b) => (
+                    <a
+                      key={b.verifyToken}
+                      href={`/badges/${b.verifyToken}`}
+                      title={b.name}
+                      aria-label={b.name}
+                      className={cn(
+                        'flex h-9 w-9 items-center justify-center rounded-full border text-lg transition-transform hover:scale-110',
+                        b.kind === 'session' ? 'border-border bg-muted/50' : 'border-amber-400 bg-amber-50 dark:bg-amber-950/40 ring-2 ring-amber-300/50'
+                      )}
+                    >
+                      <span aria-hidden>{b.emoji ?? '🏅'}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {!data.hasAccess && (
               <div className="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-amber-700 dark:text-amber-400 flex items-start gap-2">
                 <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5" />
@@ -672,7 +697,10 @@ export function LearnClient({ courseId, courseName }: { courseId: string; course
                 })()}
 
                 {activeLesson.type === 'TEXT' && activeLesson.content && (
-                  <div className="prose prose-sm dark:prose-invert max-w-none whitespace-pre-wrap leading-relaxed text-foreground/90">{activeLesson.content}</div>
+                  <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed text-foreground/90 prose-headings:text-foreground prose-li:my-0.5">
+                    {/* Markdown without raw HTML (react-markdown escapes it), so author text cannot inject markup. */}
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{activeLesson.content}</ReactMarkdown>
+                  </div>
                 )}
 
                 {activeLesson.type === 'RESOURCE' && activeLesson.resourceUrl && (

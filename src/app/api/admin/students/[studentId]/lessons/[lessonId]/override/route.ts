@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
+import { afterLessonCompleted } from '@/lib/badges';
 const bodySchema = z.object({ completed: z.boolean() });
 // POST /api/admin/students/[studentId]/lessons/[lessonId]/override
 // Manual completion override â€” e.g. crediting a lesson for an offline/paper
@@ -43,5 +44,9 @@ export async function POST(
     create: { lessonId, studentUserId: studentId, completedAt: data.completed ? new Date() : null },
     update: { completedAt: data.completed ? new Date() : null },
   });
+  if (data.completed) {
+    const student = await prisma.studentUser.findUnique({ where: { id: studentId } });
+    if (student) await afterLessonCompleted(student, lesson.module.courseId);
+  }
   return NextResponse.json(progress);
 }

@@ -1,0 +1,1419 @@
+{
+  "courseId": "kids-scratch-l3",
+  "level": 3,
+  "levelName": "Scratch Game Designer",
+  "course": {
+    "name": "Scratch Programming Level 3: Scratch Game Designer",
+    "shortName": "Scratch Game Designer",
+    "description": "For young coders who finished Scratch Creator. Use lists and your own blocks, add gravity and jumping, build a Mount Kenya platformer and a space game, polish with high score tables, and write your first Python.",
+    "longDescription": "Scratch Game Designer is Level 3 of Scratch Programming at Digitika Academy, for children about 8 to 12 (usually 10 and up) who have finished Level 2. Children learn how real games are built: lists for data, My Blocks for organised code, gravity and jumping, a platformer engine, rotation and thrust for space games, and a sorted high score table.\n\nEvery session keeps the familiar rhythm: an unplugged warm-up, notes with worked scripts, a build in pairs with Core, Extra and Expert challenges, bug hunts and a badge quiz. Session 9 is a first look at Python in a web browser, comparing Scratch scripts with the same Python programs. The level ends with a game studio showcase and the Level 3 certificate.",
+    "outcomes": [
+      "Store, change and search data with Scratch lists",
+      "Loop through matching lists with an index variable",
+      "Make My Blocks with inputs to organise and reuse code",
+      "Simulate gravity and jumping with speed variables",
+      "Build a platformer engine with walls, floors, levels, coins and hazards",
+      "Program a space game with rotation, thrust, drag, screen wrap and lasers",
+      "Keep a sorted top 5 high score table and use the Text to Speech extension",
+      "Write and run a first Python program with print, input, if and loops"
+    ],
+    "prerequisites": [
+      "Level 2: Scratch Creator completed (variables, broadcasts and clones)",
+      "Comfortable reading instructions and typing short sentences",
+      "Access to a computer with Scratch online or the Scratch app; internet needed for Text to Speech and the Python session"
+    ],
+    "careerPaths": [
+      "Game designer",
+      "Software developer",
+      "Data scientist",
+      "Space and satellite engineer"
+    ],
+    "includes": [
+      "10 sessions of about 2 hours each",
+      "Unplugged warm-up games",
+      "Step-by-step build guides with Core, Extra and Expert challenges",
+      "Bug hunts and partner challenges",
+      "A badge quiz and badge every session",
+      "A first Python session in the browser, nothing to install",
+      "Game studio showcase and Level 3 certificate"
+    ],
+    "stack": "Scratch 3, Lists, My Blocks, Pen extension, Text to Speech extension, Python, Raspberry Pi Foundation Code Editor",
+    "highlights": [
+      "Lists and your own blocks",
+      "Gravity, jumping and a platformer engine",
+      "Mount Kenya Climb with levels and coins",
+      "Taifa Space Patrol space game",
+      "Top 5 high score tables",
+      "First Python programs in the browser"
+    ],
+    "ageRange": "8-12",
+    "curriculum": [
+      {
+        "week": 1,
+        "title": "Lists",
+        "topics": [
+          "Session 3.1: Lists: The Sokoni Shopping List",
+          "Make a List, add, insert, delete, item, length, contains"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Lists in games",
+        "topics": [
+          "Session 3.2: Lists in Games: Kiswahili Flashcards",
+          "Matching lists, index loops, practice lists"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "My Blocks",
+        "topics": [
+          "Session 3.3: My Blocks: Build Your Own Blocks",
+          "Inputs, labels, boolean inputs, run without screen refresh, Pen"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Gravity and jumping",
+        "topics": [
+          "Session 3.4: Gravity and Jumping: Impala Leap",
+          "y speed, gravity, ground checks, game feel"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Platformers",
+        "topics": [
+          "Session 3.5: Platformer Part 1: Mount Kenya Climb",
+          "Session 3.6: Platformer Part 2: Levels, Coins and Hazards",
+          "Engine My Block, collisions, levels as costumes, coins from lists, checkpoints"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Space games",
+        "topics": [
+          "Session 3.7: Space Games: Taifa Space Patrol",
+          "Rotation, thrust, drag, screen wrap, lasers in any direction"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Polish and Python",
+        "topics": [
+          "Session 3.8: Pro Polish: High Score Tables and Talking Games",
+          "Session 3.9: A First Look at Python",
+          "Sorted lists, Text to Speech, print, input, if, for and while"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Showcase",
+        "topics": [
+          "Session 3.10: Level 3 Showcase",
+          "Pitch, build, polish and present",
+          "Level 3 certificate"
+        ]
+      }
+    ]
+  },
+  "levelBadge": {
+    "key": "scratch-l3-game-designer",
+    "name": "Scratch Game Designer",
+    "emoji": "🚀",
+    "description": "Completed Level 3 of Scratch Programming: lists, My Blocks, gravity, platformers, space games, high score tables and a first look at Python."
+  },
+  "showcaseBadge": {
+    "key": "scratch-l3-showcase",
+    "name": "Game Studio Star",
+    "emoji": "🏆",
+    "description": "Presented a Level 3 showcase game that met the rubric for idea, code, creativity and presentation."
+  },
+  "modules": [
+    {
+      "key": "l3s1",
+      "title": "Session 3.1: Lists: The Sokoni Shopping List",
+      "description": "A variable holds one thing; a list holds many. Build a market shopping list you can add to, check and tick off.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Mathematics (Upper Primary): data handling, collecting and organising data",
+        "Mathematics (Upper Primary): money in Kenya shillings",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s1",
+        "name": "List Keeper",
+        "emoji": "📋",
+        "description": "Made a list and used add, delete, item, length and contains."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Shopping list relay",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make a **list**, the way programs store many values in order\n- Add, insert, replace and delete items\n- Ask questions about a list: how long is it? Does it contain mangoes?\n\n## 🧩 Unplugged: Shopping list relay\n\nKaribu to Level 3, Game Designers! On the board, draw a numbered list with 5 empty lines. Title it **Sokoni** (at the market).\n\n1. Team A runs up and **adds** an item at the end: \"tomatoes\".\n2. Team B adds \"sukuma wiki\", Team C adds \"maize flour\", and so on.\n3. The instructor calls: \"**Insert** onions at number 1!\" Everyone else moves down one line.\n4. \"**Delete** item 3!\" Items below it move up.\n5. \"What is **item 2**?\" \"How **long** is the list?\" \"Does the list **contain** eggs?\"\n\n**Think:** a variable is one box. A list is a **row of numbered boxes**. Every item has a position number, starting at **1**."
+        },
+        {
+          "title": "Learn: List blocks",
+          "type": "TEXT",
+          "content": "> 📝 **Reminder: how scripts are written.** Each line is one block. **[square brackets]** are dropdowns or words you type. **(round brackets)** are numbers or round reporters. Indented blocks sit inside the C block above them, and **end** shows where the C block closes.\n\n## 🟥 Making a list\n\n1. Click the **Variables** category.\n2. Click **Make a List**. Name it **shopping**. Choose **For all sprites**.\n3. An empty list monitor appears on the Stage. List blocks are a darker orange-red than variable blocks.\n\n## 🟥 List blocks (Variables category, dark orange)\n\n| Block | What it does |\n|---|---|\n| **add [tomatoes] to [shopping]** | Puts a new item at the end. |\n| **delete (1) of [shopping]** | Removes item 1. Items below move up. |\n| **delete all of [shopping]** | Empties the list. |\n| **insert [onions] at (1) of [shopping]** | Puts an item at a position. Items below move down. |\n| **replace item (2) of [shopping] with [eggs]** | Swaps one item for another. |\n| **(item (2) of [shopping])** | Reports the item at position 2. |\n| **(item # of [eggs] in [shopping])** | Reports the position of eggs (0 if it is not there). |\n| **(length of [shopping])** | Reports how many items. |\n| **[shopping] contains [eggs]?** | True or false. |\n| **show list [shopping]** / **hide list [shopping]** | Shows or hides the list monitor. |\n\n## A worked example\n\n```text\nwhen green flag clicked\n  delete all of [shopping]\n  add [tomatoes] to [shopping]\n  add [sukuma wiki] to [shopping]\n  add [maize flour] to [shopping]\n  say (join [Items to buy: ] (length of [shopping])) for (2) seconds\n  say (join [First: ] (item (1) of [shopping])) for (2) seconds\n  say (join [A surprise: ] (item (pick random (1) to (length of [shopping])) of [shopping])) for (2) seconds\n```\n\n**delete all** at the start is just like **set [score] to (0)**: it gives a fresh start every time the green flag is clicked.\n\n## Asking the player for items\n\n```text\nwhen [a] key pressed\n  ask [What should we add to the list?] and wait\n  if ([shopping] contains (answer)?) then\n    say [It is already on the list!] for (2) seconds\n  else\n    add (answer) to [shopping]\n  end\n```\n\n## ✅ Quick check\n\nThe list is: 1 tomatoes, 2 onions, 3 eggs. You run **delete (1) of [shopping]**. What is **item (1)** now?\n\n- A) tomatoes\n- B) onions\n- C) eggs\n\n**Answer:** B. Everything moves up one place."
+        },
+        {
+          "title": "Build: Sokoni Shopper",
+          "type": "TEXT",
+          "content": "Help a shopper at Kibuye Market. Add items to a list, tick them off by clicking stalls, and check the shopping is done.\n\n**BUILD 3.1: Sokoni Shopper**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Paint a market backdrop. Add a **Shopper** sprite.\n2. Make a list **shopping**. On the green flag: **delete all**, then add 3 starting items.\n3. Press **a** to add an item with **ask**. Do not add it if the list already **contains** it.\n4. Add three food sprites (tomato, onion, mango, or paint your own). When a food sprite is clicked, it checks if the list contains its name. If yes, delete that item with **delete (item # of [tomatoes] in [shopping]) of [shopping]** and say \"Got it!\".\n5. When **length of [shopping]** is 0, the shopper says \"Twende nyumbani! Let us go home!\"\n\n## ⭐⭐ Extra\n\n6. Make a second list **prices**. When an item is bought, add its price. Show the total spent. (Hint: a **total** variable and **change [total] by (...)**.)\n7. Press **r** to say a random item from the list.\n\n## ⭐⭐⭐ Expert\n\n8. Give the shopper a budget of 200 shillings. Before buying, check if the item's price is more than the money left.\n9. Sort a short list by hand: build a script that moves the cheapest item to the top. Explain your method to the instructor.\n\n## 🐞 Test and debug\n\n- Old items are still there after the green flag? Add **delete all of [shopping]** at the start.\n- Clicking a food does nothing? The text in the list must match the sprite's check exactly, for example **tomatoes** not **tomato**.\n- Item number is 0? **item #** gives 0 when the item is not in the list.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Sokoni_Shopper_YourNickname**.\n\n**You have finished when** you can add items, cannot add the same item twice, tick items off by clicking, and the shopper goes home when the list is empty."
+        },
+        {
+          "title": "Play: List puzzles",
+          "type": "TEXT",
+          "content": "## 🔮 Challenge 1: Follow the list\n\nStart with an empty list called **fruits**. Run these blocks in your head, in order. Write the list after each step.\n\n```text\nadd [mango] to [fruits]\nadd [banana] to [fruits]\nadd [pawpaw] to [fruits]\ninsert [avocado] at (2) of [fruits]\ndelete (1) of [fruits]\nreplace item (3) of [fruits] with [orange]\n```\n\nWhat is **length of [fruits]** at the end?\n\n## 🐞 Challenge 2: The list that keeps growing\n\nEvery time Njeri clicks the green flag, her list gets longer: 3 items, then 6, then 9.\n\n```text\nwhen green flag clicked\n  add [tomatoes] to [shopping]\n  add [onions] to [shopping]\n  add [eggs] to [shopping]\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** mango / mango, banana / mango, banana, pawpaw / mango, avocado, banana, pawpaw / avocado, banana, pawpaw / avocado, banana, orange. Length is **3**.\n- **Challenge 2:** add **delete all of [shopping]** straight under the green flag."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Where do you see lists in real life? (A class register, a matatu's stops, a phone's contacts, a music playlist.)\n- Why does a computer need numbered positions?\n\n## 🏠 Take it home\n\nHelp write the family shopping list this week. Number the items. Then try to \"insert\" and \"delete\" items when plans change.\n\n## 👪 For parents\n\nWelcome to Level 3: Scratch Game Designer. Today your child learned **lists**, which store many values in order. Lists (called arrays in other languages) hold everything from contacts on a phone to scores in a game. The project also links to data handling in Upper Primary Mathematics."
+        },
+        {
+          "title": "Badge quiz: List Keeper 📋",
+          "type": "QUIZ",
+          "content": "Win the **List Keeper** badge 📋! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: List Keeper 📋",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is the main difference between a variable and a list?",
+                "options": [
+                  "A variable can hold many items",
+                  "A list holds many items in order; a variable holds one value",
+                  "A list is a sprite",
+                  "There is no difference"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block puts a new item at the end of a list?",
+                "options": [
+                  "replace item (1) of [list] with [ ]",
+                  "delete (1) of [list]",
+                  "insert [ ] at (1) of [list]",
+                  "add [ ] to [list]"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "In Scratch, what is the position of the first item in a list?",
+                "options": [
+                  "It has no position",
+                  "-1",
+                  "0",
+                  "1"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which block tells you how many items a list has?",
+                "options": [
+                  "(length of [list])",
+                  "[list] contains [ ]?",
+                  "show list [list]",
+                  "(item (1) of [list])"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "The list is: sukuma, ugali, beans. What is (item (2) of [list])?",
+                "options": [
+                  "beans",
+                  "sukuma",
+                  "2",
+                  "ugali"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "How do you stop a list growing every time you click the green flag?",
+                "options": [
+                  "Add more items",
+                  "Use a bigger list",
+                  "Add delete all of [list] at the start",
+                  "Hide the list"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which block checks if eggs is already in the list?",
+                "options": [
+                  "add [eggs] to [shopping]",
+                  "[shopping] contains [eggs]?",
+                  "ask [eggs] and wait",
+                  "(length of [shopping])"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s2",
+      "title": "Session 3.2: Lists in Games: Kiswahili Flashcards",
+      "description": "Use two matching lists and a counter variable to loop through data. Build a Kiswahili and English flashcard game that remembers your mistakes.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Kiswahili and English: vocabulary building",
+        "Mathematics (Upper Primary): data handling, tables",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s2",
+        "name": "Data Detective",
+        "emoji": "🔎",
+        "description": "Looped through lists with an index variable and used matching lists in a game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Matching cards",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Use **two lists that match**: item 1 goes with item 1, item 2 with item 2\n- Loop through a list with an **index** variable\n- Save wrong answers into a third list to practise later\n\n## 🧩 Unplugged: Matching cards\n\nYour instructor sticks two columns of cards on the wall:\n\n| # | English | Kiswahili |\n|---|---|---|\n| 1 | water | maji |\n| 2 | friend | rafiki |\n| 3 | school | shule |\n| 4 | thank you | asante |\n\n1. A \"computer\" child stands at card number 1. They read the English word. The class says the Kiswahili word. The computer checks the card in the **same row**.\n2. The computer **moves to the next number** and repeats, until the last row.\n3. Any word the class gets wrong goes on a sticky note in a \"practice\" pile.\n\n**Think:** the computer needed one number to remember **where it was**. In programming, that number is called the **index**."
+        },
+        {
+          "title": "Learn: Looping through lists",
+          "type": "TEXT",
+          "content": "## Two matching lists\n\nMake two lists, **english** and **kiswahili**. The words must be in the same order, so **item (3)** of each list goes together.\n\n## 🔁 The index pattern\n\nMake a variable **index**.\n\n```text\nwhen green flag clicked\n  set [score] to (0)\n  delete all of [practice]\n  set [index] to (1)\n  repeat (length of [english])\n    ask (join [What is the Kiswahili word for ] (item (index) of [english])) and wait\n    if ((answer) = (item (index) of [kiswahili])) then\n      change [score] by (1)\n      say [Sawa! Correct!] for (1) seconds\n    else\n      say (join [It is ] (item (index) of [kiswahili])) for (2) seconds\n      add (item (index) of [english]) to [practice]\n    end\n    change [index] by (1)\n  end\n  say (join (join [You got ] (score)) (join [ out of ] (length of [english]))) for (3) seconds\n```\n\n1. **index** starts at **1**, the first item.\n2. **repeat (length of [english])** runs once for every word, however many words there are.\n3. **change [index] by (1)** moves to the next row, like the \"computer\" walking along the cards.\n\n> 💡 **Filling the lists:** type the words straight into the list monitor on the Stage (click **+** at the bottom), or right-click the monitor and choose **import** to load a .txt file with one word per line. Lists keep their items when you save the project.\n\n## 🎲 Random order without repeats\n\nTo ask words in a random order, pick a random index, use it, then delete that item from a copy of the list so it cannot be picked again.\n\n## ✅ Quick check\n\n**index** is 1. Inside the loop there is no **change [index] by (1)**. What happens?\n\n- A) It asks every word once\n- B) It asks the first word again and again\n- C) It stops at once\n\n**Answer:** B. The index never moves on."
+        },
+        {
+          "title": "Build: Kiswahili Flashcards",
+          "type": "TEXT",
+          "content": "A flashcard game that asks English words, checks the Kiswahili, and keeps a practice list of the words you missed.\n\n**BUILD 3.2: Kiswahili Flashcards**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Make the lists **english**, **kiswahili** and **practice**, and the variables **index** and **score**.\n2. Fill **english** and **kiswahili** with at least 8 matching words. Some ideas: water/maji, food/chakula, friend/rafiki, school/shule, house/nyumba, sun/jua, rain/mvua, book/kitabu.\n3. Add a teacher sprite with the index loop from the Learn page.\n4. Words you miss go into **practice**.\n5. At the end, say the score and **show list [practice]**.\n\n## ⭐⭐ Extra\n\n6. Add a **Practice** button. When clicked, it asks only the words in the **practice** list. (You need the matching Kiswahili: use **item # of** to find each word's row in **english**.)\n7. Switch direction: press **k** to be asked Kiswahili words and answer in English.\n\n## ⭐⭐⭐ Expert\n\n8. Ask the words in a random order with no repeats.\n9. Add a third list in another language spoken at home, such as Dholuo, Luhya, Kikuyu or Kalenjin, and let the player choose which language to practise. Check the words with a family member.\n\n## 🐞 Test and debug\n\n- The answers do not match the questions? The two lists are out of step. Check that each row lines up.\n- The last word is never asked, or an empty question appears? Check that both lists have the same **length**.\n- Hide the list monitors while playing so the player cannot see the answers.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Kiswahili_Flashcards_YourNickname**.\n\n**You have finished when** the game asks every word once, scores the answers, and lists the words to practise."
+        },
+        {
+          "title": "Play: Index puzzles",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The empty first question\n\nOtieno's flashcards start with \"What is the Kiswahili word for ?\" (an empty word). Then the last word in the list is never asked.\n\n```text\nset [index] to (0)\nrepeat (length of [english])\n  ask (join [What is the Kiswahili word for ] (item (index) of [english])) and wait\n  change [index] by (1)\nend\n```\n\n## 🔮 Challenge 2: Trace the loop\n\nThe list **numbers** is: 4, 7, 2, 9. Trace this script on paper. What does the sprite say at the end?\n\n```text\nset [total] to (0)\nset [index] to (1)\nrepeat (length of [numbers])\n  change [total] by (item (index) of [numbers])\n  change [index] by (1)\nend\nsay (total)\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** Scratch lists start at **1**. There is no item 0, so it is empty. Use **set [index] to (1)**.\n- **Challenge 2:** 4 + 7 + 2 + 9 = **22**. This loop adds up every item in a list. Data scientists use the same idea every day."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which languages are spoken in your home? How could a game help someone learn them?\n- What does the **index** variable do in a loop?\n\n## 🏠 Take it home\n\nTeach a family member five Kiswahili words from your flashcards. Then ask them to teach you five words in another language they know. Add them to your game next time.\n\n## 👪 For parents\n\nYour child learned to loop through lists using an index, the same pattern used to process records in spreadsheets and databases. The project builds Kiswahili and English vocabulary. If your family speaks another language, your child may add it to their game; your help with spelling is welcome."
+        },
+        {
+          "title": "Badge quiz: Data Detective 🔎",
+          "type": "QUIZ",
+          "content": "Win the **Data Detective** badge 🔎! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Data Detective 🔎",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is an index in a list loop?",
+                "options": [
+                  "A sound",
+                  "A type of sprite",
+                  "A number that remembers which item we are on",
+                  "The last item"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Why do the english and kiswahili lists need the same order?",
+                "options": [
+                  "Scratch sorts them anyway",
+                  "So item 3 of one matches item 3 of the other",
+                  "To make the game faster",
+                  "It does not matter"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which loop runs once for every item in a list?",
+                "options": [
+                  "repeat (10)",
+                  "wait until",
+                  "repeat (length of [list])",
+                  "forever"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which block moves the index to the next item?",
+                "options": [
+                  "delete (1) of [list]",
+                  "change [index] by (1)",
+                  "set [index] to (1)",
+                  "add (index) to [list]"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "The index starts at 0 in Scratch. What goes wrong?",
+                "options": [
+                  "The first question is empty because there is no item 0",
+                  "The list is deleted",
+                  "Nothing",
+                  "The game runs faster"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "The list is 3, 5, 2. A loop adds every item to total. What is total?",
+                "options": [
+                  "10",
+                  "5",
+                  "30",
+                  "352"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Where do the missed words go in the flashcard game?",
+                "options": [
+                  "Into the practice list",
+                  "Into the backdrop",
+                  "They are deleted",
+                  "Into the score"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s3",
+      "title": "Session 3.3: My Blocks: Build Your Own Blocks",
+      "description": "Make your own blocks with inputs to keep code short and clear. Build a pattern factory that draws Kenyan flag stripes and beadwork patterns.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Creative Arts (Upper Primary): pattern making, colour and design",
+        "Mathematics (Upper Primary): geometry, angles and shapes",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s3",
+        "name": "Block Builder",
+        "emoji": "🧱",
+        "description": "Made My Blocks with number and text inputs and reused them to draw patterns."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: The chapati recipe",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make your **own block** with **My Blocks**\n- Give it **inputs** so it can do slightly different jobs\n- Use your blocks to build patterns, fast\n\n## 🧩 Unplugged: The chapati recipe\n\nYour instructor reads a long recipe for chapati: \"Put flour in a bowl. Add a pinch of salt. Add warm water a little at a time. Mix with your hand. Press and fold the dough. Press and fold again. Press and fold again...\"\n\n1. Now the instructor writes one line on the board: **knead dough (5 minutes)**. Everyone agrees what it means.\n2. Next: **roll chapati (size: big)**, **cook chapati (side: 1)**, **cook chapati (side: 2)**.\n3. The recipe is now short and easy to read, because each line is a **named step**.\n\n**Think:** **knead dough** hides lots of small steps inside one name. The **5 minutes** and **big** are **inputs**: they change the job a little each time. Today you will make your own Scratch blocks that work the same way."
+        },
+        {
+          "title": "Learn: Making a block with inputs",
+          "type": "TEXT",
+          "content": "## 🩷 My Blocks (red-pink)\n\n1. Click the **My Blocks** category, then **Make a Block**.\n2. Type the block's name: **polygon**.\n3. Click **Add an input number or text** and name it **sides**. Add another called **size**.\n4. You can also **Add a label** (plain words between inputs) and **Add an input boolean** (a true or false input).\n5. Click **OK**. A pink **define polygon (sides) (size)** hat block appears. Blocks under it are what your new block does.\n\n## A worked example with the Pen extension\n\nAdd the **Pen** extension (blue button, bottom left). This is the Level 1 shapes idea, made reusable.\n\n```text\ndefine polygon (sides) (size)\n  pen down\n  repeat (sides)\n    move (size) steps\n    turn right ((360) / (sides)) degrees\n  end\n  pen up\n\nwhen green flag clicked\n  erase all\n  go to x: (0) y: (0)\n  set pen color to [red]\n  polygon (3) (100)\n  set pen color to [green]\n  polygon (6) (60)\n  polygon (12) (30)\n```\n\n- To use an input inside **define**, **drag the oval** (sides or size) from the define block into your code. Do not type the word.\n- **(360) / (sides)** works out the turn for any shape: 120 for a triangle, 90 for a square, 60 for a hexagon.\n\n## ⚡ Run without screen refresh\n\nRight-click the **define** block, choose **edit**, and tick **Run without screen refresh**. The block then runs in one flash instead of drawing step by step. Use it for drawing and maths blocks. Do not use it for blocks that should animate slowly.\n\n> 💡 **Why make blocks?** Shorter scripts, fewer bugs (fix it once, fixed everywhere), and code that reads like a recipe. Professional programmers call these **functions**.\n\n## ✅ Quick check\n\nWhat does **polygon (4) (50)** draw?\n\n- A) A triangle with sides of 50\n- B) A square with sides of 50\n- C) Four triangles\n\n**Answer:** B. 4 sides, each turn is 360 / 4 = 90 degrees."
+        },
+        {
+          "title": "Build: Pattern Factory",
+          "type": "TEXT",
+          "content": "Make your own drawing blocks, then use them to draw Kenyan flag stripes and a beadwork pattern inspired by Maasai and Samburu necklaces.\n\n**BUILD 3.3: Pattern Factory**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Add the **Pen** extension. Hide the sprite or make it small.\n2. Make the **polygon (sides) (size)** block from the Learn page. Test it with 3, 4, 5 and 6 sides.\n3. Make a block **stripe (y) (thickness)** that draws a straight line across the whole Stage: **pen up**, **go to x: (-240) y: (y)**, **set pen size to (thickness)**, **pen down**, **go to x: (240) y: (y)**, **pen up**.\n4. Draw the Kenyan flag's stripes from top to bottom: black, thin white, red, thin white, green. Set the pen colour before each **stripe**.\n5. Tick **Run without screen refresh** on both blocks. Notice the speed!\n\n## ⭐⭐ Extra\n\n6. Make **bead ring (count) (radius)**: it draws **count** small coloured circles (use **polygon (12) (5)**) around a big circle. Change the pen colour between beads to make a necklace pattern.\n7. Make **flower (petals)** that draws a polygon, turns, and repeats **petals** times.\n\n## ⭐⭐⭐ Expert\n\n8. Add a **boolean input** called **filled?** to **polygon**. If it is true, draw the shape again and again with a smaller size so it looks coloured in.\n9. Draw the Maasai shield shape in the centre of your flag using your own blocks. Keep each block small and well named.\n\n## 🐞 Test and debug\n\n- The shape is the wrong size? You typed **size** as a word in **move ( ) steps**. Drag the **size** oval from the define block instead.\n- A line joins all your shapes? Add **pen up** before moving to the next shape.\n- Nothing happens? Your script must **call** the block (use **polygon (3) (100)** in a script), not only define it.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Pattern_Factory_YourNickname**.\n\n**You have finished when** your own blocks draw at least two different shapes and the flag stripes, and your main script is short and easy to read."
+        },
+        {
+          "title": "Play: Block builder bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: Always a triangle\n\nAmani's **polygon** block always draws a triangle, whatever number he puts in.\n\n```text\ndefine polygon (sides) (size)\n  pen down\n  repeat (3)\n    move (size) steps\n    turn right ((360) / (3)) degrees\n  end\n  pen up\n```\n\n## 🔮 Challenge 2: Read the recipe\n\nWithout running it, describe what this script draws. Then test it.\n\n```text\nwhen green flag clicked\n  erase all\n  repeat (6)\n    polygon (6) (40)\n    turn right (60) degrees\n  end\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** the number 3 was typed in, so the **sides** input is never used. Drag the **sides** oval into **repeat ( )** and into the turn: **(360) / (sides)**.\n- **Challenge 2:** six hexagons arranged in a ring, turning 60 degrees between each one, like a honeycomb flower."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which of your daily jobs could be a \"My Block\"? (Brush teeth, pack school bag, make tea.)\n- What does an input do? Give an example from your project.\n\n## 🏠 Take it home\n\nLook at a kanga, kitenge or beadwork at home or at the market. Can you spot shapes that repeat? Draw one and think about how your **polygon** block could make it.\n\n## 👪 For parents\n\nYour child made **My Blocks**: named pieces of code with inputs. In other languages these are called functions, and they are how large programs stay organised. Today's pattern work also connects to geometry in Upper Primary Mathematics and design in Creative Arts."
+        },
+        {
+          "title": "Badge quiz: Block Builder 🧱",
+          "type": "QUIZ",
+          "content": "Win the **Block Builder** badge 🧱! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Block Builder 🧱",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Where do you make your own blocks?",
+                "options": [
+                  "In the Sound tab",
+                  "In the My Blocks category, with Make a Block",
+                  "In the Costumes tab",
+                  "With Make a List"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What is an input in a My Block?",
+                "options": [
+                  "A value you give the block that changes what it does",
+                  "A backdrop",
+                  "A new sprite",
+                  "A sound effect"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "How do you use an input inside the define block?",
+                "options": [
+                  "Type its name into the block",
+                  "Drag its oval from the define hat into the code",
+                  "Click the green flag",
+                  "Make a variable with the same name"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What turn makes any polygon?",
+                "options": [
+                  "90 degrees always",
+                  "(360) / (sides) degrees",
+                  "45 degrees",
+                  "(sides) * (2) degrees"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "What does Run without screen refresh do?",
+                "options": [
+                  "Stops the block",
+                  "Runs the block in one flash, very fast",
+                  "Hides the sprite",
+                  "Deletes the block"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Your block is fixed in the define script. What happens to every place it is used?",
+                "options": [
+                  "None are fixed",
+                  "They are deleted",
+                  "They are all fixed",
+                  "Only the first is fixed"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which input type gives true or false?",
+                "options": [
+                  "Label",
+                  "Boolean",
+                  "Number or text",
+                  "Costume"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s4",
+      "title": "Session 3.4: Gravity and Jumping: Impala Leap",
+      "description": "Make sprites fall and jump like real objects using a speed variable and gravity. Build Impala Leap, a runner game set in the Kisumu Impala Sanctuary.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Science & Technology (Upper Primary): force and energy, pushes, pulls and falling objects",
+        "Upper Primary Science & Technology (Grades 4 and 5): coding basics",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s4",
+        "name": "Gravity Guru",
+        "emoji": "🪂",
+        "description": "Used a y speed variable and gravity to make a sprite fall and jump realistically."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: The ball throw",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Learn why things speed up when they fall\n- Use a **y speed** variable and **gravity** to make realistic jumps\n- Let the player jump only when standing on the ground\n\n## 🧩 Unplugged: The ball throw\n\nGo outside or to an open space.\n\n1. Throw a soft ball straight up. Watch carefully. Is it fast all the way up?\n2. It slows down, stops for a moment at the top, then falls faster and faster.\n3. Now act it out as numbers. One child is the ball. The class calls out its speed: **+5, +4, +3, +2, +1, 0, -1, -2, -3, -4, -5**. The \"ball\" takes a step up for plus numbers and down for minus numbers, with bigger steps for bigger numbers.\n\n**Think:** every moment, gravity takes **1** away from the speed. The speed decides how far the ball moves. That is the whole secret of jumping in games!"
+        },
+        {
+          "title": "Learn: Speed, gravity and the ground",
+          "type": "TEXT",
+          "content": "In Level 1 you made sprites jump with **glide** or **change y by** in a **repeat**. It worked, but it looked stiff. Real jumps speed up and slow down.\n\n## 🧮 Two numbers do all the work\n\n| Variable | Meaning |\n|---|---|\n| **y speed** (For this sprite only) | How many steps up (plus) or down (minus) the sprite moves each frame |\n| **gravity** | How much speed is lost each frame. We use **-1**. |\n\n## A worked example\n\nThe ground is at **y = -100**.\n\n```text\nwhen green flag clicked\n  go to x: (-150) y: (-100)\n  set [y speed] to (0)\n  forever\n    change [y speed] by (-1)\n    change y by (y speed)\n    if ((y position) < (-100)) then\n      set y to (-100)\n      set [y speed] to (0)\n    end\n    if (key [up arrow] pressed? and ((y position) = (-100))) then\n      set [y speed] to (15)\n    end\n  end\n```\n\n1. **change [y speed] by (-1)** is gravity, pulling down a little more every frame.\n2. **change y by (y speed)** moves the sprite.\n3. If it has gone **below the ground**, put it back on the ground and stop falling.\n4. **Jump only when on the ground**: up arrow **and** standing at y = -100. Otherwise the impala could fly!\n\n> 💡 **Tuning:** a bigger jump number (like 18) jumps higher. Stronger gravity (like -2) makes the jump quick and heavy, like a buffalo. Weaker gravity (-0.5) feels floaty, like the Moon. Changing these numbers is called **game feel**.\n\n## ✅ Quick check\n\nThe impala jumps with **y speed** 10 and gravity -1. At the very top of the jump, what is **y speed**?\n\n- A) 10\n- B) 0\n- C) -10\n\n**Answer:** B. At the top, it stops going up for one moment, just like the ball."
+        },
+        {
+          "title": "Build: Impala Leap",
+          "type": "TEXT",
+          "content": "An impala runs through the sanctuary. Logs roll towards it. Press the up arrow to leap over them. How long can you last?\n\n**BUILD 3.4: Impala Leap**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Paint a backdrop: sky, trees and a ground line at about y = -130. Add an **Impala** sprite (or any animal) and shrink it.\n2. Make **y speed** (For this sprite only) and add the gravity script from the Learn page. Change -100 to match your ground.\n3. Test the jump. Tune the jump number and gravity until it feels good.\n4. Add a **Log** sprite. Use clones (from Level 2) to send logs from the right side, moving left. Delete them at the left edge.\n5. If the impala touches a log: say \"Ouch!\" and **stop [all]**.\n6. Add a **score** that goes up by 1 every second you survive.\n\n## ⭐⭐ Extra\n\n7. Make the impala switch to a \"jumping\" costume while it is in the air (when **y position** is above the ground) and a \"running\" costume on the ground.\n8. Logs come faster as the score goes up.\n\n## ⭐⭐⭐ Expert\n\n9. **Variable jump:** if the player lets go of the up arrow early, cut the jump short. (Hint: if **y speed** is more than 0 and the key is **not** pressed, **set [y speed] to ((y speed) / (2))**.)\n10. Add a **double jump**: the impala can jump once more in the air, but only once. You will need a **jumps left** variable.\n\n## 🐞 Test and debug\n\n- The impala falls through the ground? The ground check uses the wrong number. Use **say (y position)** to find the real ground height.\n- The impala flies when you hold up? The jump condition is missing **and** the ground check.\n- The jump feels slow? Check you have only **one** forever loop changing **y speed**.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Impala_Leap_YourNickname**.\n\n**You have finished when** the impala falls with gravity, jumps only from the ground, and the game ends when it hits a log."
+        },
+        {
+          "title": "Play: Gravity puzzles",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: The flying impala\n\nHolding the up arrow makes this impala fly away into the sky.\n\n```text\nforever\n  change [y speed] by (-1)\n  change y by (y speed)\n  if ((y position) < (-100)) then\n    set y to (-100)\n    set [y speed] to (0)\n  end\n  if key [up arrow] pressed? then\n    set [y speed] to (12)\n  end\nend\n```\n\n## 🔮 Challenge 2: How high?\n\nA sprite starts on the ground with **y speed = 4** and gravity **-1**. Each frame: first gravity changes the speed, then the sprite moves by the speed.\n\nFill in this table on paper:\n\n| Frame | y speed after gravity | Total height gained |\n|---|---|---|\n| 1 | 3 | 3 |\n| 2 | ? | ? |\n| 3 | ? | ? |\n| 4 | ? | ? |\n\nWhat is the highest it goes?\n\n## ✅ Check your answer\n\n- **Challenge 1:** the jump does not check the ground, so it keeps setting the speed to 12 in the air. Use **key [up arrow] pressed? and ((y position) = (-100))**.\n- **Challenge 2:** frame 2: speed 2, height 5. Frame 3: speed 1, height 6. Frame 4: speed 0, height 6. The highest is **6 steps**, then it falls."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Impalas can leap very high and far. Why might they need to?\n- How would gravity on the Moon change your game? Try gravity -0.2!\n\n## 🏠 Take it home\n\nDrop a sheet of paper and a ball (or a closed book) from the same height. Which lands first? Then scrunch the paper into a ball and try again. Tell your family what you notice about falling.\n\n## 👪 For parents\n\nYour child used a speed variable and gravity to simulate real motion. This is the basis of physics in video games and links to forces and falling objects in Science & Technology. Ask them to show you how changing one number makes their impala jump like it is on the Moon."
+        },
+        {
+          "title": "Badge quiz: Gravity Guru 🪂",
+          "type": "QUIZ",
+          "content": "Win the **Gravity Guru** badge 🪂! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Gravity Guru 🪂",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "In a gravity script, what does change [y speed] by (-1) do every frame?",
+                "options": [
+                  "Resets the score",
+                  "Pulls the sprite down a little more, like gravity",
+                  "Makes the sprite jump",
+                  "Moves the sprite right"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block actually moves the sprite up or down?",
+                "options": [
+                  "go to [front] layer",
+                  "point in direction (90)",
+                  "change y by (y speed)",
+                  "set [y speed] to (0)"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What is y speed at the very top of a jump?",
+                "options": [
+                  "15",
+                  "100",
+                  "0",
+                  "-15"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Why must the player only jump when on the ground?",
+                "options": [
+                  "Scratch needs it",
+                  "To save the project",
+                  "Otherwise holding up makes the sprite fly",
+                  "To change costumes"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Which change makes the jump higher?",
+                "options": [
+                  "gravity of -5",
+                  "set [y speed] to (18) instead of (15)",
+                  "set [y speed] to (5)",
+                  "Deleting the ground"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Gravity of -0.5 instead of -1 feels...",
+                "options": [
+                  "Exactly the same",
+                  "Like no gravity at all",
+                  "Floatier, like the Moon",
+                  "Heavier and faster"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What do we call tuning jump and gravity numbers until the game feels right?",
+                "options": [
+                  "Broadcasting",
+                  "Game feel",
+                  "Clones",
+                  "Erasing"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s5",
+      "title": "Session 3.5: Platformer Part 1: Mount Kenya Climb",
+      "description": "Build the engine of a platform game: running, jumping, landing on platforms and bumping into walls, all organised with My Blocks.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Science & Technology (Upper Primary): force and energy",
+        "Social Studies (Upper Primary): physical features of Kenya",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s5",
+        "name": "Platform Pro",
+        "emoji": "🏔️",
+        "description": "Built a platformer engine with walking, jumping, landing and wall collisions using My Blocks."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Step and check",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Make a player that lands on platforms of **any** shape and height\n- Stop the player walking through walls\n- Organise the engine into **My Blocks**\n\n## 🧩 Unplugged: Step and check\n\nLay out a \"level\" with chairs, books and tape on the floor. One child is the **player**, wearing a blindfold or with eyes closed, and a partner is the **game engine**.\n\n1. The engine says \"Step right.\" The player takes one small step.\n2. The engine checks: **are you inside a wall?** If yes: \"Step back!\" The player undoes the step.\n3. The engine says \"Fall down a little.\" The player crouches lower. Check: **are you inside the floor?** If yes: \"Step back up and stop falling!\"\n4. Repeat until the player reaches the \"summit\" chair.\n\n**Think:** the engine never looks ahead. It moves, checks, and **undoes** the move if it went into something. Platform games do this many times every second."
+        },
+        {
+          "title": "Learn: The platformer engine",
+          "type": "TEXT",
+          "content": "## The level is a sprite\n\nPaint all your platforms and walls in one sprite called **Level**, with a see-through background. Now **touching [Level]?** works for every platform at once, whatever its shape or colour.\n\n## Variables (For this sprite only, on the Player)\n\n- **x speed**: how fast we walk\n- **y speed**: how fast we rise or fall\n- **on ground**: 1 when standing on something, 0 in the air\n\n## 🩷 The engine as a My Block\n\nMake a block called **move player** and tick **Run without screen refresh**.\n\n```text\ndefine move player\n  change x by (x speed)\n  if touching [Level]? then\n    change x by ((0) - (x speed))\n  end\n  set [on ground] to (0)\n  change [y speed] by (-1)\n  change y by (y speed)\n  if touching [Level]? then\n    if ((y speed) < (0)) then\n      set [on ground] to (1)\n    end\n    change y by ((0) - (y speed))\n    set [y speed] to (0)\n  end\n```\n\n- Move **x**, check, undo if we hit a wall.\n- Move **y**, check, undo if we hit a floor (or a ceiling).\n- If we were **falling** when we hit something, we must be standing on it, so **on ground** is 1.\n\n## The main loop\n\n```text\nwhen green flag clicked\n  go to x: (-200) y: (0)\n  set [y speed] to (0)\n  forever\n    set [x speed] to (0)\n    if key [right arrow] pressed? then\n      set [x speed] to (4)\n    end\n    if key [left arrow] pressed? then\n      set [x speed] to (-4)\n    end\n    if (key [up arrow] pressed? and ((on ground) = (1))) then\n      set [y speed] to (12)\n    end\n    move player\n  end\n```\n\nNotice how readable the main loop is. All the hard work hides inside **move player**.\n\n> 💡 **Fair hitbox:** if the player gets stuck on edges, add a plain rectangle costume called **hitbox**. Switch to it at the start of **move player** and back to the normal costume at the end. Because the block runs without screen refresh, nobody ever sees the rectangle.\n\n## ✅ Quick check\n\nWhy do we move **x** and **y** separately and check after each one?\n\n- A) So we know if we hit a wall (x) or a floor (y)\n- B) Scratch can only move one way at a time\n- C) To make it slower\n\n**Answer:** A. If we moved both together, we would not know which way to undo."
+        },
+        {
+          "title": "Build: Mount Kenya Climb (part 1)",
+          "type": "TEXT",
+          "content": "Climb from the forest at the foot of Mount Kenya towards the peaks. Today you build the engine and the first level. Next session you add more levels, coins and hazards.\n\n**BUILD 3.5: Mount Kenya Climb (part 1)**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Choose a sky backdrop. Make a **Level** sprite and paint platforms, steps and one wall. Keep the background see-through. Put it at **x: 0 y: 0**.\n2. Add a small **Player** sprite (a climber or an animal).\n3. Make the variables **x speed**, **y speed** and **on ground** (For this sprite only).\n4. Make the **move player** block and tick **Run without screen refresh**.\n5. Add the main loop. Test: can you walk, jump onto a platform and stop at the wall?\n6. Paint a **Flag** sprite at the top. Touching it says \"Hongera! You reached the summit!\"\n\n## ⭐⭐ Extra\n\n7. If the player falls off the bottom (**y position** less than -170), put them back at the start.\n8. Make the player face left or right with **set rotation style [left-right]** and **point in direction**.\n\n## ⭐⭐⭐ Expert\n\n9. Add **friction**: instead of setting x speed to 0, use **set [x speed] to ((x speed) * (0.8))** and **change [x speed] by (1)** for the keys. The player now speeds up and slows down smoothly.\n10. Make the landing exact: instead of undoing the whole move, use **repeat until not touching [Level]?** with **change y by (1)** to lift the player out of the floor pixel by pixel.\n\n## 🐞 Test and debug\n\n- The player sinks into platforms or hovers above them? That is normal for a simple engine. Try the Expert step 10 fix, or a smaller jump number.\n- The player cannot jump? Check **on ground** is set to 1 only when **y speed** was below 0.\n- The player walks through everything? The **Level** sprite must be named exactly **Level**, and the platforms must be painted in it, not on the backdrop.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Mount_Kenya_Climb_YourNickname**.\n\n**You have finished when** the player can walk, jump, land on platforms, stop at walls and reach the flag."
+        },
+        {
+          "title": "Play: Engine bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: Stuck in the floor\n\nAfter landing, this player can never jump again and slowly sinks.\n\n```text\ndefine move player\n  change [y speed] by (-1)\n  change y by (y speed)\n  if touching [Level]? then\n    set [y speed] to (0)\n  end\n```\n\n## 🐞 Challenge 2: Wall jump bug\n\nIn this game, the player can jump again and again while pressed against a wall, and climb it like a gecko.\n\n```text\n  change x by (x speed)\n  if touching [Level]? then\n    set [on ground] to (1)\n    change x by ((0) - (x speed))\n  end\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** the move is never undone, so the player stays inside the floor. Add **change y by ((0) - (y speed))** before setting the speed to 0, and set **on ground** to 1 when landing.\n- **Challenge 2:** touching a **wall** should not count as standing on ground. Remove **set [on ground] to (1)** from the x check. Only the y check (when falling) should set it. (Some games want wall jumps on purpose. Then it is a feature, not a bug!)"
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Mount Kenya is the highest mountain in Kenya, with peaks called Batian and Nelion. What would the levels of a real climb look like?\n- Why is it helpful to hide the engine inside one My Block?\n\n## 🏠 Take it home\n\nDraw your dream level on squared paper: a start, platforms, one wall and a flag. Bring it to the next session to build it.\n\n## 👪 For parents\n\nYour child built a platform game engine: the code that makes a character walk, jump and land. It uses variables, conditions and My Blocks (functions) together, which is a real step up in programming skill. Ask them to explain how the game knows the player has landed."
+        },
+        {
+          "title": "Badge quiz: Platform Pro 🏔️",
+          "type": "QUIZ",
+          "content": "Win the **Platform Pro** badge 🏔️! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Platform Pro 🏔️",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Why do we paint all platforms in one Level sprite?",
+                "options": [
+                  "Sprites cannot be painted",
+                  "To change the score",
+                  "To make the game slower",
+                  "So touching [Level]? checks every platform at once"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What does the engine do after moving into a wall?",
+                "options": [
+                  "Deletes the wall",
+                  "Makes the player jump",
+                  "Stops the game",
+                  "Undoes the move"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "When does on ground become 1?",
+                "options": [
+                  "When the player touches a wall",
+                  "When the green flag is clicked",
+                  "Every frame",
+                  "When the player hits something while falling"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Why tick Run without screen refresh on move player?",
+                "options": [
+                  "So the checks and undos happen in one flash, without flicker",
+                  "To make it run slower",
+                  "To hide the player",
+                  "To save the project"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which condition lets the player jump?",
+                "options": [
+                  "touching [Flag]?",
+                  "key [up arrow] pressed? and ((on ground) = (1))",
+                  "key [up arrow] pressed? only",
+                  "(y speed) = (12)"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Why move x and y separately?",
+                "options": [
+                  "Scratch cannot move diagonally",
+                  "It uses fewer blocks",
+                  "It makes the player bigger",
+                  "So we know whether we hit a wall or a floor"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What is a hitbox costume for?",
+                "options": [
+                  "A backdrop",
+                  "A sound",
+                  "A costume for the flag",
+                  "A plain shape that makes collisions fair and smooth"
+                ],
+                "correctIndex": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s6",
+      "title": "Session 3.6: Platformer Part 2: Levels, Coins and Hazards",
+      "description": "Turn the engine into a real game: several levels in one Level sprite, coins placed from lists, hazards, checkpoints and a reset block.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Mathematics (Upper Primary): coordinates and position on a grid",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s6",
+        "name": "Level Designer",
+        "emoji": "🪙",
+        "description": "Added multiple levels, list-placed coins, hazards and checkpoints to a platformer."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Paper level designer",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Store many levels as **costumes** of the Level sprite\n- Place coins using two lists of **x** and **y** positions\n- Add **hazards** that send the player back to a **checkpoint**\n\n## 🧩 Unplugged: Paper level designer\n\n1. On squared paper, draw a grid from x = -240 to 240 and y = -180 to 180 (one square = 40 steps).\n2. Draw one level: a **start**, platforms, a **hazard** (thorns or a stream), three **coins** and the **flag**.\n3. Write the coins' positions as two lists:\n\n| # | coin x | coin y |\n|---|---|---|\n| 1 | -120 | -40 |\n| 2 | 40 | 60 |\n| 3 | 160 | 120 |\n\n4. Swap with a partner. They \"play\" your level by walking their finger along it, collecting coins and avoiding the hazard. Was it fair? Too hard?\n\n**Think:** good level designers test their levels and change them. Storing positions in lists makes changes easy: edit a number, not a drawing."
+        },
+        {
+          "title": "Learn: Levels, coins and checkpoints",
+          "type": "TEXT",
+          "content": "## 🗺️ Levels as costumes\n\nAdd more costumes to the **Level** sprite: **level 1** (forest), **level 2** (moorland), **level 3** (snow near the peak). Make a variable **level** (For all sprites).\n\n**Level sprite:**\n\n```text\nwhen I receive [load level]\n  switch costume to (level)\n```\n\nWhen **switch costume to** gets a number, it uses the costume with that number.\n\n## 🩷 A reset block for the player\n\n```text\ndefine reset player\n  go to x: (start x) y: (start y)\n  set [x speed] to (0)\n  set [y speed] to (0)\n```\n\n**start x** and **start y** are the **checkpoint**. Touching a checkpoint flag changes them, so the next reset starts there.\n\n## 🪙 Coins from lists\n\nMake lists **coin x** and **coin y**. Fill them for level 1. The **Coin** sprite makes one clone per row:\n\n```text\nwhen I receive [load level]\n  broadcast [clear coins] and wait\n  set [i] to (1)\n  repeat (length of [coin x])\n    go to x: (item (i) of [coin x]) y: (item (i) of [coin y])\n    create clone of [myself]\n    change [i] by (1)\n  end\n\nwhen I start as a clone\n  show\n  wait until touching [Player]?\n  change [coins] by (1)\n  start sound [Coin]\n  delete this clone\n\nwhen I receive [clear coins]\n  delete this clone\n```\n\nThe original coin is hidden; **delete this clone** does nothing to the original, so the **clear coins** message only removes clones.\n\n> 💡 **One list for all levels?** Expert idea: store all coins in the lists with a third list **coin level**, and only clone the rows where **item (i) of [coin level] = (level)**.\n\n## ☠️ Hazards\n\nPaint hazards in a **different sprite** called **Hazard** (with one costume per level too). In the player's main loop:\n\n```text\nif touching [Hazard]? then\n  start sound [Oops]\n  reset player\nend\n```\n\n## ✅ Quick check\n\nWhy does the Coin sprite broadcast **clear coins** before making new clones?\n\n- A) So coins from the last level do not stay on the screen\n- B) To make the coins spin\n- C) To add more coins\n\n**Answer:** A. Every new level starts clean."
+        },
+        {
+          "title": "Build: Mount Kenya Climb (part 2)",
+          "type": "TEXT",
+          "content": "Add levels, coins, hazards and checkpoints to your Mount Kenya platformer from last session.\n\n**BUILD 3.6: Mount Kenya Climb (part 2)**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Open **Mount_Kenya_Climb**. Add a second costume to the **Level** sprite: a new level.\n2. Make **level** (For all sprites). On the green flag: **set [level] to (1)** then **broadcast [load level]**.\n3. The Level sprite switches costume when it receives **load level**.\n4. Make the **reset player** block, using **start x** and **start y**.\n5. When the player touches the **Flag**: **change [level] by (1)**, **broadcast [load level] and wait**, then **reset player**.\n6. After the last level, show \"You reached the summit of Mount Kenya!\" and **stop [all]**.\n\n## ⭐⭐ Extra\n\n7. Add coins with the **coin x** and **coin y** lists and the clone scripts. Show a **coins** counter.\n8. Add a **Hazard** sprite. Touching it calls **reset player**.\n\n## ⭐⭐⭐ Expert\n\n9. Add a **checkpoint** sprite halfway through a level. Touching it sets **start x** and **start y** to its position and changes its costume to a green flag.\n10. Add a third level and store each level's coins with a **coin level** list. Add a timer and show the fastest climb.\n\n## 🐞 Test and debug\n\n- Old coins stay when the level changes? The **clear coins** broadcast is missing, or it is not **and wait**.\n- The player appears inside a platform on the new level? Check the start position for that level. You can keep **level start x** and **level start y** lists too.\n- Coins appear in strange places? The **coin x** and **coin y** lists have different lengths or are out of step.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Mount_Kenya_Climb_YourNickname**.\n\n**You have finished when** the game has at least two levels, the flag moves you to the next level, and touching a hazard sends you back."
+        },
+        {
+          "title": "Play: Level designer challenges",
+          "type": "TEXT",
+          "content": "## 🎮 Challenge 1: Swap and rate\n\nSwap games with another pair. Play every level. Rate each level from 1 to 5 for **fun** and **fairness**. Give one tip: \"Move the thorns on level 2 a little left so the jump is possible.\"\n\n## 🐞 Challenge 2: The coin that will not go\n\nThis coin clone stays on the screen after the player collects it, and the coins counter keeps rising while the player stands on it.\n\n```text\nwhen I start as a clone\n  show\n  forever\n    if touching [Player]? then\n      change [coins] by (1)\n      hide\n    end\n  end\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** good feedback names a level and a specific change.\n- **Challenge 2:** a hidden clone can still be \"touching\" in this loop and keeps counting. Use **delete this clone** instead of **hide**, so it is gone for good after one coin."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- What makes a level fun: easy at first, then harder? Surprises? Secrets?\n- Why are lists of positions easier to change than a drawing?\n\n## 🏠 Take it home\n\nShow your family your platformer. Ask them to play level 1 and say what was hard. Watch them play without helping. That is what real game testers do!\n\n## 👪 For parents\n\nYour child turned their engine into a full platform game, with levels stored as costumes and coin positions stored in lists of coordinates. Separating the data (positions) from the code is how professional games are made. Playing their game and giving honest, kind feedback helps a lot."
+        },
+        {
+          "title": "Badge quiz: Level Designer 🪙",
+          "type": "QUIZ",
+          "content": "Win the **Level Designer** badge 🪙! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Level Designer 🪙",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "How can one Level sprite hold several levels?",
+                "options": [
+                  "As variables",
+                  "It cannot",
+                  "As different costumes",
+                  "As different sounds"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What does switch costume to (level) do when level is 2?",
+                "options": [
+                  "Changes the backdrop",
+                  "Shows costume 1",
+                  "Shows costume number 2",
+                  "Deletes the sprite"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Coin positions are stored in which way?",
+                "options": [
+                  "In the backdrop",
+                  "One variable",
+                  "Two lists: coin x and coin y",
+                  "In a sound"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What is a checkpoint?",
+                "options": [
+                  "A place the player restarts from after a hazard",
+                  "The last level",
+                  "A sound effect",
+                  "A coin"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Why use delete this clone instead of hide for a collected coin?",
+                "options": [
+                  "A hidden clone can keep counting and still uses a clone slot",
+                  "It is the same",
+                  "Delete makes a sound",
+                  "Hide is not a real block"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Why put the hazards in their own sprite?",
+                "options": [
+                  "To make them invisible",
+                  "To save space",
+                  "Sprites must have one costume",
+                  "So the game can tell hazards apart from safe platforms"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What does the reset player block do?",
+                "options": [
+                  "Plays music",
+                  "Sends the player to the checkpoint and stops its movement",
+                  "Changes the level",
+                  "Deletes the player"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s7",
+      "title": "Session 3.7: Space Games: Taifa Space Patrol",
+      "description": "Steer a spaceship with rotation and thrust, wrap around the screen edges, and fire clone lasers in any direction. Inspired by Kenya's own satellite, Taifa-1.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Science & Technology (Upper Primary): force and energy, movement",
+        "Mathematics (Upper Primary): angles and direction",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s7",
+        "name": "Space Ranger",
+        "emoji": "🚀",
+        "description": "Built a space game with rotation, thrust, screen wrap and lasers fired in any direction."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Pilot and navigator",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Steer with **rotation** and **thrust**, like a real spaceship\n- Use **drag** so the ship drifts and slows down smoothly\n- **Wrap** around the screen edges and fire lasers in the ship's direction\n\n## 🧩 Unplugged: Pilot and navigator\n\nIn April 2023, Kenya's first operational Earth observation satellite, **Taifa-1**, was launched into space. A team of Kenyan engineers worked on it with a partner company, and it takes pictures that help farmers and planners. Today, you are a space patrol protecting it from space rocks!\n\n1. Work in pairs in an open space. The **ship** walks only forwards. The **pilot** gives two kinds of command: \"Turn 45 degrees left/right\" and \"Thrust!\".\n2. Each \"Thrust!\" makes the ship walk a little faster. With no thrust, the ship slows down gently (space dust drag).\n3. Guide the ship around a chair and back.\n\n**Think:** the ship does not move left or right. It **points** somewhere and moves **forward**. Turning and moving are separate. Classic space games all work like this."
+        },
+        {
+          "title": "Learn: Rotation, thrust and wrapping",
+          "type": "TEXT",
+          "content": "## 🔵 Motion (blue) blocks you need\n\n| Block | What it does |\n|---|---|\n| **turn right (5) degrees** / **turn left (5) degrees** | Rotates the ship. |\n| **move (speed) steps** | Moves forward in the direction the ship points. |\n| **(direction)** | Reports which way the sprite points (from -180 to 180). |\n| **set rotation style [all around]** | Lets the ship spin to any angle. |\n| **set x to ( )** / **set y to ( )** | Jumps to a new x or y, used for wrapping. |\n\n## A worked example: the ship\n\nMake **speed** (For this sprite only).\n\n```text\nwhen green flag clicked\n  go to x: (0) y: (0)\n  point in direction (90)\n  set [speed] to (0)\n  forever\n    if key [left arrow] pressed? then\n      turn left (5) degrees\n    end\n    if key [right arrow] pressed? then\n      turn right (5) degrees\n    end\n    if key [up arrow] pressed? then\n      change [speed] by (0.5)\n    end\n    set [speed] to ((speed) * (0.95))\n    move (speed) steps\n    wrap\n  end\n```\n\n**(speed) * (0.95)** is **drag**: each frame the ship keeps 95% of its speed, so it glides and slowly stops.\n\n## 🩷 A wrap block\n\nMake a My Block **wrap** (Run without screen refresh):\n\n```text\ndefine wrap\n  if ((x position) > (235)) then\n    set x to (-235)\n  end\n  if ((x position) < (-235)) then\n    set x to (235)\n  end\n  if ((y position) > (175)) then\n    set y to (-175)\n  end\n  if ((y position) < (-175)) then\n    set y to (175)\n  end\n```\n\nFly off the right edge and you appear on the left!\n\n## 🔫 Lasers in any direction\n\nThe **Laser** sprite copies the ship's position and direction using the Sensing block **([direction] of [Ship])**:\n\n```text\nwhen [space] key pressed\n  go to [Ship]\n  point in direction ([direction] of [Ship])\n  create clone of [myself]\n\nwhen I start as a clone\n  show\n  repeat until touching [edge]?\n    move (12) steps\n  end\n  delete this clone\n```\n\nThe original laser stays hidden. Each clone flies straight in the direction the ship was facing when it fired.\n\n## ✅ Quick check\n\nThe ship points in direction 0. Which way does **move (10) steps** go?\n\n- A) Right\n- B) Up\n- C) Down\n\n**Answer:** B. 0 is up, 90 is right, 180 is down, -90 is left."
+        },
+        {
+          "title": "Build: Taifa Space Patrol",
+          "type": "TEXT",
+          "content": "Fly a patrol ship around the satellite Taifa-1. Blast space rocks before they hit it!\n\n**BUILD 3.7: Taifa Space Patrol**\n\n- **Time:** about 55 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Choose a space backdrop (Stars or Galaxy). Add a **Ship** sprite and set its rotation style to **all around**. Make sure its costume points right (direction 90).\n2. Add the ship script with turning, thrust and drag. Make the **wrap** block.\n3. Add a **Laser** sprite (a short thin line) with the laser scripts.\n4. Add a **Rock** sprite. The original hides and makes a clone every 2 seconds at a random edge position, pointing towards the centre with **point towards [Ship]**.\n5. Rock clones move slowly forward. If a rock touches a **Laser**: **change [score] by (1)** and **delete this clone**.\n6. If a rock touches the ship, the game is over.\n\n## ⭐⭐ Extra\n\n7. Put the **Taifa-1** satellite (paint a box with solar panels) in the middle. Make a **satellite health** variable. Rocks that hit it lower its health.\n8. Show a flame costume on the ship only while the up arrow is pressed.\n\n## ⭐⭐⭐ Expert\n\n9. **Split the rocks:** big rocks hit by a laser make two smaller clones (half size, turned left and right) before deleting. Small rocks just disappear. Use a **size** check or a **for this sprite only** variable.\n10. Limit the lasers: a **cooldown** variable means you can only fire every 0.3 seconds.\n\n## 🐞 Test and debug\n\n- The ship moves sideways? Its costume does not point right. Open the costume editor and rotate it to face right.\n- Lasers fire from the middle of the Stage? The laser is missing **go to [Ship]** before creating the clone.\n- Rocks pile up at the edges? Scratch stops sprites at the edge of the Stage. Move each rock with **repeat (150)** instead of **forever**, then **delete this clone**, so missed rocks disappear.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Taifa_Space_Patrol_YourNickname**.\n\n**You have finished when** the ship turns, thrusts and drifts, wraps at the edges, and its lasers destroy rocks."
+        },
+        {
+          "title": "Play: Space navigator puzzles",
+          "type": "TEXT",
+          "content": "## 🔮 Challenge 1: Which way?\n\nFor each direction, say where **move (10) steps** goes: up, down, left, right, or a diagonal.\n\n1. **point in direction (90)**\n2. **point in direction (180)**\n3. **point in direction (-90)**\n4. **point in direction (45)**\n5. **point in direction (-135)**\n\n## 🐞 Challenge 2: The ship that never stops\n\nWith this script the ship keeps flying faster and faster, and never slows down.\n\n```text\nforever\n  if key [up arrow] pressed? then\n    change [speed] by (0.5)\n  end\n  move (speed) steps\n  wrap\nend\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** 1) right 2) down 3) left 4) up and right (diagonal) 5) down and left (diagonal).\n- **Challenge 2:** there is no **drag**. Add **set [speed] to ((speed) * (0.95))** inside the loop."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Taifa-1 takes pictures of Kenya from space. How could pictures from space help farmers or people planning cities?\n- Why does a spaceship in a game feel different from a sprite moved with arrow keys?\n\n## 🏠 Take it home\n\nOn a clear night, look at the sky with a grown-up. You may see a satellite: a small light moving steadily across the sky, without blinking. Count how many you can spot in 10 minutes.\n\n## 👪 For parents\n\nYour child built a space game using angles and direction, drag (a percentage of speed kept each frame) and clones fired in any direction. It links to angles in Mathematics and forces in Science & Technology. Kenya's own satellite programme is a great talking point about careers in science and technology."
+        },
+        {
+          "title": "Badge quiz: Space Ranger 🚀",
+          "type": "QUIZ",
+          "content": "Win the **Space Ranger** badge 🚀! Answer all 7 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Space Ranger 🚀",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "In Scratch, which direction is up?",
+                "options": [
+                  "0",
+                  "90",
+                  "-90",
+                  "180"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does move (speed) steps do?",
+                "options": [
+                  "Moves forward in the direction the sprite points",
+                  "Always moves right",
+                  "Always moves up",
+                  "Changes the costume"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What does set [speed] to ((speed) * (0.95)) add to the game?",
+                "options": [
+                  "More lasers",
+                  "A new level",
+                  "Gravity",
+                  "Drag, so the ship slows down smoothly"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What does the wrap block do when the ship goes past the right edge?",
+                "options": [
+                  "Deletes it",
+                  "Stops the game",
+                  "Moves it to the left edge",
+                  "Bounces it"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "How does a laser know which way to fly?",
+                "options": [
+                  "It picks a random direction",
+                  "It points in direction ([direction] of [Ship])",
+                  "It follows the mouse",
+                  "It always flies up"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Why must the laser go to [Ship] before making a clone?",
+                "options": [
+                  "To make it bigger",
+                  "So the clone starts at the ship, not somewhere else",
+                  "Scratch needs it",
+                  "To play a sound"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which rotation style lets a ship spin to any angle?",
+                "options": [
+                  "all around",
+                  "up-down",
+                  "don't rotate",
+                  "left-right"
+                ],
+                "correctIndex": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s8",
+      "title": "Session 3.8: Pro Polish: High Score Tables and Talking Games",
+      "description": "Make games feel finished: a top 5 high score table built with a list, a talking announcer with the Text to Speech extension, and game feel effects.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Mathematics (Upper Primary): ordering and comparing numbers",
+        "CBC core competency: digital literacy",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s8",
+        "name": "Polish Pro",
+        "emoji": "✨",
+        "description": "Added a sorted high score list, a Text to Speech announcer and polish effects to a game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Line up by score",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Keep a **top 5 high score table** in a list, always in order\n- Add a talking announcer with the **Text to Speech** extension\n- Add \"game feel\": little effects that make a game exciting\n\n## 🧩 Unplugged: Line up by score\n\n1. Five children hold cards with scores, standing in a line from biggest to smallest: 90, 75, 60, 40, 20.\n2. A new player arrives with **70**. They start at the front and walk along the line, asking each person: \"Is my score bigger than yours?\"\n3. At the first person with a **smaller** score (60), they stop and **insert** themselves in front.\n4. Now there are 6 people. The last one (20) leaves the table. It is a top 5!\n\n**Think:** the newcomer needed a **position counter** (1, 2, 3...), a comparison, an **insert**, and a **delete** from the end. You already know all these blocks!"
+        },
+        {
+          "title": "Learn: A sorted high score list",
+          "type": "TEXT",
+          "content": "Make a list **high scores** and a variable **i**. Keep the list between games: **do not** delete all at the green flag.\n\n## 🟥 Insert a new score in the right place\n\nMake a My Block **save score**:\n\n```text\ndefine save score\n  set [i] to (1)\n  repeat until (((i) > (length of [high scores])) or ((score) > (item (i) of [high scores])))\n    change [i] by (1)\n  end\n  insert (score) at (i) of [high scores]\n  if ((length of [high scores]) > (5)) then\n    delete (6) of [high scores]\n  end\n```\n\n1. Start at position 1.\n2. Walk down the list while our score is **not** bigger than the score there.\n3. Stop at the end of the list, or at the first smaller score.\n4. **insert** our score there. Everything below moves down.\n5. If there are now 6 scores, delete number 6.\n\nCall **save score** once, at game over.\n\n> 💡 The high score table is stored inside your project. It updates on your own computer each time you save. (Scratch also has **cloud variables** that share scores online, but they only work for full Scratcher accounts and only hold numbers, so we will not use them in class.)\n\n## 🟩 Text to Speech extension\n\nClick the **Add Extension** button (bottom left) and choose **Text to Speech**. It needs an internet connection.\n\n| Block | What it does |\n|---|---|\n| **speak [Hello!]** | The computer reads the words out loud. |\n| **set voice to [alto]** | Chooses a voice: alto, tenor, squeak, giant or kitten. |\n| **set language to [English]** | Chooses the language of the voice. |\n\n```text\nwhen I receive [game over]\n  set voice to [tenor]\n  speak (join [Game over. Your score is ] (score))\n  save score\n```\n\n## ✨ Game feel\n\nSmall touches make a big difference:\n\n- **Screen shake:** when the ship is hit, move the backdrop sprite (or all sprites) a few steps left and right with a short **repeat**.\n- **Pop effect:** a collected coin does **change size by (20)** and **change [ghost] effect by (25)** a few times before deleting.\n- **Sound:** a short sound for every important event. Use **start sound**, not **play sound until done**, so the game does not pause.\n\n## ✅ Quick check\n\nThe table is 90, 75, 60. A new score of 80 arrives. Where is it inserted?\n\n- A) Position 1\n- B) Position 2\n- C) Position 4\n\n**Answer:** B. 80 is not bigger than 90, but it is bigger than 75."
+        },
+        {
+          "title": "Build: Polish your game",
+          "type": "TEXT",
+          "content": "Choose Impala Leap, Mount Kenya Climb or Taifa Space Patrol, and polish it until it feels like a real released game.\n\n**BUILD 3.8: Polish your game**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Open your chosen game and **File > Save as a copy** first, so your old version is safe.\n2. Add the **high scores** list and the **save score** block. Call it at game over.\n3. Show the top 5 on a **Game Over** screen with **show list [high scores]**. Hide it during play.\n4. Add the **Text to Speech** extension. The announcer says \"Get ready!\" at the start and the score at the end.\n5. Add a **title screen** with the game name and short instructions.\n\n## ⭐⭐ Extra\n\n6. Add at least two **game feel** effects (screen shake, pop effect, flashing colour when hit).\n7. Add a second list **high score names**. Ask the player for a **nickname** of up to 8 letters, and insert it at the same position **i** as the score. Keep both lists the same length.\n\n## ⭐⭐⭐ Expert\n\n8. Write a **show table** My Block that makes a scoreboard on the Stage using **say** or stamped number costumes, instead of the plain list monitor.\n9. Add a **settings** screen where the player chooses easy, normal or hard. Store the choice in a variable and use it to change speeds.\n\n## 🐞 Test and debug\n\n- Scores in the wrong order? Trace **save score** with a small list on paper. Is it **(score) > (item (i))**, not **<**?\n- The table has more than 5 rows? Check the **delete (6)** part runs after every insert.\n- No voice? Check the internet connection and the computer's volume. Text to Speech does not work offline.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **Polished_Game_YourNickname**.\n\n**You have finished when** your game has a title screen, a working top 5 table and a talking announcer."
+        },
+        {
+          "title": "Play: High score detectives",
+          "type": "TEXT",
+          "content": "## 🔮 Challenge 1: Trace the table\n\nThe table is **50, 40, 30, 20, 10**. Using the **save score** steps, trace each new score in order and write the table after each one:\n\n1. 35\n2. 5\n3. 60\n\n## 🐞 Challenge 2: Upside-down table\n\nFaith's table shows the **lowest** scores at the top.\n\n```text\nrepeat until (((i) > (length of [high scores])) or ((score) < (item (i) of [high scores])))\n  change [i] by (1)\nend\ninsert (score) at (i) of [high scores]\n```\n\n## ✅ Check your answer\n\n- **Challenge 1:** after 35: 50, 40, 35, 30, 20 (10 drops off). After 5: it reaches the end at position 6, is inserted there, then deleted, so the table stays 50, 40, 35, 30, 20. After 60: 60, 50, 40, 35, 30.\n- **Challenge 2:** the comparison is the wrong way round. It should be **(score) > (item (i) of [high scores])** for biggest first."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which game you have played feels the most \"polished\"? What makes it feel that way?\n- Why ask for a nickname and not a real name on a high score table?\n\n## 🏠 Take it home\n\nPlay your polished game with your family and fill the top 5 table. Who is the champion of your home?\n\n## 👪 For parents\n\nYour child wrote a small sorting routine (inserting a score in the right place in a list) and used a Scratch extension that turns text into speech. These are real programming techniques. We remind children to use nicknames only on score tables to keep personal details private."
+        },
+        {
+          "title": "Badge quiz: Polish Pro ✨",
+          "type": "QUIZ",
+          "content": "Win the **Polish Pro** badge ✨! Answer all 8 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Polish Pro ✨",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Why should the high scores list NOT be deleted at the green flag?",
+                "options": [
+                  "To change the backdrop",
+                  "To make the game faster",
+                  "So the scores are kept between games",
+                  "Lists cannot be deleted"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "The table is 90, 75, 60. Where does a score of 80 go?",
+                "options": [
+                  "Position 4",
+                  "Position 2",
+                  "Position 1",
+                  "Position 3"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block puts a score at a position and moves the rest down?",
+                "options": [
+                  "insert (score) at (i) of [high scores]",
+                  "replace item (i) of [high scores] with (score)",
+                  "delete (i) of [high scores]",
+                  "add (score) to [high scores]"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "How does the table stay a top 5?",
+                "options": [
+                  "Hide the list",
+                  "Delete item 1 every time",
+                  "Only five games are allowed",
+                  "If the length is more than 5, delete item 6"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which extension reads words out loud?",
+                "options": [
+                  "Video Sensing",
+                  "Pen",
+                  "Music",
+                  "Text to Speech"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "What does Text to Speech need to work?",
+                "options": [
+                  "An internet connection",
+                  "Nothing at all",
+                  "A printer",
+                  "A robot kit"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "Which is an example of game feel?",
+                "options": [
+                  "A small screen shake when the ship is hit",
+                  "Removing all sounds",
+                  "Using variable names like a and b",
+                  "Deleting the title screen"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What should players type on a high score table?",
+                "options": [
+                  "Their password",
+                  "A nickname",
+                  "Their phone number",
+                  "Their full name and school"
+                ],
+                "correctIndex": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s9",
+      "title": "Session 3.9: A First Look at Python",
+      "description": "Meet Python, a text programming language used by real programmers. Compare Scratch scripts with the same Python programs and write your first Python code in a web browser.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science: moving from visual programming towards text-based programming",
+        "CBC core competency: digital literacy"
+      ],
+      "badge": {
+        "key": "scratch-l3-s9",
+        "name": "Python Pioneer",
+        "emoji": "🐍",
+        "description": "Wrote and ran a first Python program with print, input, if and loops."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Same meaning, different words",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- See that Scratch blocks and Python code can mean the same thing\n- Use **print**, **input**, variables, **if** and loops in Python\n- Run Python in a web browser, with nothing to install\n\n## 🧩 Unplugged: Same meaning, different words\n\nYour instructor writes the same instruction three ways on the board:\n\n| English | Kiswahili | Sheng |\n|---|---|---|\n| Come here, please. | Njoo hapa, tafadhali. | (Ask the class!) |\n\n1. Everyone understands the instruction, but the **words** and **spelling rules** are different.\n2. Now look at this pair:\n\n| Scratch | Python |\n|---|---|\n| **say [Jambo!]** | print(\"Jambo!\") |\n\n**Think:** Scratch and Python are two languages for talking to a computer. Scratch uses blocks you snap together. Python uses words you type, with strict spelling and punctuation rules. Everything you learned in Scratch (variables, loops, if) also exists in Python."
+        },
+        {
+          "title": "Learn: Scratch and Python side by side",
+          "type": "TEXT",
+          "content": "## 🖥️ Where to write Python\n\nWe use the free **Raspberry Pi Foundation Code Editor** at **editor.raspberrypi.org** in a web browser. Choose a new **Python** project. There is nothing to install, and you do not need an account to try it. (Children under 13 need a parent's permission to make an account to save work. In class, your instructor will show you how to save.)\n\nType your code on the left. Click **Run**. The output appears on the right.\n\n## 1. Saying and asking\n\n| Scratch | Python |\n|---|---|\n| **say [Jambo!]** | print(\"Jambo!\") |\n| **ask [What is your nickname?] and wait** | name = input(\"What is your nickname? \") |\n| **say (join [Karibu, ] (answer))** | print(\"Karibu, \" + name) |\n\n```python\nprint(\"Jambo!\")\nname = input(\"What is your nickname? \")\nprint(\"Karibu, \" + name)\n```\n\n- Words in Python go inside **quote marks**: \"Jambo!\"\n- **input** is like **ask and wait**, but you choose the variable name. Here it is **name**.\n- **+** joins text, like **join**.\n\n## 2. Variables and maths\n\n| Scratch | Python |\n|---|---|\n| **set [score] to (0)** | score = 0 |\n| **change [score] by (1)** | score = score + 1 |\n| **pick random (1) to (6)** | random.randint(1, 6) |\n\n```python\nimport random\nscore = 0\ndice = random.randint(1, 6)\nscore = score + dice\nprint(\"You rolled\", dice, \"and your score is\", score)\n```\n\n**import random** at the top loads Python's random tools, a bit like adding a Scratch extension.\n\n## 3. If and else\n\n```python\nanswer = input(\"What is the capital of Kenya? \")\nif answer == \"Nairobi\":\n    print(\"Correct!\")\nelse:\n    print(\"It is Nairobi.\")\n```\n\n- **==** (two equals signs) means \"is the same as\". One **=** means \"set the variable\".\n- The line with **if** ends with a **colon :**\n- The lines **inside** the if are pushed in with 4 spaces. This is called **indentation**, and it works just like blocks sitting inside a C block in Scratch.\n- Python cares about capital letters: \"nairobi\" is **not** the same as \"Nairobi\". (Scratch did not mind!)\n\n## 4. Loops\n\n| Scratch | Python |\n|---|---|\n| **repeat (5)** | for i in range(5): |\n| **forever** | while True: |\n| **repeat until ((guess) = (secret))** | while guess != secret: |\n\n```python\nfor i in range(5):\n    print(\"Hip hip hooray!\")\n```\n\n**!=** means \"is not equal to\".\n\n## ✅ Quick check\n\nWhich Python line is the same as **say [Asante!]**?\n\n- A) say(\"Asante!\")\n- B) print(\"Asante!\")\n- C) print Asante!\n\n**Answer:** B. Python uses **print**, with brackets and quote marks."
+        },
+        {
+          "title": "Build: My first Python programs",
+          "type": "TEXT",
+          "content": "Write three short Python programs, each one matching a Scratch idea you already know. Type carefully: in Python, every bracket, quote mark and space matters.\n\n**BUILD 3.9: My first Python programs**\n\n- **Time:** about 50 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Open **editor.raspberrypi.org** and start a new Python project.\n2. **Program 1: Greeter.** Print \"Jambo!\", ask for a nickname with **input**, and greet the player with **+**.\n3. **Program 2: Kenya quiz.** Make **score = 0**. Ask 3 questions with **input** and **if / else**. Add 1 to the score for each right answer. Print the score at the end.\n4. Run each program. If you see a red error message, read it: it tells you the line number where Python got confused.\n\n## ⭐⭐ Extra\n\n5. **Program 3: Guess my number.** The computer picks **secret = random.randint(1, 20)**. Use a **while** loop to keep asking until the guess is right. Say \"Too high\" or \"Too low\" each time.\n\n```python\nimport random\nsecret = random.randint(1, 20)\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess my number (1 to 20): \"))\n    if guess > secret:\n        print(\"Too high!\")\n    elif guess < secret:\n        print(\"Too low!\")\nprint(\"Hongera! You got it!\")\n```\n\n**int( )** turns the typed text into a number so Python can compare it. **elif** means \"else if\".\n\n## ⭐⭐⭐ Expert\n\n6. Count the guesses with a **tries** variable and print it at the end.\n7. Make a Python list of Kiswahili words: **words = [\"maji\", \"rafiki\", \"shule\"]**. Print a random one with **random.choice(words)**, just like **item (pick random...) of [list]** in Scratch.\n\n## 🐞 Test and debug\n\n- **SyntaxError**: check for a missing colon **:** after **if**, **else**, **for** or **while**, or a missing quote mark or bracket.\n- **IndentationError**: the lines inside an if or loop must be pushed in by the same amount (4 spaces).\n- **NameError**: a spelling mistake, or using a variable before setting it. **Score** and **score** are different names in Python.\n- **TypeError** when printing a number with **+**: use a comma instead, like **print(\"Score:\", score)**.\n\n💾 **Save it!** Follow your instructor's steps to save, or copy your code into a text file called **my_first_python.py**.\n\n**You have finished when** your greeter and quiz programs run without errors, and you can point to the Scratch block that matches each Python line."
+        },
+        {
+          "title": "Play: Python bug hunt",
+          "type": "TEXT",
+          "content": "## 🐞 Challenge 1: Find three bugs\n\nThis program has **three** bugs. Find them on paper first, then type it in and test your fixes.\n\n```python\nscore = 0\nanswer = input(\"How many counties does Kenya have? \")\nif answer = \"47\"\nprint(\"Correct!\")\n    score = score + 1\n```\n\n## 🔄 Challenge 2: Translate it\n\nWith your partner, write the Python for this Scratch script. Then run it.\n\n```text\nwhen green flag clicked\n  set [count] to (10)\n  repeat (10)\n    say (count) for (1) seconds\n    change [count] by (-1)\n  end\n  say [Blast off!]\n```\n\nHint: in Python, **print(count)** shows the number.\n\n## ✅ Check your answer\n\n- **Challenge 1:** 1) **=** must be **==** in the if. 2) The if line needs a colon **:** at the end. 3) **print(\"Correct!\")** must be indented to sit inside the if, at the same level as **score = score + 1**.\n- **Challenge 2:** one good answer:\n\n```python\ncount = 10\nfor i in range(10):\n    print(count)\n    count = count - 1\nprint(\"Blast off!\")\n```"
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- What is easier in Scratch? What is easier in Python?\n- Python cares about capital letters and spaces. Why might a computer need such strict rules?\n\n## 🏠 Take it home\n\nShow a family member your Python greeter in a web browser (with their help). Explain one Python line and the Scratch block that matches it.\n\n## 👪 For parents\n\nToday your child took a first step from block coding to **text coding** with Python, a language used in schools, universities and industry around the world. Everything ran in a web browser, so there is nothing to install. The Raspberry Pi Foundation Code Editor is free; children under 13 need a parent's permission to create an account for saving work. Encourage them to keep practising Scratch too: the ideas are the same."
+        },
+        {
+          "title": "Badge quiz: Python Pioneer 🐍",
+          "type": "QUIZ",
+          "content": "Win the **Python Pioneer** badge 🐍! Answer all 8 questions. Get 60% or more right to win the badge and unlock the next session. You can try again if you need to.",
+          "quiz": {
+            "title": "Badge quiz: Python Pioneer 🐍",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "Which Python line matches say [Jambo!]?",
+                "options": [
+                  "say(\"Jambo!\")",
+                  "print(\"Jambo!\")",
+                  "Jambo!",
+                  "input(\"Jambo!\")"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which Python word is like ask [ ] and wait?",
+                "options": [
+                  "if",
+                  "print",
+                  "random",
+                  "input"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "How do you write change [score] by (1) in Python?",
+                "options": [
+                  "score = score + 1",
+                  "change score 1",
+                  "score == 1",
+                  "print(score + 1)"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "In Python, what does == mean?",
+                "options": [
+                  "Join text",
+                  "Repeat",
+                  "Is the same as",
+                  "Set a variable"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What must go at the end of an if line in Python?",
+                "options": [
+                  "A full stop .",
+                  "Nothing",
+                  "A colon :",
+                  "A comma ,"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "What does indentation (pushing lines in) do in Python?",
+                "options": [
+                  "Nothing, it is decoration",
+                  "Shows which lines are inside an if or a loop",
+                  "Deletes the line",
+                  "Makes the text bigger"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which Python line repeats 5 times, like repeat (5)?",
+                "options": [
+                  "loop 5",
+                  "for i in range(5):",
+                  "repeat(5)",
+                  "while 5:"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Is \"nairobi\" == \"Nairobi\" true in Python?",
+                "options": [
+                  "Yes",
+                  "Python cannot compare words",
+                  "No, Python cares about capital letters",
+                  "Only on Fridays"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "l3s10",
+      "title": "Session 3.10: Level 3 Showcase",
+      "description": "Plan, build, polish and present your own Level 3 game. Earn the Scratch Game Designer badge and your Level 3 certificate.",
+      "cbc": [
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.3 Visual Programming Features (variables, input and output, control structures)",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 4.0 Computer Programming, Sub-strand 4.1 Computer Programming Concepts",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.5 Online Safety Concepts",
+        "Grade 7 Computer Science (KICD design, 2022), Strand 2.0 Computer and Society, Sub-strand 2.6 Online Identity Safety",
+        "CBC core competencies: communication and collaboration, self-efficacy",
+        "CBC core competencies: creativity and imagination, critical thinking and problem solving"
+      ],
+      "badge": {
+        "key": "scratch-l3-s10",
+        "name": "Game Studio Presenter",
+        "emoji": "🎤",
+        "description": "Planned, built and presented a Level 3 showcase game."
+      },
+      "lessons": [
+        {
+          "title": "Warm-up: Pitch your game",
+          "type": "TEXT",
+          "content": "## 🎯 Today you will\n\n- Plan, build and polish a game of your own\n- Present it like a game studio\n- Earn the **Scratch Game Designer** badge and your Level 3 certificate\n\n## 🧩 Choose one\n\n| Project idea | Level 3 skills it shows |\n|---|---|\n| 🏔️ Platformer with 3 levels | Gravity, engine My Block, levels, coins from lists |\n| 🚀 Space game | Rotation, thrust, wrapping, clones, high score table |\n| 🦌 Runner game | Gravity, jumping, clones, speed that grows |\n| 🔎 Quiz or flashcard machine | Matching lists, index loops, practice list |\n| 🎨 Pattern art studio | My Blocks with inputs, Pen |\n| 🐍 Bonus: a Python version | Rewrite part of your game idea in Python |\n| 💡 Your own idea | Ask your instructor |\n\n## 📝 The 1-minute pitch\n\nGame studios pitch an idea before they build it. With your partner, prepare a short pitch:\n\n1. **Title:** what is your game called?\n2. **Player:** who or what do you control?\n3. **Goal:** how do you win?\n4. **Twist:** what makes it different from games we built in class?\n5. **Skills:** which **three or more** Level 3 skills will you use?\n\nPitch it to your instructor, then start building."
+        },
+        {
+          "title": "Learn: Plan, build, polish, present",
+          "type": "TEXT",
+          "content": "## 🗓️ Plan your time (about 70 minutes of building)\n\n| Time | Job |\n|---|---|\n| First 10 min | Player and main controls working |\n| Next 25 min | Goal, obstacles and the main Level 3 feature |\n| Next 20 min | Score, levels or high score table |\n| Next 10 min | Title screen, instructions, sounds |\n| Last 5 min | Playtest with another pair and fix one bug |\n\n> 💡 **Keep it small, make it great.** A short game that works well beats a big game that is broken. Add extra levels only when the first one is fun.\n\n## ✨ Polish checklist\n\n- Title screen with the game's name and instructions\n- Works from the green flag every time; all variables and lists start fresh (except the high score table)\n- Clear names for sprites, variables, lists, messages and My Blocks\n- Unused sprites, costumes and blocks deleted\n- Nickname only, no personal details anywhere\n\n## 🎤 Presenting like a game studio\n\n1. Say your **nicknames** and your game title.\n2. Play it for 30 seconds while your partner explains the goal.\n3. Show **one My Block or list** you are proud of and explain what it does.\n4. Tell us **one hard bug** and how you fixed it.\n5. Say what you would add in \"version 2\".\n6. Ask: \"Any questions?\"\n\n## 📊 Showcase rubric\n\nThe levels match the CBC report card words.\n\n| | Exceeds expectations | Meets expectations | Approaches expectations | Below expectations |\n|---|---|---|---|---|\n| **Idea** | Clear pitch with goal and an original twist | Clear goal and rules | Goal is unclear in parts | No plan yet |\n| **Code** | 4 or more Level 3 skills, well organised with My Blocks | 3 Level 3 skills working | 1 or 2 Level 3 skills | Only Level 1 or 2 blocks |\n| **Creativity** | Own art, sound, levels or mechanics that surprise us | Some own ideas | Mostly copied from class | Unfinished |\n| **Presentation** | Explains code and a bug fix clearly and answers questions | Shows the game and one script | Shows the game only | Did not present |\n\n## 🛡️ Sharing safely\n\nTo share on the Scratch website, **always ask a parent or guardian to help**. Check that the game, notes and credits have no real names, school, photos or phone numbers. If you remixed someone's project, say thank you in the notes. Be kind in comments, and report anything unkind to an adult.\n\n## ✅ Quick check\n\nYou remixed a friend's platformer. What should you write in the notes?\n\n- A) Nothing\n- B) Thank them and say what you changed\n- C) Their real name and school\n\n**Answer:** B. Giving credit is good manners, and nicknames keep everyone safe."
+        },
+        {
+          "title": "Build: My Level 3 Game",
+          "type": "TEXT",
+          "content": "Build your showcase game in pairs or alone, using your pitch from the warm-up.\n\n**BUILD 3.10: My Level 3 Game**\n\n- **Time:** about 70 minutes\n- **Work:** in pairs (swap driver and navigator every 10 minutes)\n- **You need:** a computer with Scratch (online at scratch.mit.edu or the Scratch app)\n- **Points:** ⭐ Core 6 points, ⭐⭐ Extra 2 points, ⭐⭐⭐ Expert 2 points (10 in all)\n\n## ⭐ Core: everyone\n\n1. Build the player and controls first. Test.\n2. Use at least **three Level 3 skills**: lists, My Blocks, gravity and jumping, a platformer engine, rotation and thrust, a high score table, or an extension.\n3. Add a goal and a way to lose or finish.\n4. Playtest with another pair. Write down and fix at least one bug.\n\n## ⭐⭐ Extra\n\n5. Add a title screen, instructions and an ending screen.\n6. Add a top 5 high score table or at least two levels.\n\n## ⭐⭐⭐ Expert\n\n7. Organise your code so every sprite's main script is short, with the details hidden in well-named My Blocks.\n8. Write a short Python program that matches one part of your game (for example its scoring rules or a quiz) and show it during your presentation.\n\n## 🐞 Final test\n\n- Click the green flag three times in a row. Does it start fresh every time?\n- Let someone play without help. Where did they get stuck?\n- Check the polish checklist on the Learn page.\n\n💾 **Save it!** Online: **File > Save now**. Scratch app: **File > Save to your computer**. Name it **My_Level_3_Game_YourNickname**.\n\n## 🎓 Your Level 3 certificate\n\nWhen you present and your instructor ticks the rubric, you earn the **Scratch Game Designer** badge 🚀 and your **Level 3 certificate**, completing all three levels of Scratch Programming at Digitika Academy. Your instructor will sign your printed certificate at the showcase.\n\n**What next?** Keep building! Try the free Python projects from the Raspberry Pi Foundation at home with a parent, and ask your instructor which Digitika Academy course is the right next step for you."
+        },
+        {
+          "title": "Play: Showcase warm-up challenges",
+          "type": "TEXT",
+          "content": "## 🎤 Challenge 1: Expert panel\n\nPractise your presentation for your partner and one other pair. They are the \"expert panel\". Each expert asks one question, for example:\n\n- \"Which My Block are you proudest of, and what are its inputs?\"\n- \"Where does your game use a list?\"\n- \"What number would you change to make it easier?\"\n\n## 🐞 Challenge 2: Level 3 mix-up\n\nEach line has one mistake. Find it.\n\n1. A list starts at **item (0)**.\n2. A platformer sets **on ground** to 1 when the player touches a wall.\n3. A space ship moves with **change x by (speed)** so it can only fly sideways.\n4. A Python program says **if score = 10:**.\n5. The high score list is deleted every time the green flag is clicked.\n\n## ✅ Check your answer\n\n- **Challenge 1:** strong answers point to real blocks in the project.\n- **Challenge 2:** 1) Scratch lists start at item 1. 2) Only landing while falling should set on ground. 3) Use **move (speed) steps** so it flies the way it points. 4) Comparing needs **==**. 5) Keep the high score list between games."
+        },
+        {
+          "title": "Talk about it and take it home",
+          "type": "TEXT",
+          "content": "## 💬 Talk about it\n\n- Which Level 3 idea do you think you will use most in the future: lists, My Blocks, physics or Python?\n- What would \"version 2\" of your showcase game have?\n\n## 🏠 Take it home\n\nShow your family your full badge board from all three levels. Teach one person at home how to make a simple Scratch project, and be a patient teacher!\n\n## 👪 For parents\n\nCongratulations! Your child has completed Level 3: Scratch Game Designer, the final level of Scratch Programming at Digitika Academy. They can now use lists, their own blocks (functions), game physics, extensions and have written their first Python code. These ideas go beyond the Visual Programming sub-strands in the Grade 7 Computer Science design. If your child shares projects on the Scratch website, please help them and check for personal details. Ask your instructor about suitable next steps in Python."
+        },
+        {
+          "title": "Badge quiz: Game Studio Presenter 🎤",
+          "type": "QUIZ",
+          "content": "Win the **Game Studio Presenter** badge 🎤! This quiz covers all of Level 3. Answer all 8 questions and get 60% or more right.",
+          "quiz": {
+            "title": "Badge quiz: Game Studio Presenter 🎤",
+            "passingScore": 60,
+            "questions": [
+              {
+                "prompt": "What is a list?",
+                "options": [
+                  "A row of numbered items stored in order",
+                  "A sprite costume",
+                  "A single number",
+                  "A sound"
+                ],
+                "correctIndex": 0
+              },
+              {
+                "prompt": "What is a My Block?",
+                "options": [
+                  "A clone",
+                  "A block from the Pen extension",
+                  "A backdrop",
+                  "A block you make yourself, with a name and optional inputs"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "In a gravity script, what makes the sprite fall faster and faster?",
+                "options": [
+                  "show",
+                  "set [y speed] to (0)",
+                  "change [y speed] by (-1) every frame",
+                  "turn right (5) degrees"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "How does a platformer engine stop the player walking through a wall?",
+                "options": [
+                  "It stops the game",
+                  "It moves, checks touching [Level]?, and undoes the move",
+                  "It hides the wall",
+                  "It plays a sound"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "Which block moves a spaceship the way it is pointing?",
+                "options": [
+                  "change x by (speed)",
+                  "set y to (0)",
+                  "go to [random position]",
+                  "move (speed) steps"
+                ],
+                "correctIndex": 3
+              },
+              {
+                "prompt": "Which Python line matches say [Hello]?",
+                "options": [
+                  "Hello()",
+                  "print(\"Hello\")",
+                  "input Hello",
+                  "say(\"Hello\")"
+                ],
+                "correctIndex": 1
+              },
+              {
+                "prompt": "In the top 5 high score table, which block adds a score in the right place?",
+                "options": [
+                  "delete all of [high scores]",
+                  "add (score) to [high scores]",
+                  "insert (score) at (i) of [high scores]",
+                  "show list [high scores]"
+                ],
+                "correctIndex": 2
+              },
+              {
+                "prompt": "Before sharing a game on the Scratch website, you should...",
+                "options": [
+                  "Add your phone number to the notes",
+                  "Share your password with friends",
+                  "Ask a parent to help and remove personal details",
+                  "Put your school name in the title"
+                ],
+                "correctIndex": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
