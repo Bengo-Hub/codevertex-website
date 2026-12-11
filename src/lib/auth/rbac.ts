@@ -587,6 +587,11 @@ export async function requirePermission(
       code
     )
   ) {
+    // Logged so a "no access" report can be traced from the pod logs: who, which role, what
+    // permission was missing and on which route. No token or personal data beyond the email.
+    console.warn(
+      `[rbac] 403 ${req.method} ${req.nextUrl.pathname} user=${session.email} role=${session.digitikaRoleCode ?? 'none'} needs=${code}`
+    );
     return {
       response:
         NextResponse.json(

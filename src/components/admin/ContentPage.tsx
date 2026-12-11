@@ -748,7 +748,10 @@ export function ContentPage() {
       if (res.ok) {
         const data: CourseOption[] = await res.json();
         setCourses(data);
-        if (data.length > 0) setSelectedCourseId(data[0].id);
+        // ?course=<id> (links from the dashboard) opens that course; otherwise the first one.
+        const wanted = new URLSearchParams(window.location.search).get('course');
+        const start = data.find((c) => c.id === wanted) ?? data[0];
+        if (start) setSelectedCourseId(start.id);
       }
     })();
   }, []);

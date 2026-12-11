@@ -22,6 +22,8 @@ export interface AdminNavItem {
   icon: typeof LayoutDashboard;
   exact?: boolean;
   permission: string;
+  /** Open to everyone who may use the admin panel; the page shows what their role allows. */
+  open?: boolean;
 }
 
 export interface AdminNavGroup {
@@ -62,7 +64,9 @@ function navItem(moduleKey: string): AdminNavItem {
   if (!mod || !ui) {
     throw new Error(`admin-nav: "${moduleKey}" is missing from DIGITIKA_MODULES or MODULE_UI`);
   }
-  return { label: mod.label, href: ui.href, icon: ui.icon, exact: ui.exact, permission: digitikaPerm(moduleKey, 'view') };
+  // The dashboard is role based (src/components/admin/RoleDashboard.tsx): every staff member has
+  // one, showing the sections their permissions allow, so its link and route are open to all.
+  return { label: mod.label, href: ui.href, icon: ui.icon, exact: ui.exact, permission: digitikaPerm(moduleKey, 'view'), open: moduleKey === 'dashboard' };
 }
 
 // Sidebar grouping — adapted from library-ui's collapsible NavGroup sections
@@ -105,9 +109,20 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
 // requiredPermissionForPath's longest-prefix-match guard in components/admin/AdminShell.tsx.
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = ADMIN_NAV_GROUPS.flatMap((g) => g.items);
 
+/**
+ * Where a signed-in user's admin area starts: the role-based dashboard, which every staff member
+ * may open. Null for someone with no admin access. /admin used to need dashboard.view, so an
+ * instructor was sent to Access Denied straight after sign-in (Dec 2026).
+ */
+export function adminHomeFor(user: UserProfile | null | undefined): string | null {
+  if (!user || !canAccessAdminPanel(user)) return null;
+  return '/admin';
+}
+
 /** Longest-prefix match — returns the permission code guarding a given admin pathname. */
 export function requiredPermissionForPath(pathname: string): string | null {
   const matches = ADMIN_NAV_ITEMS
+    .filter((item) => !item.open)
     .filter((item) => (item.exact ? pathname === item.href : pathname.startsWith(item.href)))
     .sort((a, b) => b.href.length - a.href.length);
   return matches[0]?.permission ?? null;

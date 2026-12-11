@@ -36,6 +36,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     if (pathname === '/admin/unauthorized') return;
 
     if (!canAccessAdminPanel(user) || !canAccessPath(user, pathname)) {
+      console.warn('[admin] no permission for', pathname, 'needs', requiredPermissionForPath(pathname));
       router.replace('/admin/unauthorized');
     }
   }, [ready, status, user, router, pathname]);

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useAuthStore } from '@/lib/store/auth-store';
-import { ADMIN_NAV_GROUPS, type AdminNavGroup, type AdminNavItem } from '@/lib/auth/admin-nav';
+import { ADMIN_NAV_GROUPS, canAccessAdminPanel, type AdminNavGroup, type AdminNavItem } from '@/lib/auth/admin-nav';
 import { hasBypassRole, hasDigitikaPermission } from '@/lib/digitika-rbac-catalog';
 
 function NavLink({ item, active }: { item: AdminNavItem; active: boolean }) {
@@ -83,7 +83,7 @@ export function AdminSidebar() {
   // RBAC: hide items the user has no permission for, then drop groups that become empty.
   const visibleGroups = ADMIN_NAV_GROUPS.map((group) => ({
     ...group,
-    items: group.items.filter((item) => bypass || hasDigitikaPermission(user?.permissions, item.permission)),
+    items: group.items.filter((item) => bypass || hasDigitikaPermission(user?.permissions, item.permission) || (item.open && canAccessAdminPanel(user))),
   })).filter((group) => group.items.length > 0);
 
   function isGroupInitiallyOpen(group: AdminNavGroup): boolean {

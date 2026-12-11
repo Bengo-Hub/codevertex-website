@@ -198,6 +198,20 @@ with roles kept apart from staff:
 | `parent` | guardian of a learner under 18 | same run, from the guardian on the student record | `/digitika/parent`, picks a child (see section 8) |
 | `digitika_admin`, `digitika_staff`, `digitika_instructor` | Digitika team | admin Users page only | `/admin`, by permission |
 
+Staff access (Dec 2026):
+
+- A `digitika_*` SSO role held in the codevertex tenant maps to the local Digitika role on every
+  sign-in (`resolveDigitikaSession`, `ssoDigitikaRoleCode`); the same role name in a customer
+  tenant grants nothing. A role set on the admin Users page also stays.
+- `/admin` is a role-based dashboard (`RoleDashboard`) open to every staff member. Its sections
+  follow the permissions, each backed by its own guarded API: Teaching (`classroom.view`,
+  `/api/admin/dashboard/teaching`: courses with learners, progress, unanswered Q&A, recent badges,
+  links into Classroom and Course Content) and Business (`dashboard.view`, `/api/admin/stats`).
+  It used to require `dashboard.view`, so instructors were sent to Access Denied straight after
+  sign-in. Every other admin page keeps its own permission.
+- Every refused API call is logged: `[rbac] 403 <method> <path> user=<email> role=<code>
+  needs=<permission>`, so a "no access" report can be traced from the pod logs.
+
 "Confirmed" means the first payment cleared (treasury subscriber), a free course, an admin
 marking the enrollment paid, or an admin recording a deposit. Abandoned checkouts never create
 accounts.

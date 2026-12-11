@@ -55,7 +55,8 @@ function useMonthlyTrend(series: Stats['monthlyTrend']) {
   );
 }
 
-export function AdminDashboard() {
+/** Business figures (dashboard.view). Embedded in the role-based dashboard, which owns the header. */
+export function AdminDashboard({ embedded = false }: { embedded?: boolean } = {}) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -91,7 +92,11 @@ export function AdminDashboard() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <AdminPageHeader title="Dashboard" description={now} />
+      {embedded ? (
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Business</h2>
+      ) : (
+        <AdminPageHeader title="Dashboard" description={now} />
+      )}
 
       {loading ? (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

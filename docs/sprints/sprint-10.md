@@ -51,6 +51,11 @@
 - [x] Certificate signature: Bill Robinson's signature sealed into the website secret
   (`DIGITIKA_CERT_SIGNATURE_PNG_B64`, devops-k8s 3aefb4723); it can still be replaced on Certificates.
 
+- [x] Instructors could not open the admin area: sign-in lands on /admin, which needed
+  dashboard.view, so Olek Joseph Omondi (Digitika Instructor) always saw Access Denied. /admin is now a
+  role-based dashboard open to all staff (Teaching for classroom.view, Business for dashboard.view),
+  Classroom and Course Content open a course from ?course=, and refused API calls are logged.
+
 ## Open items
 - [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on
   every restart. Worth adding (Loki or similar) so a missed payment can be traced after the fact.
