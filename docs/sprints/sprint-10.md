@@ -40,12 +40,14 @@
   issuer needs a paid organisation). Our pages give the same verify link, OB 3.0 JSON and LinkedIn
   button. Worth revisiting for ICDL and CCNA.
 
-- [x] Online payments stopped reaching enrollments (11 Dec 2026). Two faults: the treasury
+- [x] Online payments stopped reaching enrollments (11 Dec 2026). The treasury
   subscriber could not reattach to its NATS consumer ("consumer already exists" after the consumer
-  gained an inactive_threshold), and its idempotency claim was committed before the payment, so a
-  failed payment was acked as a duplicate and lost. Fixed (consumer reused as it stands; claim on the
-  treasury intent id inside the payment transaction), with an "Apply online payment" reconcile action
-  on Installments. Brendah Chebet's KES 12,000 (M-Pesa ULB025LSFG) applied through it.
+  gained an inactive_threshold), so events queued unprocessed. Fixed by reusing the consumer as it
+  stands; the backlog drained on deploy and Brendah Chebet's KES 12,000 (M-Pesa ULB025LSFG) was
+  applied. Also fixed a latent bug: the idempotency claim was committed before the payment, so a
+  failed payment would have been acked as a duplicate. It is now keyed on the treasury intent inside
+  the payment transaction. New "Apply online payment" action on Installments for any payment that
+  never arrives.
 - [x] Certificate signature: Bill Robinson's signature sealed into the website secret
   (`DIGITIKA_CERT_SIGNATURE_PNG_B64`, devops-k8s 3aefb4723); it can still be replaced on Certificates.
 

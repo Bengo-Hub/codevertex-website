@@ -62,13 +62,14 @@ envelope's `id` is the reliable dedup key; see
 **Idempotency since Dec 2026:** the claim is keyed on the treasury intent id
 (`treasury-intent:<id>`) and written inside the same transaction as the payment
 (`applyEnrollmentPayment`, option `claim`). It used to be committed first, on its own, so a payment
-that then failed was acked as a "duplicate" on redelivery and lost (Brendah Chebet's KES 12,000,
-11 Dec 2026). Claims written before the change are keyed on the event id and still count as seen.
+that then failed would have been acked as a "duplicate" on redelivery and lost. Claims written before the change are keyed on the event id and still count as seen.
 
 **Attaching to the consumer:** `ensureDurableConsumer` (`src/lib/nats-consumer.ts`) reuses the
 durable consumer as it stands and creates it only when it is missing. Calling `consumers.add()` on
 every start failed with "consumer already exists" once the stored consumer gained a server-side
-`inactive_threshold`, and the subscriber retried every 10 seconds without ever consuming. If the
+`inactive_threshold`, and the subscriber retried every 10 seconds without ever consuming (11 Dec 2026:
+Brendah Chebet's KES 12,000 stayed pending until the fixed subscriber reattached and drained the
+backlog of 1,337 events). If the
 pod logs repeat "[treasury-subscriber] connect failed", payments are not being applied.
 
 **A payment that never arrived:** Installments, "Apply online payment" (`POST

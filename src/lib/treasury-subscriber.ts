@@ -133,9 +133,8 @@ async function updateEnrollmentPayment(
   // (the treasury intent, shared with the admin reconcile action), never on enrollment state,
   // which would swallow a genuine later installment. The claim is written in the same
   // transaction as the payment (applyEnrollmentPayment). It used to be committed first, on its
-  // own: when the payment then failed, the redelivery found the claim and was acked as a
-  // "duplicate", losing the payment (Brendah Chebet, 11 Dec 2026). Older claims were keyed on
-  // the event id, which still counts as seen.
+  // own, so a payment that then failed would be found on redelivery and acked as a "duplicate",
+  // losing it. Older claims were keyed on the event id, which still counts as seen.
   const claim = {
     key: treasuryIntentKey(intentId ?? eventId),
     source: 'treasury-nats',
