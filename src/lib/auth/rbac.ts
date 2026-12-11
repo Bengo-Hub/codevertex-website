@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { ADMIN_BYPASS_ROLES } from '@/lib/digitika-rbac-catalog';
+import { ADMIN_BYPASS_ROLES, ssoDigitikaRoleCode } from '@/lib/digitika-rbac-catalog';
 import {
   extractProfileName,
   extractProfileAvatar,
@@ -439,14 +439,15 @@ export async function resolveDigitikaSession(
             },
           });
 
+        // An SSO role named after a Digitika role (digitika_admin, digitika_staff,
+        // digitika_instructor or any custom digitika_* role) grants that local role, but
+        // only when held in the codevertex platform tenant: roles are tenant-scoped, so a
+        // customer tenant's own "digitika_admin" must never open this panel. Only the
+        // instructor role was missing before, which left instructors with no permissions.
         const ssoCandidateCode =
-          globalRoles.find(
-            (role) =>
-              role ===
-                'digitika_admin' ||
-              role ===
-                'digitika_staff'
-          ) ?? null;
+          tenantSlug === PLATFORM_TENANT_SLUG
+            ? ssoDigitikaRoleCode(globalRoles)
+            : null;
 
         let digitikaRoleCode =
           siteUser.digitikaRoleCode;

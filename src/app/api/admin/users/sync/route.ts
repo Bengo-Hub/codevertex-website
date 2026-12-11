@@ -97,7 +97,11 @@ export async function POST(req: NextRequest) {
 
       const roles = rolesFor(u, platformTenantId);
       const existing = await prisma.siteUser.findUnique({ where: { id: u.id } });
-      const mappedRole = !existing?.digitikaRoleCode ? mapGlobalRolesToDigitika(roles) : undefined;
+      let mappedRole = !existing?.digitikaRoleCode ? mapGlobalRolesToDigitika(roles) : undefined;
+      // A custom digitika_* SSO role may not exist locally yet; never assign an unknown code.
+      if (mappedRole && !(await prisma.digitikaRole.findUnique({ where: { code: mappedRole }, select: { code: true } }))) {
+        mappedRole = undefined;
+      }
       const fullName = extractProfileName(u.profile);
       const avatarUrl = extractProfileAvatar(u.profile);
 

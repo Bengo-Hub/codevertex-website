@@ -144,6 +144,20 @@ export function hasDigitikaPermission(permissions: string[] | undefined, code: s
   return permissions.includes('*') || permissions.includes(code);
 }
 
+// Strongest first, so a user holding several digitika_* SSO roles gets the widest one.
+const SSO_ROLE_PRIORITY = ['digitika_admin', 'digitika_staff', 'digitika_instructor'];
+
+/**
+ * The Digitika role an SSO role list names directly (a role whose code starts with
+ * "digitika_"). Seeded roles win in priority order; otherwise the first custom
+ * digitika_* role. The caller checks the role exists locally and that it was held in
+ * the codevertex tenant.
+ */
+export function ssoDigitikaRoleCode(roles: string[]): string | null {
+  for (const code of SSO_ROLE_PRIORITY) if (roles.includes(code)) return code;
+  return roles.find((r) => r.startsWith('digitika_')) ?? null;
+}
+
 /**
  * Auto-maps a synced platform user's SSO global roles to a seeded Digitika role,
  * "where applicable" — used only to pre-fill a NEW user's panel access on sync
@@ -151,6 +165,8 @@ export function hasDigitikaPermission(permissions: string[] | undefined, code: s
  * bare `member`/`viewer` doesn't imply Digitika program staff, so it maps to null.
  */
 export function mapGlobalRolesToDigitika(roles: string[]): string | null {
+  const direct = ssoDigitikaRoleCode(roles);
+  if (direct) return direct;
   if (roles.some((r) => ADMIN_BYPASS_ROLES.has(r))) return 'digitika_admin';
   if (roles.includes('staff') || roles.includes('manager')) return 'digitika_staff';
   return null;
