@@ -41,7 +41,7 @@
   button. Worth revisiting for ICDL and CCNA.
 
 ## Open items
-- [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility. Once it shows APPROVED, drop its
+- [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility (submitted 11 Dec 2026, pending). Once it shows APPROVED, drop its
   entry in notifications-api `superseded.go`.
 - [ ] Certificate signatory: set `DIGITIKA_CERT_SIGNATORY_NAME` (and the title if not Director) in
   the website deploy config. Until then the certificate shows the title alone.
