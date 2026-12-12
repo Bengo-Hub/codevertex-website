@@ -12,6 +12,8 @@ const bodySchema = z.object({
   reference: z.string().trim().min(3).max(80),
   // Day the money arrived (YYYY-MM-DD); defaults to today. Never in the future.
   paidAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  // Who paid ("Received from" on the receipt). Blank means the guardian, else the learner.
+  payerName: z.string().trim().max(120).optional(),
 });
 
 /**
@@ -46,6 +48,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       method,
       reference,
       paidAt,
+      payerName: parsed.data.payerName,
       requestId: req.headers.get('x-request-id') ?? crypto.randomUUID(),
     });
     return NextResponse.json({

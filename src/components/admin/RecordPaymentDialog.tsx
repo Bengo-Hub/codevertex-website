@@ -5,17 +5,13 @@ import { X, Landmark, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 import { formatCurrency } from '@/lib/utils';
-
-const METHODS = [
-  { value: 'bank_transfer', label: 'Bank deposit or transfer' },
-  { value: 'mpesa', label: 'M-Pesa (paid to the till directly)' },
-  { value: 'cash', label: 'Cash' },
-  { value: 'cheque', label: 'Cheque' },
-] as const;
+import { MANUAL_PAYMENT_METHOD_OPTIONS, type ManualPaymentMethod } from '@/lib/manual-payment-methods';
 
 export interface RecordPaymentTarget {
   enrollmentId: string;
   studentName: string;
+  /** The parent or guardian on record, the default "Received from" for a child. */
+  guardianName?: string | null;
   courseName: string;
   currency: string;
   /** Prefill: the installment being settled. */
@@ -28,8 +24,10 @@ export interface RecordPaymentTarget {
  */
 export function RecordPaymentDialog({ target, onClose, onRecorded }: { target: RecordPaymentTarget; onClose: () => void; onRecorded: () => void }) {
   const [amount, setAmount] = useState(String(target.suggestedAmount));
-  const [method, setMethod] = useState<(typeof METHODS)[number]['value']>('bank_transfer');
+  const [method, setMethod] = useState<ManualPaymentMethod>('mpesa');
   const [reference, setReference] = useState('');
+  // Blank lets the server pick the guardian on record, else the learner (defaultPayerName).
+  const [payerName, setPayerName] = useState(target.guardianName?.trim() ?? '');
   const [paidAt, setPaidAt] = useState(new Date().toISOString().split('T')[0]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -47,7 +45,7 @@ export function RecordPaymentDialog({ target, onClose, onRecorded }: { target: R
       const res = await authedFetch(`/api/admin/enrollments/${target.enrollmentId}/payments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: value, method, reference: reference.trim(), paidAt }),
+        body: JSON.stringify({ amount: value, method, reference: reference.trim(), paidAt, payerName: payerName.trim() || undefined }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -96,8 +94,15 @@ export function RecordPaymentDialog({ target, onClose, onRecorded }: { target: R
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">Paid by</span>
             <select value={method} onChange={(e) => setMethod(e.target.value as typeof method)} className={inputCls}>
-              {METHODS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+              {MANUAL_PAYMENT_METHOD_OPTIONS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
             </select>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-medium text-muted-foreground">Received from</span>
+            <input value={payerName} onChange={(e) => setPayerName(e.target.value)} placeholder="Name of the person who paid" className={inputCls} />
+            <span className="mt-1 block text-[11px] text-muted-foreground">
+              Shown on the treasury receipt. Leave blank for the parent or guardian on record, or {target.studentName} if there is none.
+            </span>
           </label>
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">Bank slip or transaction reference</span>

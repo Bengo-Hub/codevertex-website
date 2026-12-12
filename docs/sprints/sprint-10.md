@@ -63,11 +63,18 @@
 - [x] Levelled courses are grouped as series (ICDL 1 to 5, Scratch 1 to 3). Level 1 sells one level
   or all levels in one checkout at the bundle price; each level stays its own enrollment, and a
   level opens only when the certificate for the one before is issued (or an admin opens it).
+- [x] Olek Joseph Omondi is instructor on all three Scratch levels (12 Dec).
+- [x] Staff enrollment takes a discount code through the same box and server check as checkout.
+  Installment splits round to the nearest 1,000. The enrollment's first payment shows what was
+  actually paid, and receipts name the payer (the guardian for a child). The Scratch Level 2
+  enrollment from 12 Dec was corrected in place (first payment, method M-Pesa, family discount
+  linked), and its receipt plus the 11 Dec ICDL receipt now carry the payer's name (13 Dec).
+- [x] Enrollment learners and guardians are added to MarketFlow contacts when new.
 
 ## Open items
-- [ ] Assign Olek Joseph Omondi as instructor on all three Scratch levels (approved; done from the
-  Instructors tab or the API once a fresh platform token is available). Until then the scoped
-  course list shows him no courses.
+- [ ] MarketFlow bulk-import keeps an existing contact as it is. Filling in a missing name or
+  phone on an existing contact needs a change in marketflow-api (`upsertOne`), which I have not
+  approved yet.
 - [ ] Set a whole-series discount on Scratch Level 1 and ICDL Level 1 if I want the bundle to cost
   less than the levels bought one by one (it is 0% now).
 - [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on

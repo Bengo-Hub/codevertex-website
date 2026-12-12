@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { X, CheckCircle2, CreditCard, BadgePercent, Loader2, SlidersHorizontal } from 'lucide-react';
+import { X, CheckCircle2, CreditCard, SlidersHorizontal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import { type CourseCategory, TREASURY_PAY_URL } from '@/config/courses';
@@ -11,6 +11,7 @@ import { type DbCourse, type InstallmentPlan } from '@/types/course';
 import type { SeriesSummary } from '@/lib/course-series';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
+import { DiscountCodeField, useDiscountCode } from './DiscountCodeField';
 import { COUNTRY_CODES, isValidLocalPhone, toInternationalPhone } from '@/lib/phone-countries';
 import { ageOn, ageProblem, getAgeRange, guardianProblem, isUnder18 } from '@/lib/learner-rules';
 import { TreasuryPaymentModal } from '@bengo-hub/shared-ui-lib/payments';
@@ -69,15 +70,9 @@ export function EnrollmentModal({ course, category, cohortId, series, onClose }:
   } | null>(null);
   const [payOpen, setPayOpen] = useState(false);
 
-  // Discount code state
-  const [discountInput, setDiscountInput] = useState('');
-  const [discountValidating, setDiscountValidating] = useState(false);
-  const [discount, setDiscount] = useState<{
-    ruleId: string; code: string; name: string;
-    discountPct?: number; discountAmount?: number;
-    discountedTotal: number; remaining: number | null;
-  } | null>(null);
-  const [discountError, setDiscountError] = useState('');
+  // Discount code: the same box and check as the staff enrollment form.
+  const discountState = useDiscountCode(course.id);
+  const discount = discountState.discount;
 
   const plans: InstallmentPlan[] = (course.installmentsEnabled && course.installmentPlans.length > 0)
     ? course.installmentPlans
@@ -89,7 +84,6 @@ export function EnrollmentModal({ course, category, cohortId, series, onClose }:
   const bundle = wholeSeries && series ? series : null;
   const baseTotal = bundle ? bundle.bundleTotal : course.price;
   const discountedTotal = bundle ? baseTotal : discount?.discountedTotal ?? baseTotal;
-  const discountSaving = baseTotal - discountedTotal;
   const limits = policy && discountedTotal > 0 ? customLimits(policy, discountedTotal) : null;
   const customAvailable = !!limits && limits.counts.length > 0;
   const isCustom = selectedPlanIdx === CUSTOM_IDX && customAvailable;
@@ -108,38 +102,6 @@ export function EnrollmentModal({ course, category, cohortId, series, onClose }:
   const firstPayment = schedule[0]?.amount ?? 0;
   const isInstallment = schedule.length > 1;
   const canPay = discountedTotal === 0 || (schedule.length > 0 && !(customResult && !customResult.ok));
-
-  async function applyDiscount() {
-    if (!discountInput.trim()) return;
-    setDiscountValidating(true);
-    setDiscountError('');
-    setDiscount(null);
-    try {
-      const res = await fetch('/api/discounts/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: discountInput.trim(), courseId: course.id, amount: baseTotal }),
-      });
-      const data = await res.json();
-      if (!data.valid) {
-        setDiscountError(data.error ?? 'Invalid code');
-        return;
-      }
-      setDiscount({
-        ruleId: data.ruleId,
-        code: data.code,
-        name: data.name,
-        discountPct: data.discountPct,
-        discountAmount: data.discountAmount,
-        discountedTotal: data.discountedAmount ?? baseTotal,
-        remaining: data.remaining,
-      });
-    } catch {
-      setDiscountError('Could not validate code. Please try again.');
-    } finally {
-      setDiscountValidating(false);
-    }
-  }
 
   const { register, handleSubmit, formState: { errors }, getValues, watch, setValue } = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -194,12 +156,7 @@ export function EnrollmentModal({ course, category, cohortId, series, onClose }:
           currency: course.currency,
           ...(bundle
             ? { bundle: true }
-            : {
-                discountRuleId: discount?.ruleId,
-                discountCode: discount?.code,
-                discountPct: discount?.discountPct,
-                discountAmount: discountSaving > 0 ? discountSaving : undefined,
-              }),
+            : { discountCode: discount?.code }),
           paymentPlan: isCustom ? CUSTOM_PLAN_KEY : planKey(selectedPlan.label),
           customPlan: isCustom ? { deposit: Math.round(Number(customDeposit) || 0), count: customCountValue } : undefined,
           ...(isMinor
@@ -586,44 +543,7 @@ export function EnrollmentModal({ course, category, cohortId, series, onClose }:
                 </div>
 
                 {/* Discount Code (single level only: the series bundle has its own price) */}
-                <div className={bundle ? 'hidden' : 'space-y-2'}>
-                  <label className="text-xs font-semibold text-muted-foreground block">Have a promo code?</label>
-                  {discount ? (
-                    <div className="flex items-center gap-3 rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3 py-2.5">
-                      <BadgePercent className="h-4 w-4 text-emerald-600 shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">{discount.code}: {discount.name}</p>
-                        <p className="text-[10px] text-emerald-600">
-                          {discount.discountPct != null ? `${discount.discountPct}% off` : `${course.currency} ${discountSaving.toLocaleString()} off`}
-                          {' · '}You save <strong>{formatCurrency(discountSaving, course.currency)}</strong>
-                          {discount.remaining != null && ` · ${discount.remaining} use${discount.remaining !== 1 ? 's' : ''} left`}
-                        </p>
-                      </div>
-                      <button type="button" onClick={() => { setDiscount(null); setDiscountInput(''); }} className="text-xs text-muted-foreground hover:text-foreground transition-colors">Remove</button>
-                    </div>
-                  ) : (
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={discountInput}
-                        onChange={(e) => { setDiscountInput(e.target.value.toUpperCase()); setDiscountError(''); }}
-                        onKeyDown={(e) => e.key === 'Enter' && applyDiscount()}
-                        placeholder="e.g. EARLY10"
-                        aria-label="Promo code"
-                        className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:ring-1 focus:ring-primary"
-                      />
-                      <button
-                        type="button"
-                        onClick={applyDiscount}
-                        disabled={discountValidating || !discountInput.trim()}
-                        className="px-3 py-2 rounded-lg bg-muted border border-border text-xs font-bold hover:bg-accent transition-colors disabled:opacity-50 flex items-center gap-1.5"
-                      >
-                        {discountValidating ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Apply'}
-                      </button>
-                    </div>
-                  )}
-                  {discountError && <p className="text-xs text-destructive">{discountError}</p>}
-                </div>
+                {!bundle && <DiscountCodeField state={discountState} currency={course.currency} />}
 
                 {canPay && (
                   <div className="rounded-lg bg-emerald-500/8 border border-emerald-500/20 p-3 text-xs text-emerald-700 dark:text-emerald-400">

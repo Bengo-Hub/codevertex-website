@@ -1,61 +1,38 @@
-// POST /api/discounts/validate — validates a discount code for a given course
-// Returns discount info so the enrollment form can show the reduced price.
+// POST /api/discounts/validate: previews a discount code on a course, for the public
+// enrollment form and the staff enrollment form. The same check runs again when the
+// enrollment is saved (src/lib/discount-codes.ts), with the price read from the course row.
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { resolveDiscount } from '@/lib/discount-codes';
 
 const schema = z.object({
-  code: z.string().min(1),
-  courseId: z.string().optional(),
-  amount: z.number().int().optional(), // original full price for computing discounted price
+  code: z.string().trim().min(1),
+  courseId: z.string().min(1),
+  // Ignored: older clients sent the price; it now comes from the course.
+  amount: z.number().int().optional(),
 });
 
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { code, courseId, amount } = schema.parse(body);
+  const parsed = schema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ valid: false, error: 'Enter a code and pick a course' });
+  const { code, courseId } = parsed.data;
 
-  const rule = await prisma.discountRule.findUnique({
-    where: { code: code.toUpperCase() },
-    include: { _count: { select: { enrollments: true } } },
-  });
+  const course = await prisma.course.findUnique({ where: { id: courseId }, select: { price: true } });
+  if (!course) return NextResponse.json({ valid: false, error: 'Course not found' });
 
-  if (!rule || !rule.active) {
-    return NextResponse.json({ valid: false, error: 'Invalid or expired discount code' }, { status: 200 });
-  }
-
-  const now = new Date();
-  if (rule.validFrom && now < rule.validFrom) {
-    return NextResponse.json({ valid: false, error: 'Discount code is not yet active' });
-  }
-  if (rule.validUntil && now > rule.validUntil) {
-    return NextResponse.json({ valid: false, error: 'Discount code has expired' });
-  }
-  if (rule.courseId && courseId && rule.courseId !== courseId) {
-    return NextResponse.json({ valid: false, error: 'Discount code does not apply to this course' });
-  }
-  if (rule.maxUses != null && rule._count.enrollments >= rule.maxUses) {
-    return NextResponse.json({ valid: false, error: 'Discount code has reached its usage limit' });
-  }
-
-  const remaining = rule.maxUses != null ? Math.max(0, rule.maxUses - rule._count.enrollments) : null;
-  const discountedAmount =
-    amount != null
-      ? rule.discountPct != null
-        ? Math.round(amount * (1 - rule.discountPct / 100))
-        : rule.discountAmount != null
-        ? Math.max(0, amount - rule.discountAmount)
-        : amount
-      : null;
-
+  const result = await resolveDiscount({ code, courseId, price: course.price });
+  if (!result.ok) return NextResponse.json({ valid: false, error: result.error });
+  const d = result.discount;
   return NextResponse.json({
     valid: true,
-    ruleId: rule.id.toString(),
-    code: rule.code,
-    name: rule.name,
-    discountPct: rule.discountPct,
-    discountAmount: rule.discountAmount,
-    discountedAmount,
-    remaining,
-    remainingSlots: remaining,
+    ruleId: d.ruleId.toString(),
+    code: d.code,
+    name: d.name,
+    discountPct: d.discountPct,
+    discountAmount: d.discountAmount,
+    discountedAmount: d.total,
+    remaining: d.remaining,
+    remainingSlots: d.remaining,
   });
 }

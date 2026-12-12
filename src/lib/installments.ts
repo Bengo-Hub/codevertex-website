@@ -86,6 +86,16 @@ export function splitEvenly(amount: number, n: number): number[] {
 }
 
 /**
+ * Rounds one installment to an amount people actually pay: the nearest 1,000 from 1,000 up,
+ * otherwise the nearest 100. A plan's last payment is never rounded; it takes the remainder.
+ * A KES 5,000 total on a 62.5% / 37.5% plan is 3,000 + 2,000, not 3,125 + 1,875.
+ */
+export function roundInstallment(amount: number): number {
+  if (amount >= 1000) return Math.round(amount / 1000) * 1000;
+  return Math.round(amount / ROUND_TO) * ROUND_TO || Math.round(amount);
+}
+
+/**
  * Scales a preset plan to a new total (a discount, or an admin's custom price) so the payments
  * still add up to the total exactly. Rounding each payment on its own used to leave the
  * schedule a few shillings off the total; the last payment now absorbs the difference.
@@ -94,10 +104,17 @@ export function scalePresetPlan(plan: InstallmentPlan, total: number, today = ne
   const dueDates = computeDueDates(plan);
   const base = plan.totalAmount || plan.payments.reduce((s, p) => s + p.amount, 0);
   const ratio = base > 0 ? total / base : 0;
+  const left = plan.payments.length;
   let allocated = 0;
   return plan.payments.map((p, i) => {
-    const isLast = i === plan.payments.length - 1;
-    const amount = isLast ? total - allocated : Math.round(p.amount * ratio);
+    const isLast = i === left - 1;
+    const raw = p.amount * ratio;
+    // Round to an amount people pay; fall back to the exact share if rounding would leave
+    // nothing for the payments still to come.
+    const nice = roundInstallment(raw);
+    const amount = isLast
+      ? total - allocated
+      : allocated + nice < total ? nice : Math.round(raw);
     allocated += amount;
     return {
       installmentNo: i + 1,

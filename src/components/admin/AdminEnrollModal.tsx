@@ -16,14 +16,9 @@ import {
 } from '@/lib/learner-rules';
 import { COUNTRY_CODES, isValidLocalPhone, toInternationalPhone } from '@/lib/phone-countries';
 import type { InstallmentPlan } from '@/types/course';
+import { DiscountCodeField, useDiscountCode } from '@/components/digitika/DiscountCodeField';
+import { MANUAL_PAYMENT_METHOD_OPTIONS, type ManualPaymentMethod } from '@/lib/manual-payment-methods';
 
-// How an already-collected payment was made; booked in treasury with its reference.
-const PAID_METHODS = [
-  { value: 'bank_transfer', label: 'Bank deposit or transfer' },
-  { value: 'mpesa', label: 'M-Pesa (paid to the till directly)' },
-  { value: 'cash', label: 'Cash' },
-  { value: 'cheque', label: 'Cheque' },
-] as const;
 
 const EXPERIENCE_LEVELS = ['Complete Beginner', 'Some Basic Knowledge', 'Intermediate', 'Advanced, looking to specialise'];
 const HEARD_FROM = ['Social Media', 'WhatsApp', 'Referral', 'Google Search', 'Partner Institution', 'Other'];
@@ -101,10 +96,15 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
   const [customDeposit, setCustomDeposit] = useState<number | ''>('');
   const [customCount, setCustomCount] = useState(2);
   const [markAsPaid, setMarkAsPaid] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<(typeof PAID_METHODS)[number]['value']>('bank_transfer');
+  const [paymentMethod, setPaymentMethod] = useState<ManualPaymentMethod>('mpesa');
   const [paymentReference, setPaymentReference] = useState('');
   // What was actually collected; empty means the first installment (or the total on an upfront plan).
   const [paidAmount, setPaidAmount] = useState<number | ''>('');
+  // Who handed over the money ("Received from" on the receipt); blank means the guardian, else the learner.
+  const [payerName, setPayerName] = useState('');
+  // The same discount code box and check as public checkout.
+  const discountState = useDiscountCode(courseId || undefined);
+  const discount = discountState.discount;
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -145,6 +145,8 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
   const learnerDob = selectedStudent ? (selectedStudent.dob?.slice(0, 10) ?? dob) : dob;
   const learnerEmail = selectedStudent?.email ?? email;
   const learnerAge = ageOn(learnerDob);
+  // The server's default payer when "Received from" is left blank (defaultPayerName).
+  const defaultPayer = guardianName.trim() || selectedStudent?.fullName || fullName.trim();
   const isMinor = learnerAge !== null && learnerAge < 18;
   const ageRange = getAgeRange(selectedCourse?.audience);
   // Ask for a date of birth whenever it is unknown, so age rules and guardians can be applied.
@@ -192,7 +194,17 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
     setPaidAmount('');
     setCohortId('');
     setCohorts([]);
+    discountState.clear();
+    // discountState is a fresh object each render; only a course change should reset it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCourse]);
+
+  // A code sets the total to the discounted price; removing it puts the course price back.
+  useEffect(() => {
+    if (!selectedCourse) return;
+    setTotalAmount(discount ? discount.discountedTotal : selectedCourse.price);
+    setPaidAmount('');
+  }, [discount, selectedCourse]);
 
   // Load cohorts for the selected course.
   useEffect(() => {
@@ -319,7 +331,10 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
           paymentPlan,
           customPlan: paymentPlan === CUSTOM_PLAN_KEY ? { deposit: Number(customDeposit) || 0, count: customCount } : undefined,
           markAsPaid,
-          ...(needsReference ? { paymentMethod, paymentReference: paymentReference.trim(), paidAmount: collected } : {}),
+          ...(discount ? { discountCode: discount.code } : {}),
+          ...(needsReference
+            ? { paymentMethod, paymentReference: paymentReference.trim(), paidAmount: collected, payerName: payerName.trim() || undefined }
+            : {}),
         }),
       });
       const result = await res.json().catch(() => ({}));
@@ -568,8 +583,10 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
                     min={0}
                     value={totalAmount}
                     onChange={(e) => setTotalAmount(e.target.value === '' ? '' : Number(e.target.value))}
+                    readOnly={!!discount}
                     className={inputCls}
                   />
+                  {discount && <p className="mt-1 text-xs text-muted-foreground">Set by the discount code. Remove the code to change it.</p>}
                   {totalAmount === 0 && <p className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">Free enrollment, no payment needed.</p>}
                 </div>
                 <div>
@@ -592,6 +609,10 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
                   </select>
                 </div>
               </div>
+
+              {selectedCourse && selectedCourse.price > 0 && (
+                <DiscountCodeField state={discountState} currency={selectedCourse.currency} label="Discount code (optional)" />
+              )}
 
               {paymentPlan === CUSTOM_PLAN_KEY && limits && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -659,12 +680,22 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
                   <label className="block">
                     <span className={labelCls}>Paid by</span>
                     <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as typeof paymentMethod)} className={inputCls}>
-                      {PAID_METHODS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+                      {MANUAL_PAYMENT_METHOD_OPTIONS.map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
                     </select>
                   </label>
                   <label className="block">
                     <span className={labelCls}>Bank slip or reference</span>
                     <input value={paymentReference} onChange={(e) => setPaymentReference(e.target.value)} placeholder="e.g. FT26287XK9" className={inputCls} required />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className={labelCls}>Received from</span>
+                    <input
+                      value={payerName}
+                      onChange={(e) => setPayerName(e.target.value)}
+                      placeholder={defaultPayer || 'Name of the person who paid'}
+                      className={inputCls}
+                    />
+                    <span className="mt-1 block text-xs text-muted-foreground">Shown on the receipt. Leave blank for {defaultPayer || 'the learner'}.</span>
                   </label>
                 </div>
               )}

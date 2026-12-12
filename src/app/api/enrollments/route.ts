@@ -6,11 +6,13 @@ import { publishEnrollmentConfirmed } from '@/lib/events';
 import { checkSpam } from '@/lib/spam-guard';
 import { upsertStudentUser, hasActiveEnrollment } from '@/lib/enrollment-helpers';
 import { ageProblem, guardianProblem, isUnder18 } from '@/lib/learner-rules';
+import { syncEnrollmentContacts } from '@/lib/crm-contacts';
 import { coursePolicy, resolveSchedule, scheduleSummary } from '@/lib/installments';
 import { provisionEnrollmentAccounts } from '@/lib/portal-accounts';
 import type { InstallmentPlan } from '@/types/course';
 import { isContinuous } from '@/lib/course-mode';
 import { bundleQuote, seriesFor } from '@/lib/course-series';
+import { discountColumns, resolveDiscount, type AppliedDiscount } from '@/lib/discount-codes';
 
 const TREASURY_API_URL =
   process.env.TREASURY_API_URL ?? 'https://booksapi.codevertexafrica.com';
@@ -28,6 +30,9 @@ async function createTreasuryIntent(opts: {
   currency: string;
   description: string;
   customerEmail: string;
+  /** The payer ("Received from" on the receipt): the guardian for a minor, else the learner. */
+  customerName: string;
+  customerPhone?: string;
   returnUrl: string;
   requestId?: string;
 }): Promise<{ initiateUrl: string; intentId: string | null } | null> {
@@ -52,6 +57,8 @@ async function createTreasuryIntent(opts: {
           currency: opts.currency,
           description: opts.description,
           customer_email: opts.customerEmail,
+          customer_name: opts.customerName,
+          customer_phone: opts.customerPhone,
           source_service: 'codevertex-website',
           return_url: opts.returnUrl,
         }),
@@ -85,9 +92,8 @@ const schema = z.object({
   // within the course's InstallmentPolicy.
   customPlan: z.object({ deposit: z.number().int(), count: z.number().int() }).optional(),
   discountRuleId: z.string().optional(),
+  // The server re-checks the code and prices it from the course row (resolveDiscount).
   discountCode: z.string().optional(),
-  discountPct: z.number().int().optional(),
-  discountAmount: z.number().int().optional(),
   // Parent or guardian, required when the learner is under 18.
   guardianName: z.string().trim().max(120).optional(),
   guardianEmail: z.string().trim().email().optional().or(z.literal('')),
@@ -95,9 +101,6 @@ const schema = z.object({
   // Whole series: enrol in every level of the series courseId opens (it must be Level 1) at
   // the bundle price. One payment or plan; each level becomes its own enrollment.
   bundle: z.boolean().optional(),
-  // Older clients still send these; the server builds the schedule itself and ignores them.
-  firstPaymentAmount: z.number().optional(),
-  installments: z.array(z.unknown()).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -213,43 +216,22 @@ export async function POST(req: NextRequest) {
 
     let canonicalTotal = bundle ? bundle.total : course.price;
 
-    if (data.discountRuleId || data.discountCode) {
-      const rule = data.discountRuleId
-        ? await prisma.discountRule.findUnique({
-            where: { id: BigInt(data.discountRuleId) },
-            include: { _count: { select: { enrollments: true } } },
-          })
-        : await prisma.discountRule.findUnique({
-            where: { code: (data.discountCode ?? '').toUpperCase() },
-            include: { _count: { select: { enrollments: true } } },
-          });
-
-      if (!rule || !rule.active) {
-        return NextResponse.json({ error: 'Invalid or expired discount code' }, { status: 400 });
-      }
-      const now = new Date();
-      if (rule.validFrom && now < rule.validFrom) {
-        return NextResponse.json({ error: 'Discount code is not yet active' }, { status: 400 });
-      }
-      if (rule.validUntil && now > rule.validUntil) {
-        return NextResponse.json({ error: 'Discount code has expired' }, { status: 400 });
-      }
-      if (rule.courseId && rule.courseId !== data.courseId) {
-        return NextResponse.json({ error: 'Discount code does not apply to this course' }, { status: 400 });
-      }
-      if (rule.maxUses != null && rule._count.enrollments >= rule.maxUses) {
-        return NextResponse.json({ error: 'Discount code has reached its usage limit' }, { status: 409 });
-      }
-
-      canonicalTotal =
-        rule.discountPct != null
-          ? Math.round(course.price * (1 - rule.discountPct / 100))
-          : rule.discountAmount != null
-          ? Math.max(0, course.price - rule.discountAmount)
-          : course.price;
+    // Discount: checked and priced on the server (src/lib/discount-codes.ts); the columns
+    // recorded on the enrollment come from the rule, never from the request.
+    let discount: AppliedDiscount | null = null;
+    if (!bundle && (data.discountRuleId || data.discountCode)) {
+      const result = await resolveDiscount({
+        code: data.discountCode,
+        ruleId: data.discountRuleId,
+        courseId: data.courseId,
+        price: course.price,
+      });
+      if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
+      discount = result.discount;
+      canonicalTotal = discount.total;
     }
 
-      if (data.totalAmount !== canonicalTotal) {
+    if (data.totalAmount !== canonicalTotal) {
       return NextResponse.json(
         { error: 'Price mismatch — please refresh and try again.' },
         { status: 400 }
@@ -318,10 +300,7 @@ export async function POST(req: NextRequest) {
         installmentNo: 1,
         studentUserId: studentUser.id,
         cohortId: cohortId ? BigInt(cohortId) : null,
-        discountRuleId: data.discountRuleId ? BigInt(data.discountRuleId) : null,
-        discountCode: data.discountCode ?? null,
-        discountPct: data.discountPct ?? null,
-        discountAmount: data.discountAmount ?? null,
+        ...discountColumns(discount),
       },
     });
 
@@ -385,6 +364,17 @@ export async function POST(req: NextRequest) {
 
     // 5. Pre-create the treasury payment intent so Paystack's success redirect lands on our
     //    /digitika/success page. Free courses skip it: nothing to pay.
+    // The learner and the paying guardian become MarketFlow contacts when new (best effort).
+    void syncEnrollmentContacts({
+      studentId: studentUser.id,
+      fullName: data.fullName,
+      email: data.email,
+      phone: data.phone,
+      courseName: bundle ? bundle.name : course.name,
+      guardian: guardianEmail ? { name: data.guardianName, email: guardianEmail, phone: data.guardianPhone } : null,
+      channel: 'public_checkout',
+    });
+
     const successUrl = `${SITE_URL}/digitika/success`;
     const purchaseName = bundle ? `${bundle.name}, all ${bundle.levels.length} levels` : course.name;
     const intentDescription = payments.length > 1
@@ -399,6 +389,8 @@ export async function POST(req: NextRequest) {
           currency: course.currency,
           description: `Digitika: ${intentDescription}`,
           customerEmail: data.email,
+          customerName: data.guardianName?.trim() || data.fullName,
+          customerPhone: (data.guardianName?.trim() && data.guardianPhone) || data.phone,
           returnUrl: successUrl,
           requestId,
         });

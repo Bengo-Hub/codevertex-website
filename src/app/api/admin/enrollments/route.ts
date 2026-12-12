@@ -12,6 +12,8 @@ import { getCourseCategory } from '@/lib/course-categories';
 import { coursePolicy, resolveSchedule, scheduleSummary } from '@/lib/installments';
 import { provisionEnrollmentAccounts } from '@/lib/portal-accounts';
 import { MANUAL_PAYMENT_METHODS, ManualPaymentError, recordManualPayment } from '@/lib/enrollment-payments';
+import { discountColumns, resolveDiscount, type AppliedDiscount } from '@/lib/discount-codes';
+import { syncEnrollmentContacts } from '@/lib/crm-contacts';
 import type { InstallmentPlan } from '@/types/course';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://codevertexafrica.com';
@@ -94,6 +96,8 @@ const createSchema = z.object({
   cohortId: z.string().optional(),
   // Defaults to the course's list price if omitted.
   totalAmount: z.number().int().min(0).optional(),
+  // A discount code or voucher, checked like public checkout (src/lib/discount-codes.ts).
+  discountCode: z.string().trim().max(60).optional(),
   paymentPlan: z.string().default('upfront'),
   // For paymentPlan "custom": the deposit and number of payments, within the course rules.
   customPlan: z.object({ deposit: z.number().int(), count: z.number().int() }).optional(),
@@ -104,6 +108,8 @@ const createSchema = z.object({
   paidAmount: z.number().int().min(1).optional(),
   paymentMethod: z.enum(MANUAL_PAYMENT_METHODS).optional(),
   paymentReference: z.string().trim().min(3).max(80).optional(),
+  // Who handed over the money; blank means the guardian, else the learner.
+  payerName: z.string().trim().max(120).optional(),
   notes: z.string().optional(),
 }).refine((d) => !d.markAsPaid || (d.paymentMethod && d.paymentReference), {
   message: 'Choose how it was paid and enter the bank slip or transaction reference.',
@@ -198,7 +204,21 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const totalAmount = data.totalAmount ?? course.price;
+    // A code prices the course the same way public checkout does. A typed price may only
+    // repeat the discounted total, so a voucher and a hand-set price never stack.
+    let discount: AppliedDiscount | null = null;
+    if (data.discountCode) {
+      const result = await resolveDiscount({ code: data.discountCode, courseId: course.id, price: course.price });
+      if (!result.ok) return NextResponse.json({ error: result.error }, { status: result.status });
+      discount = result.discount;
+      if (data.totalAmount != null && data.totalAmount !== discount.total) {
+        return NextResponse.json(
+          { error: `With code ${discount.code} the total is ${course.currency} ${discount.total.toLocaleString()}. Clear the custom total or the code.` },
+          { status: 400 }
+        );
+      }
+    }
+    const totalAmount = discount ? discount.total : data.totalAmount ?? course.price;
     const isFree = totalAmount === 0;
     // Paid enrollments are confirmed by the payment itself (recordManualPayment below), never
     // typed in: only a free enrollment starts out succeeded.
@@ -228,12 +248,12 @@ export async function POST(req: NextRequest) {
         installmentNo: 1,
         studentUserId: studentUser.id,
         cohortId: data.cohortId ? BigInt(data.cohortId) : null,
+        ...discountColumns(discount),
       },
     });
 
-        const enrollmentId = enrollment.id.toString();
+    const enrollmentId = enrollment.id.toString();
 
- 
     // Installment rows for a pending plan, built from the course's own plans and custom-plan
     // rules by the same builder as public checkout (src/lib/installments.ts).
     // Built whether or not a payment was already collected: the collected money is applied to
@@ -291,6 +311,7 @@ export async function POST(req: NextRequest) {
           amount: collected,
           method: data.paymentMethod!,
           reference: data.paymentReference!,
+          payerName: data.payerName,
           requestId: crypto.randomUUID(),
           skipReceipt: true, // the enrollment confirmation below already tells the student
         });
@@ -300,6 +321,22 @@ export async function POST(req: NextRequest) {
         if (err instanceof ManualPaymentError) return NextResponse.json({ error: err.message }, { status: err.status });
         throw err;
       }
+      // The payment reshapes the schedule (2,000 paid of a 3,000 first installment moves the
+      // rest to the next one), so the confirmation states the schedule as it now stands.
+      const rows = await prisma.installmentSchedule.findMany({
+        where: { enrollmentId: enrollment.id },
+        orderBy: { installmentNo: 'asc' },
+      });
+      amount = collected;
+      installmentsSummary = scheduleSummary(
+        rows.map((r) => ({
+          installmentNo: r.installmentNo,
+          amount: r.amount,
+          dueDate: r.dueDate,
+          label: r.status === 'paid' ? 'Paid' : `Payment ${r.installmentNo}`,
+        })),
+        course.currency
+      );
     }
 
     const invoiceRef = `DGT-${enrollmentId}-DGT-${studentUser.id}`;
@@ -319,6 +356,17 @@ export async function POST(req: NextRequest) {
       portalLink,
       installmentsSummary,
     }).catch(() => {});
+
+    // Same CRM sync as public checkout: learner and guardian become MarketFlow contacts when new.
+    void syncEnrollmentContacts({
+      studentId: studentUser.id,
+      fullName: studentUser.fullName,
+      email: studentUser.email,
+      phone: studentUser.phone,
+      courseName: course.name,
+      guardian: guardian ?? null,
+      channel: 'staff_enrollment',
+    });
 
     return NextResponse.json({
       success: true,

@@ -149,7 +149,15 @@ export async function applyEnrollmentPayment(
 
     await tx.enrollment.update({
       where: { id: enrollmentId },
-      data: { paymentStatus: 'succeeded', paymentRef: opts.paymentRef ?? enrollment.paymentRef, notifiedAt: new Date() },
+      data: {
+        paymentStatus: 'succeeded',
+        paymentRef: opts.paymentRef ?? enrollment.paymentRef,
+        notifiedAt: new Date(),
+        // `amount` is the first payment: once it is made, it is what was actually paid,
+        // not what the schedule asked for (Clara Jessica paid 2,000 of a 3,125 first
+        // installment and the dashboard still showed 3,125).
+        ...(installmentNo === 1 ? { amount } : {}),
+      },
     });
     // A whole-series bundle is paid through its first level; the other levels follow.
     if (enrollment.bundleId === enrollment.id) {
@@ -196,8 +204,8 @@ export async function publishPaymentReceipt(applied: AppliedPayment, paymentRef?
   });
 }
 
-export const MANUAL_PAYMENT_METHODS = ['bank_transfer', 'cash', 'cheque', 'mpesa'] as const;
-export type ManualPaymentMethod = (typeof MANUAL_PAYMENT_METHODS)[number];
+export { MANUAL_PAYMENT_METHODS, type ManualPaymentMethod } from '@/lib/manual-payment-methods';
+import type { ManualPaymentMethod } from '@/lib/manual-payment-methods';
 
 const TREASURY_API_URL = process.env.TREASURY_API_URL ?? 'https://booksapi.codevertexafrica.com';
 const SERVICE_KEY = process.env.INTERNAL_SERVICE_KEY ?? '';
@@ -247,6 +255,12 @@ export async function bookManualPaymentInTreasury(p: {
   return { intentId: body.intent_id ?? '', booked: body.booked !== false };
 }
 
+/** The name a receipt shows as "Received from": the payer typed by staff, else the guardian
+ *  (a parent pays for a child), else the learner. */
+export function defaultPayerName(typed: string | null | undefined, guardian: string | null | undefined, learner: string): string {
+  return typed?.trim() || guardian?.trim() || learner;
+}
+
 export class ManualPaymentError extends Error {
   constructor(message: string, readonly status: 400 | 404 | 409 | 502) {
     super(message);
@@ -268,10 +282,16 @@ export async function recordManualPayment(p: {
   requestId: string;
   /** Skip the receipt email, e.g. when the enrollment confirmation was just sent. */
   skipReceipt?: boolean;
+  /** Who handed over the money, shown as "Received from" on the treasury receipt. Defaults to
+   *  the guardian on record, else the learner. */
+  payerName?: string;
 }): Promise<AppliedPayment & { treasuryIntentId: string }> {
   const enrollment = await prisma.enrollment.findUnique({
     where: { id: p.enrollmentId },
-    include: { installments: { orderBy: { installmentNo: 'asc' } } },
+    include: {
+      installments: { orderBy: { installmentNo: 'asc' } },
+      studentUser: { select: { guardianName: true } },
+    },
   });
   if (!enrollment) throw new ManualPaymentError('Not found', 404);
   if (!enrollment.studentUserId) throw new ManualPaymentError('This enrollment has no student record.', 400);
@@ -292,7 +312,7 @@ export async function recordManualPayment(p: {
       currency: enrollment.currency,
       method: p.method,
       reference: p.reference,
-      payerName: enrollment.fullName,
+      payerName: defaultPayerName(p.payerName, enrollment.studentUser?.guardianName, enrollment.fullName),
       requestId: p.requestId,
     });
   } catch (err) {

@@ -49,6 +49,14 @@ test('the final date limit tightens the spacing', () => {
   assert.equal(r.payments[3].dueDate.toISOString().slice(0, 10), '2026-12-12');
 });
 
+test('scaled preset plans round to amounts people pay', () => {
+  // Clara Jessica, Scratch Level 2 at KES 5,000 after her discount (Dec 2026).
+  const l2 = { label: '2 Installments', totalAmount: 8000, payments: [{ amount: 5000, label: 'At enrollment' }, { amount: 3000, label: 'Week 3', dueWeeks: 2 }] };
+  assert.deepEqual(scalePresetPlan(l2 as never, 5000, today).map((p) => p.amount), [3000, 2000]);
+  assert.deepEqual(scalePresetPlan(l2 as never, 8000, today).map((p) => p.amount), [5000, 3000]);
+  assert.deepEqual(scalePresetPlan(l2 as never, 800, today).map((p) => p.amount), [500, 300]);
+});
+
 test('discounted preset plans add up to the discounted total exactly', () => {
   const rows = scalePresetPlan(threeWay, 27001, today);
   assert.equal(rows.reduce((s, p) => s + p.amount, 0), 27001);

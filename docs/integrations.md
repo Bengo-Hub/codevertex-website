@@ -115,6 +115,28 @@ treasury-first path and needs the method and a reference.
 The old student-callable `POST /api/enrollments/{id}/sync` is gone: it marked installments paid
 without treasury knowing.
 
+### Payer, discount codes and CRM contacts (Dec 2026)
+
+- **Who paid.** Every treasury receipt shows "Received from". A manual payment takes `payerName`
+  from the Record payment dialog or the enrollment form; blank means the guardian on record, else
+  the learner (`defaultPayerName`). Online checkout sends `customer_name` and `customer_phone` on
+  the intent (the guardian for a child, else the learner). Treasury's receipt reads
+  `customer_name`, then `payer_name`, so older manual intents show the payer too.
+- **Discount codes.** Public checkout and the staff enrollment form share one code box
+  (`src/components/digitika/DiscountCodeField.tsx`) and one server check
+  (`src/lib/discount-codes.ts resolveDiscount`). The price always comes from the course row, never
+  from the browser, and the enrollment stores the rule, code and shillings taken off. A code's use
+  count is the enrollments linked to it.
+- **Installment amounts.** A scaled plan rounds each payment but the last to the nearest 1,000
+  (the nearest 100 below 1,000), and the last takes the remainder, so KES 5,000 on a two-payment
+  plan is 3,000 then 2,000.
+- **Methods.** One list of manual methods (`src/lib/manual-payment-methods.ts`) feeds both forms
+  and the server routes.
+- **CRM.** Each enrollment adds the learner and the paying guardian to MarketFlow contacts when
+  they are new (`src/lib/crm-contacts.ts`, `POST /internal/contacts/bulk-import`). MarketFlow
+  matches on email or phone, so an existing contact is kept as it is. A child's placeholder
+  email is never sent. A failed sync is logged and never blocks the enrollment.
+
 ## 2. Vera Chatbot (marketflow-ai widget)
 
 **Superseded architecture note:** this section previously described a direct Anthropic API call
