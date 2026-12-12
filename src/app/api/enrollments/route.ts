@@ -10,6 +10,7 @@ import { coursePolicy, resolveSchedule, scheduleSummary } from '@/lib/installmen
 import { provisionEnrollmentAccounts } from '@/lib/portal-accounts';
 import type { InstallmentPlan } from '@/types/course';
 import { isContinuous } from '@/lib/course-mode';
+import { bundleQuote, seriesFor } from '@/lib/course-series';
 
 const TREASURY_API_URL =
   process.env.TREASURY_API_URL ?? 'https://booksapi.codevertexafrica.com';
@@ -91,6 +92,9 @@ const schema = z.object({
   guardianName: z.string().trim().max(120).optional(),
   guardianEmail: z.string().trim().email().optional().or(z.literal('')),
   guardianPhone: z.string().trim().max(32).optional(),
+  // Whole series: enrol in every level of the series courseId opens (it must be Level 1) at
+  // the bundle price. One payment or plan; each level becomes its own enrollment.
+  bundle: z.boolean().optional(),
   // Older clients still send these; the server builds the schedule itself and ignores them.
   firstPaymentAmount: z.number().optional(),
   installments: z.array(z.unknown()).optional(),
@@ -175,7 +179,39 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    let canonicalTotal = course.price;
+    // Whole-series bundle: every active level of the series, priced as one.
+    let bundle: { name: string; levels: { id: string; name: string }[]; total: number } | null = null;
+    if (data.bundle) {
+      const active = await prisma.course.findMany({
+        where: { isActive: true },
+        select: { id: true, name: true, price: true, metadata: true },
+      });
+      const series = seriesFor(data.courseId, active);
+      if (!series) {
+        return NextResponse.json({ error: 'This course is not part of a levelled series' }, { status: 400 });
+      }
+      if (series.levels[0].id !== data.courseId) {
+        return NextResponse.json({ error: `The whole series starts at ${series.levels[0].name}` }, { status: 400 });
+      }
+      if (data.discountRuleId || data.discountCode) {
+        return NextResponse.json({ error: 'A discount code cannot be combined with the series bundle price' }, { status: 400 });
+      }
+      for (const level of series.levels) {
+        if (await hasActiveEnrollment(data.email, level.id)) {
+          return NextResponse.json(
+            { error: `You are already enrolled in ${level.name}. Enrol in the remaining levels one at a time.` },
+            { status: 409 }
+          );
+        }
+      }
+      bundle = {
+        name: series.name,
+        levels: series.levels.map((l) => ({ id: l.id, name: l.name })),
+        total: bundleQuote(series.levels, series.bundleDiscountPct).total,
+      };
+    }
+
+    let canonicalTotal = bundle ? bundle.total : course.price;
 
     if (data.discountRuleId || data.discountCode) {
       const rule = data.discountRuleId
@@ -291,6 +327,36 @@ export async function POST(req: NextRequest) {
 
     const enrollmentId = enrollment.id.toString();
 
+    // Bundle: this enrollment carries the payment; every later level gets its own enrollment
+    // that follows this one's payment status (see applyEnrollmentPayment). Later levels stay
+    // closed in the classroom until the previous level's certificate is issued.
+    if (bundle) {
+      await prisma.$transaction([
+        prisma.enrollment.update({ where: { id: enrollment.id }, data: { bundleId: enrollment.id } }),
+        prisma.enrollment.createMany({
+          data: bundle.levels.slice(1).map((level) => ({
+            courseId: level.id,
+            courseName: level.name,
+            category: data.category,
+            fullName: data.fullName,
+            email: data.email,
+            phone: data.phone,
+            dob: data.dob ? new Date(data.dob) : null,
+            experience: data.experience ?? null,
+            howHeard: data.howHeard ?? null,
+            amount: 0,
+            totalAmount: 0,
+            currency: course.currency,
+            paymentPlan: 'bundle',
+            paymentStatus: isFree ? 'succeeded' : 'pending',
+            installmentNo: 1,
+            studentUserId: studentUser.id,
+            bundleId: enrollment.id,
+          })),
+        }),
+      ]);
+    }
+
     // 3. Installment schedule rows (none for free courses: nothing owed)
     if (!isFree && payments.length > 0) {
       await prisma.installmentSchedule.createMany({
@@ -320,9 +386,10 @@ export async function POST(req: NextRequest) {
     // 5. Pre-create the treasury payment intent so Paystack's success redirect lands on our
     //    /digitika/success page. Free courses skip it: nothing to pay.
     const successUrl = `${SITE_URL}/digitika/success`;
+    const purchaseName = bundle ? `${bundle.name}, all ${bundle.levels.length} levels` : course.name;
     const intentDescription = payments.length > 1
-      ? `${course.name}, payment 1 of ${payments.length}`
-      : course.name;
+      ? `${purchaseName}, payment 1 of ${payments.length}`
+      : purchaseName;
 
     const treasuryIntent = isFree
       ? null
@@ -344,7 +411,7 @@ export async function POST(req: NextRequest) {
     publishEnrollmentConfirmed({
       ...noticePeople(studentUser),
       enrollmentId,
-      courseName: course.name,
+      courseName: purchaseName,
       courseCategory: data.category,
       paymentPlan: data.paymentPlan,
       totalAmount: canonicalTotal,

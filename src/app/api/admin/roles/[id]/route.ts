@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requireDigitikaAdmin } from '@/lib/auth/rbac';
+import { guardPermissionGrant, guardRole } from '@/lib/auth/escalation';
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const guard = await requireDigitikaAdmin(req);
@@ -25,6 +26,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (role.code === 'digitika_admin') {
       return NextResponse.json({ error: 'Digitika Admin always carries every permission and cannot be edited' }, { status: 403 });
     }
+    const denied =
+      (await guardRole(guard.session, role.code, 'change')) ?? guardPermissionGrant(guard.session, body.permissionCodes);
+    if (denied) return denied;
     const perms = await prisma.digitikaPermission.findMany({ where: { code: { in: body.permissionCodes } } });
     await prisma.digitikaRolePermission.deleteMany({ where: { roleId: id } });
     await prisma.digitikaRolePermission.createMany({
@@ -57,6 +61,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   if (role.isSystem) {
     return NextResponse.json({ error: 'System roles cannot be deleted' }, { status: 403 });
   }
+  const denied = await guardRole(guard.session, role.code, 'change');
+  if (denied) return denied;
   if (role._count.users > 0) {
     return NextResponse.json(
       { error: `${role._count.users} user(s) still have this role assigned — reassign them first` },

@@ -211,6 +211,38 @@ Staff access (Dec 2026):
   sign-in. Every other admin page keeps its own permission.
 - Every refused API call is logged: `[rbac] 403 <method> <path> user=<email> role=<code>
   needs=<permission>`, so a "no access" report can be traced from the pod logs.
+- Course scope (`src/lib/auth/course-scope.ts`): anyone holding `courses.manage` (Digitika Admin,
+  Digitika Staff) or the platform bypass works on every course. Anyone else, an instructor in
+  practice, works only on the courses they are assigned to (`course_instructors`) or created
+  (`courses.created_by`). This covers the course list and editor, modules, lessons, quizzes,
+  Q&A, announcements, grades, achievements, cohorts, certificates, enrollments, students and the
+  Teaching dashboard. A course outside the scope answers 403 and is logged with `not assigned`.
+- Admins assign instructors on the course editor's Instructors tab
+  (`PUT /api/admin/courses/{id}/instructors`, `courses.manage`).
+- An instructor can create a course. It starts hidden, unfeatured and without installments, the
+  creator is assigned to it, and a Digitika admin sets the price and publishes it. On an
+  instructor's save the server drops price, currency, publishing, featured, installments, sort
+  order, category and the series link (`stripManagerOnlyFields`).
+- No escalation (`src/lib/auth/escalation.ts`): a Digitika admin can assign a role, or put a
+  permission on a role, only when they hold every permission involved, and cannot change,
+  remove or edit someone or something wider than themselves, or change their own role. The
+  platform super admin is never limited.
+
+Course series (`src/lib/course-series.ts`, `src/lib/series-enrollment.ts`):
+
+- Levels of one programme share `Course.metadata.series {key, name, level, bundleDiscountPct}`,
+  set on the course editor's Pricing tab. ICDL Levels 1 to 5 and Scratch Levels 1 to 3 group by
+  default (`SERIES_DEFAULTS`) until metadata says otherwise; `series: null` takes a course out.
+- The catalog card and the course page name the series and the level; the page links every level.
+- Level 1's checkout offers "this level" or "all levels". All levels is one payment or one plan
+  at the bundle price: the sum of the level prices less the discount set on Level 1. Discount
+  codes apply to single levels only. The Level 1 enrollment carries the payment and the
+  schedule (`bundle_id` = its own id); every later level gets its own enrollment with amount 0,
+  plan `bundle` and the same `bundle_id`, and follows Level 1's payment status
+  (`applyEnrollmentPayment`, admin status changes through `syncBundleStatus`).
+- Level N opens in the classroom when the learner holds a live certificate for level N-1, or an
+  admin opens it (Classroom, Grades, "Open level now", `level_unlocks`, `enrollments.manage`).
+  Content, lesson completion and quiz attempts all check this; free previews stay open.
 
 "Confirmed" means the first payment cleared (treasury subscriber), a free course, an admin
 marking the enrollment paid, or an admin recording a deposit. Abandoned checkouts never create

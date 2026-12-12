@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requirePermission, requireDigitikaAdmin } from '@/lib/auth/rbac';
+import { guardPermissionGrant } from '@/lib/auth/escalation';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 export async function GET(req: NextRequest) {
@@ -52,6 +53,8 @@ export async function POST(req: NextRequest) {
   }
 
   const permissionCodes = Array.isArray(body.permissionCodes) ? body.permissionCodes : [];
+  const denied = guardPermissionGrant(guard.session, permissionCodes);
+  if (denied) return denied;
   const perms = permissionCodes.length
     ? await prisma.digitikaPermission.findMany({ where: { code: { in: permissionCodes } } })
     : [];

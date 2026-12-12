@@ -53,6 +53,11 @@ export function CourseCard({ course, category }: Props) {
           )}
         </div>
 
+        {course.series && (
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+            {course.series.name} · Level {course.series.level} of {course.series.levels}
+          </p>
+        )}
         <h3 className="font-bold text-foreground text-base leading-snug mb-2 group-hover:text-primary transition-colors">
           {course.name}
         </h3>

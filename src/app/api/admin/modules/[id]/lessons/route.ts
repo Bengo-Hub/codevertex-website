@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 const createSchema = z.object({
@@ -21,10 +21,10 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('content', 'manage'));
+  const { id: moduleId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('content', 'manage'), { moduleId });
   if ('response' in guard) return guard.response;
 
-  const { id: moduleId } = await params;
   const courseModule = await prisma.courseModule.findUnique({ where: { id: moduleId } });
   if (!courseModule) {
     return NextResponse.json({ error: 'Module not found' }, { status: 404 });

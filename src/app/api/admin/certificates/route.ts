@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { narrowCourseFilter, scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 export async function GET(req: NextRequest) {
@@ -12,9 +13,10 @@ export async function GET(req: NextRequest) {
   const courseId = url.searchParams.get('courseId') ?? undefined;
   const includeRevoked = url.searchParams.get('includeRevoked') === 'true';
 
+  const scope = await scopedCourseIds(guard.session);
   const certificates = await prisma.certificate.findMany({
     where: {
-      ...(courseId ? { courseId } : {}),
+      ...narrowCourseFilter(scope, courseId),
       ...(includeRevoked ? {} : { revoked: false }),
       ...(search
         ? {

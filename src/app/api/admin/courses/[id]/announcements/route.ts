@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('classroom', 'view'));
+  const { id: courseId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('classroom', 'view'), { courseId });
   if ('response' in guard) return guard.response;
 
-  const { id: courseId } = await params;
   const announcements = await prisma.courseAnnouncement.findMany({
     where: { courseId },
     orderBy: { createdAt: 'desc' },
@@ -28,10 +28,10 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('classroom', 'manage'));
+  const { id: courseId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('classroom', 'manage'), { courseId });
   if ('response' in guard) return guard.response;
 
-  const { id: courseId } = await params;
   const course = await prisma.course.findUnique({ where: { id: courseId } });
   if (!course) {
     return NextResponse.json({ error: 'Course not found' }, { status: 404 });

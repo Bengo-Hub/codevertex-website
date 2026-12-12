@@ -44,6 +44,8 @@ interface Module {
 
 interface ContentResponse {
   hasAccess: boolean;
+  /** Paid, but a series level waiting for the previous level's certificate. */
+  levelLock?: { locked: boolean; previous?: { id: string; name: string } } | null;
   badges?: { name: string; emoji: string | null; kind: string; verifyToken: string }[];
   modules: Module[];
   progressPct: number;
@@ -432,7 +434,17 @@ export function LearnClient({ courseId, courseName }: { courseId: string; course
             {!data.hasAccess && (
               <div className="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/20 p-3 text-xs text-amber-700 dark:text-amber-400 flex items-start gap-2">
                 <Lock className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                <span>Only free-preview lessons are unlocked. Complete payment to unlock the full course.</span>
+                {data.levelLock ? (
+                  <span>
+                    This level opens when you earn your certificate for{' '}
+                    <a href={`/digitika/${data.levelLock.previous?.id ?? ''}/learn`} className="font-semibold underline underline-offset-2">
+                      {data.levelLock.previous?.name ?? 'the previous level'}
+                    </a>
+                    . Free-preview lessons are open now.
+                  </span>
+                ) : (
+                  <span>Only free-preview lessons are unlocked. Complete payment to unlock the full course.</span>
+                )}
               </div>
             )}
 

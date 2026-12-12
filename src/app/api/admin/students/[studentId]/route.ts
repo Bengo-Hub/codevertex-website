@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { findStudentByEmail } from '@/lib/enrollment-helpers';
 import {
@@ -31,9 +32,15 @@ export async function GET(req: NextRequest, { params }: Ctx) {
     },
   });
   if (!student) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  // An instructor sees a learner only through the courses they teach.
+  const scope = await scopedCourseIds(guard.session);
+  const enrollments = scope ? student.enrollments.filter((e) => scope.includes(e.courseId)) : student.enrollments;
+  if (scope && enrollments.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  const scopedNames = new Set(enrollments.map((e) => e.courseName));
   return NextResponse.json({
     ...student,
-    enrollments: student.enrollments.map((e) => ({ ...e, id: e.id.toString() })),
+    enrollments: enrollments.map((e) => ({ ...e, id: e.id.toString() })),
+    certificates: scope ? student.certificates.filter((c) => scopedNames.has(c.courseName)) : student.certificates,
   });
 }
 

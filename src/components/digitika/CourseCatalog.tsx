@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { cached } from '@/lib/server-cache';
 import { getCourseCategories, categoryFrom, hiddenCategoryIds, type CourseCategory } from '@/lib/course-categories';
 import { isContinuous } from '@/lib/course-mode';
+import { groupSeries } from '@/lib/course-series';
 import { CourseCatalogClient, type CatalogCourse } from './CourseCatalogClient';
 
 async function fetchCourses(): Promise<CatalogCourse[]> {
@@ -19,10 +20,16 @@ async function fetchCourses(): Promise<CatalogCourse[]> {
         }),
       { ttlMs: 2 * 60_000 },
     );
+    // A series level's card names its umbrella series and its place in it.
+    const seriesList = groupSeries(courses);
+    const seriesById = new Map(
+      seriesList.flatMap((s) => s.levels.map((l, i) => [l.id, { name: s.name, level: i + 1, levels: s.levels.length }] as const))
+    );
     return courses.map(({ metadata, createdAt: _c, updatedAt: _u, ...c }) => ({
       ...(c as unknown as Omit<CatalogCourse, 'ageRange' | 'continuous'>),
       ageRange: (metadata as { ageRange?: string } | null)?.ageRange || undefined,
       continuous: isContinuous(metadata) || undefined,
+      series: seriesById.get(c.id),
     }));
   } catch {
     return [];

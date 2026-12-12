@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 const replySchema = z.object({ body: z.string().min(1).max(5000) });
@@ -13,10 +13,10 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('classroom', 'manage'));
+  const { id: threadId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('classroom', 'manage'), { threadId });
   if ('response' in guard) return guard.response;
 
-  const { id: threadId } = await params;
   const thread = await prisma.courseThread.findUnique({ where: { id: threadId } });
   if (!thread) {
     return NextResponse.json({ error: 'Thread not found' }, { status: 404 });

@@ -7,6 +7,7 @@ import { type DbCourse } from '@/types/course';
 import { prisma } from '@/lib/db';
 import { cached } from '@/lib/server-cache';
 import { CourseDetailClient } from '@/components/digitika/CourseDetailClient';
+import { summarizeSeries } from '@/lib/course-series';
 import { JsonLd, breadcrumbJsonLd, courseJsonLd } from '@/lib/json-ld';
 import { absoluteUrl, DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
 
@@ -38,6 +39,17 @@ const getCourse = cache(async (courseId: string): Promise<DbCourse | null> => {
   }
 });
 
+// Every active course's series fields, to place this course among its levels.
+const getSeriesIndex = () =>
+  cached(
+    'courses:series-index',
+    () => prisma.course.findMany({
+      where: { isActive: true },
+      select: { id: true, name: true, shortName: true, price: true, metadata: true },
+    }),
+    { ttlMs: 2 * 60_000 },
+  ).catch(() => []);
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { courseId } = await params;
   const dbCourse = await getCourse(courseId);
@@ -64,7 +76,8 @@ export default async function CourseDetailPage({ params }: Props) {
   const { courseId } = await params;
   const dbCourse = await getCourse(courseId);
   if (!dbCourse) notFound();
-  const category = await getCourseCategory(dbCourse.categoryId);
+  const [category, seriesIndex] = await Promise.all([getCourseCategory(dbCourse.categoryId), getSeriesIndex()]);
+  const series = summarizeSeries(dbCourse.id, seriesIndex);
 
   return (
     <>
@@ -84,7 +97,7 @@ export default async function CourseDetailPage({ params }: Props) {
           ]),
         ]}
       />
-      <CourseDetailClient course={dbCourse} category={category} />
+      <CourseDetailClient course={dbCourse} category={category} series={series} />
     </>
   );
 }

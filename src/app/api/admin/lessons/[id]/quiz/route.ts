@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 const questionSchema = z.object({
@@ -27,10 +27,10 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('content', 'manage'));
+  const { id: lessonId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('content', 'manage'), { lessonId });
   if ('response' in guard) return guard.response;
 
-  const { id: lessonId } = await params;
   const lesson = await prisma.lesson.findUnique({ where: { id: lessonId } });
   if (!lesson) {
     return NextResponse.json({ error: 'Lesson not found' }, { status: 404 });

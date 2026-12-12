@@ -7,6 +7,9 @@ import { authedFetch } from '@/lib/auth/authed-fetch';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { courseBadges, shouldNotify, type BadgeDef } from '@/lib/badge-rules';
+import { seriesOf } from '@/lib/course-series';
+import { useAuthStore } from '@/lib/store/auth-store';
+import { digitikaPerm, hasBypassRole, hasDigitikaPermission } from '@/lib/digitika-rbac-catalog';
 
 // One learner's record for one course, inside Classroom > Grades: badges, offline tests and
 // the certificate. Every action goes through /api/admin/students/[id]/achievements, so the
@@ -58,6 +61,11 @@ export function StudentAchievementsPanel({
   const [test, setTest] = useState({ title: '', kind: 'test', score: '', maxScore: '', assessedOn: today(), remarks: '' });
   const [doneOn, setDoneOn] = useState(today());
   const [completeNotify, setCompleteNotify] = useState(true);
+  const [seriesLevel, setSeriesLevel] = useState(0);
+  const user = useAuthStore((s) => s.user);
+  const canUnlock =
+    hasBypassRole(user?.roles, user?.is_platform_owner, user?.tenant_slug) ||
+    hasDigitikaPermission(user?.permissions, digitikaPerm('enrollments', 'manage'));
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -75,6 +83,7 @@ export function StudentAchievementsPanel({
       const course = await c.json();
       const parsed = courseBadges(course.metadata);
       setCfg(parsed);
+      setSeriesLevel(seriesOf(course)?.level ?? 0);
       setDefs([...parsed.definitions, ...(parsed.levelBadge ? [{ ...parsed.levelBadge, kind: 'level' as const }] : [])]);
     }
     setLoading(false);
@@ -256,6 +265,26 @@ export function StudentAchievementsPanel({
           </>
         )}
       </section>
+
+      {seriesLevel > 1 && canUnlock && (
+        <section className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-3">
+          <p className="text-sm flex-1 min-w-60">
+            Level {seriesLevel} of a series opens once the learner holds the previous level&apos;s certificate. Open it now if they have covered that level elsewhere.
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy !== null}
+            onClick={() => {
+              if (window.confirm('Open this level for the learner now, ahead of the previous level\'s certificate?')) {
+                act('unlock', { action: 'unlock-level' }, 'Level opened for this learner');
+              }
+            }}
+          >
+            {busy === 'unlock' ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Open level now'}
+          </Button>
+        </section>
+      )}
     </div>
   );
 }

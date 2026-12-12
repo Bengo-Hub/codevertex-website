@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 // GET /api/admin/courses/[id]/grades
@@ -12,10 +12,10 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('classroom', 'view'));
+  const { id: courseId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('classroom', 'view'), { courseId });
   if ('response' in guard) return guard.response;
 
-  const { id: courseId } = await params;
 
   const [modules, enrollments] = await Promise.all([
     prisma.courseModule.findMany({

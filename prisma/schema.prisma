@@ -223,6 +223,10 @@ model Enrollment {
   discountCode    String?   @map("discount_code")
   discountPct     Int?      @map("discount_pct")    // percentage applied (0-100)
   discountAmount  Int?      @map("discount_amount")  // absolute KES discount applied
+  // Whole-series bundle: the id of the enrollment that carries the payment (the first
+  // level). Set on every enrollment of the bundle, that one included. The other levels
+  // follow its payment status. See src/lib/course-series.ts and src/lib/series-enrollment.ts.
+  bundleId        BigInt?   @map("bundle_id")
   createdAt       DateTime  @default(now()) @map("created_at")
 
   cohort        Cohort?       @relation(fields: [cohortId], references: [id])
@@ -235,6 +239,7 @@ model Enrollment {
   @@index([studentUserId])
   @@index([discountRuleId])
   @@index([createdAt])
+  @@index([bundleId])
   @@map("enrollments")
 }
 
@@ -335,11 +340,15 @@ model Course {
   // src/types/course.ts. Keeps new page sections migration-free and admin-editable.
   metadata            Json     @default("{}")
   sortOrder           Int      @default(0) @map("sort_order")
+  // SiteUser id of the staff member who created the course in the admin panel (null for
+  // seeded courses). An instructor manages the courses they created or were assigned.
+  createdBy           String?  @map("created_by")
   createdAt           DateTime @default(now()) @map("created_at")
   updatedAt           DateTime @updatedAt @map("updated_at")
 
   @@index([categoryId])
   modules       CourseModule[]
+  instructors   CourseInstructor[]
   certificates  Certificate[]
   badges        BadgeAward[]
   assessments   LearnerAssessment[]
@@ -349,6 +358,35 @@ model Course {
   @@index([featured])
   @@index([isActive])
   @@map("courses")
+}
+
+// A staff member assigned to teach a course. Admin roles (anyone holding
+// digitika.courses.manage, or the platform bypass) see every course; anyone else in the
+// panel, an instructor in practice, sees only the courses they are assigned to or created.
+// See src/lib/auth/course-scope.ts.
+model CourseInstructor {
+  courseId   String   @map("course_id")
+  siteUserId String   @map("site_user_id")
+  assignedBy String?  @map("assigned_by")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, siteUserId])
+  @@index([siteUserId])
+  @@map("course_instructors")
+}
+
+// An admin's manual unlock of a series level for one learner, ahead of the previous
+// level's certificate. See src/lib/series-enrollment.ts.
+model LevelUnlock {
+  studentUserId String   @map("student_user_id")
+  courseId      String   @map("course_id")
+  unlockedBy    String   @map("unlocked_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@id([studentUserId, courseId])
+  @@map("level_unlocks")
 }
 
 // ---------------------------------------------------------------------------

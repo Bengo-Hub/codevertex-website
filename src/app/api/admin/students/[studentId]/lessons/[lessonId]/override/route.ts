@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { afterLessonCompleted } from '@/lib/badges';
 const bodySchema = z.object({ completed: z.boolean() });
@@ -13,9 +13,9 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ studentId: string; lessonId: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('classroom', 'manage'));
-  if ('response' in guard) return guard.response;
   const { studentId, lessonId } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('classroom', 'manage'), { lessonId });
+  if ('response' in guard) return guard.response;
 
   const lesson = await prisma.lesson.findUnique({
     where: { id: lessonId },

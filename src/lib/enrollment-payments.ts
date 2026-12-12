@@ -151,6 +151,13 @@ export async function applyEnrollmentPayment(
       where: { id: enrollmentId },
       data: { paymentStatus: 'succeeded', paymentRef: opts.paymentRef ?? enrollment.paymentRef, notifiedAt: new Date() },
     });
+    // A whole-series bundle is paid through its first level; the other levels follow.
+    if (enrollment.bundleId === enrollment.id) {
+      await tx.enrollment.updateMany({
+        where: { bundleId: enrollment.id, id: { not: enrollment.id } },
+        data: { paymentStatus: 'succeeded' },
+      });
+    }
 
     const after = await tx.installmentSchedule.findMany({ where: { enrollmentId }, orderBy: { installmentNo: 'asc' } });
     const summary = summarizeEnrollmentPayments({ ...enrollment, paymentStatus: 'succeeded' }, after);

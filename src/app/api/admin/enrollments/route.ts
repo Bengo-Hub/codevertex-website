@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { narrowCourseFilter, scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { upsertStudentUser, hasActiveEnrollment, findStudentByEmail } from '@/lib/enrollment-helpers';
 import { ageProblem, contactProblem, guardianProblem, isUnder18 } from '@/lib/learner-rules';
@@ -26,9 +27,11 @@ export async function GET(req: NextRequest) {
   const search = url.searchParams.get('search') ?? undefined;
   const courseId = url.searchParams.get('courseId') ?? undefined;
 
+  const scope = await scopedCourseIds(guard.session);
+
   const where = {
     ...(status ? { paymentStatus: status } : {}),
-    ...(courseId ? { courseId } : {}),
+    ...narrowCourseFilter(scope, courseId),
     ...(search
       ? {
           OR: [

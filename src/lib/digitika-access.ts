@@ -1,4 +1,7 @@
 import { prisma } from '@/lib/db';
+import { levelLockFor, type LevelLock } from '@/lib/series-enrollment';
+
+export type { LevelLock };
 
 const PAID_STATUSES = new Set(['succeeded', 'paid']);
 
@@ -26,6 +29,8 @@ export async function resolvePaidAccess(studentId: string, courseId: string) {
     orderBy: { createdAt: 'desc' },
   });
 
-  const hasAccess = Boolean(enrollment && PAID_STATUSES.has(enrollment.paymentStatus));
-  return { student, enrollment, hasAccess };
+  const paid = Boolean(enrollment && PAID_STATUSES.has(enrollment.paymentStatus));
+  // A paid series level still waits for the previous level's certificate.
+  const levelLock = paid ? await levelLockFor(sid, courseId) : { locked: false };
+  return { student, enrollment, hasAccess: paid && !levelLock.locked, paid, levelLock };
 }

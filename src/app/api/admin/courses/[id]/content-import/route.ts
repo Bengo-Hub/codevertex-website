@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ZodError } from 'zod';
-import { requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { invalidateCache } from '@/lib/server-cache';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { contentImportSchema, importCourseContent, ImportConflict } from '@/lib/course-content-import';
@@ -8,10 +8,10 @@ import { contentImportSchema, importCourseContent, ImportConflict } from '@/lib/
 // POST /api/admin/courses/[id]/content-import[?replace=true]
 // Loads a whole course outline (modules, lessons, quizzes, badges) in one transaction.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const guard = await requirePermission(req, digitikaPerm('content', 'manage'));
+  const { id } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('content', 'manage'), { courseId: id });
   if ('response' in guard) return guard.response;
 
-  const { id } = await params;
   const replace = req.nextUrl.searchParams.get('replace') === 'true';
   try {
     const doc = contentImportSchema.parse(await req.json());

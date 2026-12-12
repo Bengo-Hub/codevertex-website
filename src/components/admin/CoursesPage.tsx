@@ -13,6 +13,9 @@ import type { DbCourse, InstallmentPlan, WeeklyModule, Testimonial } from '@/typ
 import { DEFAULT_INSTALLMENT_POLICY, coursePolicy, customLimits, type InstallmentPolicy } from '@/lib/installments';
 import { durationLabel, enrollmentMode, showsAlumni, type EnrollmentMode } from '@/lib/course-mode';
 import { CourseCategoriesPanel, type AdminCategory } from './CourseCategoriesPanel';
+import { useAuthStore } from '@/lib/store/auth-store';
+import { seriesOf } from '@/lib/course-series';
+import { digitikaPerm, hasBypassRole, hasDigitikaPermission } from '@/lib/digitika-rbac-catalog';
 
 type InstallmentPayment = InstallmentPlan['payments'][number];
 
@@ -195,7 +198,96 @@ function InstallmentPlanEditor({
 // Every section of the public course page (/digitika/[courseId]) is edited here:
 // core fields map to Course columns, page-only sections to Course.metadata.
 
-type Tab = 'details' | 'page' | 'curriculum' | 'pricing';
+type Tab = 'details' | 'page' | 'curriculum' | 'pricing' | 'instructors';
+
+/**
+ * True for a course manager (Digitika Admin, Digitika Staff or the platform bypass). Anyone
+ * else, an instructor, edits only the teaching content of their own courses; the server
+ * enforces this too (src/lib/auth/course-scope.ts), so this only shapes the screen.
+ */
+function useCanManageCourses(): boolean {
+  const user = useAuthStore((s) => s.user);
+  return (
+    hasBypassRole(user?.roles, user?.is_platform_owner, user?.tenant_slug) ||
+    hasDigitikaPermission(user?.permissions, digitikaPerm('courses', 'manage'))
+  );
+}
+
+type StaffMember = { id: string; email: string; fullName: string | null; digitikaRoleCode: string | null };
+
+function InstructorsPanel({ courseId }: { courseId: string }) {
+  const [staff, setStaff] = useState<StaffMember[] | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    authedFetch(`/api/admin/courses/${encodeURIComponent(courseId)}/instructors`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d: { instructorIds: string[]; staff: StaffMember[] }) => {
+        if (!live) return;
+        setStaff(d.staff);
+        setSelected(new Set(d.instructorIds));
+      })
+      .catch(() => live && setStaff([]));
+    return () => { live = false; };
+  }, [courseId]);
+
+  async function save() {
+    setSaving(true);
+    const res = await authedFetch(`/api/admin/courses/${encodeURIComponent(courseId)}/instructors`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ siteUserIds: [...selected] }),
+    });
+    setSaving(false);
+    if (res.ok) toast.success('Instructors saved');
+    else toast.error((await res.json().catch(() => ({})))?.error ?? 'Could not save instructors');
+  }
+
+  if (!staff) return <div className="py-10 flex justify-center"><RefreshCw className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Instructors see and teach only the courses they are assigned to or created. Admins and staff see every course.
+      </p>
+      {staff.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No staff yet. Add people on the Users page first.</p>
+      ) : (
+        <ul className="divide-y divide-border rounded-lg border border-border">
+          {staff.map((s) => (
+            <li key={s.id}>
+              <label className="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-muted/40">
+                <input
+                  type="checkbox"
+                  checked={selected.has(s.id)}
+                  onChange={() => setSelected((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(s.id)) next.delete(s.id); else next.add(s.id);
+                    return next;
+                  })}
+                  className="rounded"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-foreground truncate">{s.fullName || s.email}</span>
+                  <span className="block text-xs text-muted-foreground truncate">{s.email}</span>
+                </span>
+                <span className="text-xs text-muted-foreground">{(s.digitikaRoleCode ?? '').replace('digitika_', '')}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button
+        onClick={save}
+        disabled={saving}
+        className="py-2 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 disabled:opacity-50"
+      >
+        {saving ? 'Saving…' : 'Save instructors'}
+      </button>
+    </div>
+  );
+}
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'details', label: 'Details' },
@@ -439,6 +531,7 @@ export function CourseEditor({
   const categoryOptions = categories.some((c) => c.id === course.categoryId) || !course.categoryId
     ? categories
     : [...categories, { ...placeholderCategory(course.categoryId), sortOrder: 0, isActive: false, courseCount: 0 }];
+  const initialSeries = course.id ? seriesOf(course) : null;
   const [form, setForm] = useState({
     id: course.id,
     slug: course.slug,
@@ -474,9 +567,18 @@ export function CourseEditor({
     curriculum: meta.curriculum ?? [],
     testimonials: meta.testimonials ?? [],
     installmentPolicy: coursePolicy(meta) as InstallmentPolicy | null,
+    seriesKey: initialSeries?.key ?? '',
+    seriesName: initialSeries?.name ?? '',
+    seriesLevel: initialSeries ? String(initialSeries.level) : '',
+    bundleDiscountPct: initialSeries?.bundleDiscountPct != null ? String(initialSeries.bundleDiscountPct) : '',
   });
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<Tab>('details');
+  const canManage = useCanManageCourses();
+  const tabs = [
+    ...TABS.filter((t) => canManage || t.id !== 'pricing'),
+    ...(canManage && !isNew ? [{ id: 'instructors' as Tab, label: 'Instructors' }] : []),
+  ];
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   const continuous = form.enrollmentMode === 'continuous';
@@ -529,6 +631,20 @@ export function CourseEditor({
           .map((w) => ({ ...w, title: w.title.trim(), topics: w.topics.filter(Boolean) })),
         testimonials: form.testimonials.filter((t) => t.name.trim() && t.quote.trim()),
         installmentPolicy: form.installmentPolicy,
+        // Blank key = standalone. Only course managers see these fields; the server drops
+        // them from an instructor's save.
+        ...(canManage
+          ? {
+              series: form.seriesKey.trim()
+                ? {
+                    key: form.seriesKey.trim().toLowerCase(),
+                    name: form.seriesName.trim() || form.seriesKey.trim(),
+                    level: Math.max(1, Math.round(Number(form.seriesLevel) || 1)),
+                    ...(form.bundleDiscountPct.trim() ? { bundleDiscountPct: Math.round(Number(form.bundleDiscountPct) || 0) } : {}),
+                  }
+                : initialSeries ? null : undefined,
+            }
+          : {}),
       },
     };
     const ok = await onSave(isNew ? null : course.id, payload);
@@ -552,7 +668,7 @@ export function CourseEditor({
         </div>
 
         <div role="tablist" aria-label="Course sections" className="sticky top-0 z-10 bg-card flex gap-1 border-b border-border px-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               role="tab"
@@ -568,6 +684,16 @@ export function CourseEditor({
         </div>
 
         <div className="px-6 py-6 min-h-[50vh]">
+          {!canManage && (
+            <p className="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
+              {isNew
+                ? 'A new course stays hidden until a Digitika admin sets its price and publishes it.'
+                : course.isActive
+                  ? 'You edit the teaching content. Price, publishing and catalog order are set by a Digitika admin.'
+                  : 'Waiting for a Digitika admin to set the price and publish this course.'}
+            </p>
+          )}
+          {tab === 'instructors' && canManage && !isNew && <InstructorsPanel courseId={course.id} />}
           {tab === 'details' && (
             <div className="grid grid-cols-2 gap-4">
               {isNew && (
@@ -705,6 +831,35 @@ export function CourseEditor({
 
           {tab === 'pricing' && (
             <div className="space-y-4">
+              <div className="rounded-lg border border-border p-3 space-y-3">
+                <div>
+                  <p className="text-sm font-medium text-foreground">Series</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Levels of one programme share a series key. Learners can buy one level or the whole series in one checkout, and each level opens after the certificate for the one before. Leave the key blank for a standalone course.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Series key</label>
+                    <input value={form.seriesKey} onChange={(e) => set('seriesKey', e.target.value.toLowerCase())} placeholder="e.g. scratch" className={INPUT_CLS} />
+                  </div>
+                  <div className="col-span-2">
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Series name</label>
+                    <input value={form.seriesName} onChange={(e) => set('seriesName', e.target.value)} placeholder="e.g. Scratch Programming" className={INPUT_CLS} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Level</label>
+                    <input type="number" min={1} max={20} value={form.seriesLevel} onChange={(e) => set('seriesLevel', e.target.value)} className={INPUT_CLS} />
+                  </div>
+                </div>
+                {form.seriesLevel.trim() === '1' && (
+                  <div className="max-w-xs">
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Whole-series discount (%)</label>
+                    <input type="number" min={0} max={90} value={form.bundleDiscountPct} onChange={(e) => set('bundleDiscountPct', e.target.value)} placeholder="0" className={INPUT_CLS} />
+                    <p className="text-xs text-muted-foreground mt-1">Taken off the sum of the level prices when a learner buys every level at once.</p>
+                  </div>
+                )}
+              </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Price ({course.currency})</label>
                 <input type="number" min={0} value={form.price} onChange={(e) => set('price', e.target.value)} className={INPUT_CLS} />
@@ -838,6 +993,7 @@ export function CoursesPage() {
   const [toggling, setToggling] = useState<string | null>(null);
   const [view, setView] = useState<'courses' | 'categories'>('courses');
   const [categories, setCategories] = useState<AdminCategory[]>([]);
+  const canManage = useCanManageCourses();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -996,6 +1152,7 @@ export function CoursesPage() {
                             <td className="px-4 py-3 min-w-48">
                               <p className="font-medium text-sm text-foreground">{course.name}</p>
                               {course.shortName && <p className="text-xs text-muted-foreground">{course.shortName}</p>}
+                              {!course.isActive && !canManage && <p className="text-xs text-amber-600">Waiting for an admin to publish</p>}
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="text-xs capitalize text-muted-foreground">{course.level}</span>
@@ -1010,13 +1167,13 @@ export function CoursesPage() {
                               <span className="text-xs font-semibold text-foreground">{formatCurrency(course.price, course.currency)}</span>
                             </td>
                             <td className="px-4 py-3">
-                              <Toggle checked={course.featured} onChange={() => toggleField(course.id, 'featured', course.featured)} disabled={toggling === course.id} />
+                              <Toggle checked={course.featured} onChange={() => toggleField(course.id, 'featured', course.featured)} disabled={!canManage || toggling === course.id} />
                             </td>
                             <td className="px-4 py-3">
-                              <Toggle checked={course.isActive} onChange={() => toggleField(course.id, 'isActive', course.isActive)} disabled={toggling === course.id} />
+                              <Toggle checked={course.isActive} onChange={() => toggleField(course.id, 'isActive', course.isActive)} disabled={!canManage || toggling === course.id} />
                             </td>
                             <td className="px-4 py-3">
-                              <Toggle checked={course.installmentsEnabled} onChange={() => toggleField(course.id, 'installmentsEnabled', course.installmentsEnabled)} disabled={toggling === course.id} />
+                              <Toggle checked={course.installmentsEnabled} onChange={() => toggleField(course.id, 'installmentsEnabled', course.installmentsEnabled)} disabled={!canManage || toggling === course.id} />
                             </td>
                             <td className="px-4 py-3 whitespace-nowrap">
                               <span className="text-xs text-muted-foreground">

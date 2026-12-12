@@ -2,20 +2,30 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { invalidateCache } from '@/lib/server-cache';
-import { requirePermission } from '@/lib/auth/rbac';
+import { hasPermission, requirePermission } from '@/lib/auth/rbac';
+import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
-import { categoryExists, coursePatchSchema, courseWriteError, mergeCourseMetadata } from '@/lib/course-schema';
+import {
+  categoryExists,
+  coursePatchSchema,
+  courseWriteError,
+  mergeCourseMetadata,
+  stripManagerOnlyFields,
+} from '@/lib/course-schema';
 import { durationProblem } from '@/lib/course-mode';
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('courses', 'view'));
+  const { id } = await params;
+  const guard = await requireCourseAccess(req, digitikaPerm('courses', 'view'), { courseId: id });
   if ('response' in guard) return guard.response;
 
-  const { id } = await params;
-  const course = await prisma.course.findUnique({ where: { id } });
+  const course = await prisma.course.findUnique({
+    where: { id },
+    include: { instructors: { select: { siteUserId: true } } },
+  });
   if (!course) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   return NextResponse.json(course);
 }
@@ -24,12 +34,16 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const guard = await requirePermission(req, digitikaPerm('courses', 'manage'));
-  if ('response' in guard) return guard.response;
-
   const { id } = await params;
+  // A course manager edits everything. An instructor edits the teaching content of a course
+  // they are assigned to or created; price, publishing and placement stay with the admin.
+  const guard = await requireCourseAccess(req, digitikaPerm('content', 'manage'), { courseId: id });
+  if ('response' in guard) return guard.response;
+  const isManager = hasPermission(guard.session, digitikaPerm('courses', 'manage'));
+
   try {
-    const { metadata, installmentPlans, ...fields } = coursePatchSchema.parse(await req.json());
+    const parsed = coursePatchSchema.parse(await req.json());
+    const { metadata, installmentPlans, ...fields } = isManager ? parsed : stripManagerOnlyFields(parsed);
 
     // Metadata is merged (not replaced) so system keys such as _seedVersion survive.
     let mergedMetadata: Prisma.InputJsonValue | undefined;

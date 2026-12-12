@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import { type CourseCategory, TREASURY_PAY_URL } from '@/config/courses';
 import { type DbCourse, type InstallmentPlan } from '@/types/course';
+import type { SeriesSummary } from '@/lib/course-series';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
 import { COUNTRY_CODES, isValidLocalPhone, toInternationalPhone } from '@/lib/phone-countries';
@@ -42,14 +43,17 @@ interface Props {
   course: DbCourse;
   category: CourseCategory;
   cohortId?: string;
+  /** Set on Level 1 of a series: offers the whole series as one checkout at the bundle price. */
+  series?: SeriesSummary | null;
   onClose: () => void;
 }
 
 /** -1 stands for the learner's own plan in the plan picker. */
 const CUSTOM_IDX = -1;
 
-export function EnrollmentModal({ course, category, cohortId, onClose }: Props) {
+export function EnrollmentModal({ course, category, cohortId, series, onClose }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [wholeSeries, setWholeSeries] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [selectedPlanIdx, setSelectedPlanIdx] = useState(0);
   const [customDeposit, setCustomDeposit] = useState('');
@@ -81,8 +85,10 @@ export function EnrollmentModal({ course, category, cohortId, onClose }: Props) 
   const policy = course.installmentsEnabled ? coursePolicy(course.metadata) : null;
 
   // Every plan covers the same course price. A discount lowers the price; the schedule follows.
-  const baseTotal = course.price;
-  const discountedTotal = discount?.discountedTotal ?? baseTotal;
+  // The whole series is one price for every level; discount codes apply to a single level only.
+  const bundle = wholeSeries && series ? series : null;
+  const baseTotal = bundle ? bundle.bundleTotal : course.price;
+  const discountedTotal = bundle ? baseTotal : discount?.discountedTotal ?? baseTotal;
   const discountSaving = baseTotal - discountedTotal;
   const limits = policy && discountedTotal > 0 ? customLimits(policy, discountedTotal) : null;
   const customAvailable = !!limits && limits.counts.length > 0;
@@ -186,10 +192,14 @@ export function EnrollmentModal({ course, category, cohortId, onClose }: Props) 
           cohortId: cohortId ?? undefined,
           totalAmount: discountedTotal,
           currency: course.currency,
-          discountRuleId: discount?.ruleId,
-          discountCode: discount?.code,
-          discountPct: discount?.discountPct,
-          discountAmount: discountSaving > 0 ? discountSaving : undefined,
+          ...(bundle
+            ? { bundle: true }
+            : {
+                discountRuleId: discount?.ruleId,
+                discountCode: discount?.code,
+                discountPct: discount?.discountPct,
+                discountAmount: discountSaving > 0 ? discountSaving : undefined,
+              }),
           paymentPlan: isCustom ? CUSTOM_PLAN_KEY : planKey(selectedPlan.label),
           customPlan: isCustom ? { deposit: Math.round(Number(customDeposit) || 0), count: customCountValue } : undefined,
           ...(isMinor
@@ -231,8 +241,8 @@ export function EnrollmentModal({ course, category, cohortId, onClose }: Props) 
         reference_type: 'digitika_enrollment',
         currency: course.currency,
         description: isInstallment
-          ? `Digitika: ${course.name} (payment 1 of ${schedule.length})`
-          : `Digitika: ${course.name}`,
+          ? `Digitika: ${bundle ? `${bundle.name}, all levels` : course.name} (payment 1 of ${schedule.length})`
+          : `Digitika: ${bundle ? `${bundle.name}, all levels` : course.name}`,
         redirect_url: `${window.location.origin}/digitika/success`,
         button_text: 'View My Enrollment',
         gateways: 'paystack,mpesa',
@@ -429,6 +439,40 @@ export function EnrollmentModal({ course, category, cohortId, onClose }: Props) 
             {/* STEP 2: Payment Plan Selection */}
             {step === 2 && (
               <div className="space-y-5">
+                {series && (
+                  <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="What to enrol in">
+                    {[
+                      { whole: false, title: series.levels[0].shortName ?? series.levels[0].name, price: course.price, note: 'This level only' },
+                      {
+                        whole: true,
+                        title: `All ${series.levels.length} levels`,
+                        price: series.bundleTotal,
+                        note: series.bundleTotal < series.bundleSubtotal
+                          ? `Save ${formatCurrency(series.bundleSubtotal - series.bundleTotal, course.currency)}`
+                          : 'One payment for the series',
+                      },
+                    ].map((o) => (
+                      <button
+                        key={String(o.whole)}
+                        type="button"
+                        role="radio"
+                        aria-checked={wholeSeries === o.whole}
+                        onClick={() => { setWholeSeries(o.whole); setSelectedPlanIdx(0); }}
+                        className={planCardCls(wholeSeries === o.whole)}
+                      >
+                        <p className="text-sm font-semibold text-foreground">{o.title}</p>
+                        <p className="text-sm text-foreground">{formatCurrency(o.price, course.currency)}</p>
+                        <p className="text-xs text-muted-foreground">{o.note}</p>
+                      </button>
+                    ))}
+                    {wholeSeries && (
+                      <p className="col-span-2 text-xs text-muted-foreground">
+                        Each level opens when you earn the certificate for the one before it.
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <div>
                   <h3 className="font-bold text-foreground mb-1">Choose your payment plan</h3>
                   <p className="text-xs text-muted-foreground">
@@ -541,8 +585,8 @@ export function EnrollmentModal({ course, category, cohortId, onClose }: Props) 
                   )}
                 </div>
 
-                {/* Discount Code */}
-                <div className="space-y-2">
+                {/* Discount Code (single level only: the series bundle has its own price) */}
+                <div className={bundle ? 'hidden' : 'space-y-2'}>
                   <label className="text-xs font-semibold text-muted-foreground block">Have a promo code?</label>
                   {discount ? (
                     <div className="flex items-center gap-3 rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3 py-2.5">

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { afterLessonCompleted } from '@/lib/badges';
+import { levelLockFor } from '@/lib/series-enrollment';
 
 const bodySchema = z.object({
   completed: z.boolean().default(true),
@@ -36,6 +37,12 @@ export async function POST(
   const paid = Boolean(enrollment && (enrollment.paymentStatus === 'succeeded' || enrollment.paymentStatus === 'paid'));
   if (!lesson.isPreview && !paid) {
     return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
+  }
+  if (!lesson.isPreview) {
+    const lock = await levelLockFor(sid, lesson.module.courseId);
+    if (lock.locked) {
+      return NextResponse.json({ error: `Finish ${lock.previous?.name ?? 'the previous level'} first`, levelLock: lock }, { status: 403 });
+    }
   }
 
   const body = await req.json().catch(() => ({}));

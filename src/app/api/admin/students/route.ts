@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { findStudentByEmail, upsertStudentUser } from '@/lib/enrollment-helpers';
 import { contactProblem, guardianProblem, isUnder18 } from '@/lib/learner-rules';
@@ -15,16 +16,21 @@ export async function GET(req: NextRequest) {
   const limit = Math.min(100, parseInt(url.searchParams.get('limit') ?? '20', 10));
   const search = url.searchParams.get('search') ?? undefined;
 
-  const where = search
-    ? {
-        OR: [
-          { id: { contains: search, mode: 'insensitive' as const } },
-          { email: { contains: search, mode: 'insensitive' as const } },
-          { fullName: { contains: search, mode: 'insensitive' as const } },
-          { phone: { contains: search, mode: 'insensitive' as const } },
-        ],
-      }
-    : {};
+  // An instructor sees only learners enrolled in their own courses.
+  const scope = await scopedCourseIds(guard.session);
+  const where = {
+    ...(search
+      ? {
+          OR: [
+            { id: { contains: search, mode: 'insensitive' as const } },
+            { email: { contains: search, mode: 'insensitive' as const } },
+            { fullName: { contains: search, mode: 'insensitive' as const } },
+            { phone: { contains: search, mode: 'insensitive' as const } },
+          ],
+        }
+      : {}),
+    ...(scope ? { enrollments: { some: { courseId: { in: scope } } } } : {}),
+  };
 
   const [total, items] = await Promise.all([
     prisma.studentUser.count({ where }),
@@ -37,6 +43,7 @@ export async function GET(req: NextRequest) {
         _count: { select: { enrollments: true } },
         // Which courses the student is already in, so the admin enrollment form can flag them.
         enrollments: {
+          ...(scope ? { where: { courseId: { in: scope } } } : {}),
           select: { courseId: true, courseName: true, paymentStatus: true },
           orderBy: { createdAt: 'desc' },
           take: 50,

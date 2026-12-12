@@ -46,6 +46,15 @@ export const courseMetadataSchema = z
     installmentPolicy: installmentPolicySchema.nullable(),
     // Digital badges the course awards; see src/lib/badge-rules.ts.
     badges: courseBadgesSchema,
+    // Levelled series membership; see src/lib/course-series.ts. null leaves the series.
+    series: z
+      .object({
+        key: z.string().trim().min(2).max(40).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and hyphens'),
+        name: text(120).min(2),
+        level: z.number().int().min(1).max(20),
+        bundleDiscountPct: z.number().int().min(0).max(90).optional(),
+      })
+      .nullable(),
   })
   .partial()
   .strict();
@@ -88,6 +97,33 @@ export const courseCreateSchema = courseFieldsSchema
   .extend({ id: slugSchema });
 
 export const coursePatchSchema = courseFieldsSchema.partial();
+
+/**
+ * Fields only a course manager (Digitika Admin or Staff) sets: what a course costs, whether
+ * it is on sale, and where it sits in the catalog and its series. An instructor edits the
+ * teaching content of their courses; these keys are dropped from an instructor's write.
+ */
+export const MANAGER_ONLY_COURSE_FIELDS = [
+  'price',
+  'currency',
+  'featured',
+  'isActive',
+  'installmentsEnabled',
+  'installmentPlans',
+  'sortOrder',
+  'categoryId',
+] as const;
+
+export function stripManagerOnlyFields<T extends Record<string, unknown>>(input: T): T {
+  const out: Record<string, unknown> = { ...input };
+  for (const key of MANAGER_ONLY_COURSE_FIELDS) delete out[key];
+  if (out.metadata && typeof out.metadata === 'object') {
+    // The series link carries the bundle discount, so it is a pricing decision too.
+    const { series: _series, ...rest } = out.metadata as Record<string, unknown>;
+    out.metadata = rest;
+  }
+  return out as T;
+}
 
 /**
  * Merges an admin metadata edit onto the stored metadata: edited keys are replaced,

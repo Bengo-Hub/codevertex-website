@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { type CourseCategory, ALUMNI_COMPANIES, COURSE_COVER_CREDITS, courseCover } from '@/config/courses';
 import { type DbCourse } from '@/types/course';
+import type { SeriesSummary } from '@/lib/course-series';
 import { formatCurrency } from '@/lib/utils';
 import { EnrollmentModal } from './EnrollmentModal';
 import { cn } from '@/lib/utils';
@@ -33,6 +34,8 @@ interface CohortInfo {
 interface Props {
   course: DbCourse;
   category: CourseCategory;
+  /** The levelled series this course belongs to, if any. */
+  series?: SeriesSummary | null;
 }
 
 const LEVEL_CONFIG: Record<string, { label: string; steps: number; color: string }> = {
@@ -50,7 +53,7 @@ function fadeUp(delay = 0) {
   };
 }
 
-export function CourseDetailClient({ course, category }: Props) {
+export function CourseDetailClient({ course, category, series }: Props) {
   // Every page section below is DB-driven (Course row + Course.metadata), editable in /admin/courses.
   const meta = course.metadata ?? {};
   const plans = course.installmentsEnabled ? course.installmentPlans : [];
@@ -155,6 +158,38 @@ export function CourseDetailClient({ course, category }: Props) {
               <p className="text-muted-foreground text-lg leading-relaxed mb-5">
                 {course.longDescription ?? course.description}
               </p>
+
+              {series && (
+                <div className="mb-5 rounded-xl border border-border bg-background/60 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                    {series.name}: Level {series.index + 1} of {series.levels.length}
+                  </p>
+                  <ol className="flex flex-wrap gap-2">
+                    {series.levels.map((l, i) => (
+                      <li key={l.id}>
+                        <Link
+                          href={`/digitika/${l.id}`}
+                          aria-current={i === series.index ? 'page' : undefined}
+                          className={cn(
+                            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors',
+                            i === series.index
+                              ? 'border-primary bg-primary/10 text-primary font-semibold'
+                              : 'border-border text-muted-foreground hover:text-foreground'
+                          )}
+                        >
+                          <span className="font-semibold">{i + 1}</span> {l.shortName ?? l.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Levels open in order: each one unlocks when you earn the certificate for the one before.
+                    {series.index === 0 && ` Take the whole series for ${formatCurrency(series.bundleTotal, course.currency)}`}
+                    {series.index === 0 && series.bundleTotal < series.bundleSubtotal && ` instead of ${formatCurrency(series.bundleSubtotal, course.currency)}`}
+                    {series.index === 0 && '.'}
+                  </p>
+                </div>
+              )}
 
               {/* Level indicator */}
               <div className="flex items-center gap-3 mb-5">
@@ -764,6 +799,7 @@ export function CourseDetailClient({ course, category }: Props) {
           course={course}
           category={category}
           cohortId={selectedCohortId ?? undefined}
+          series={series && series.index === 0 ? series : null}
           onClose={() => setEnrollOpen(false)}
         />
       )}

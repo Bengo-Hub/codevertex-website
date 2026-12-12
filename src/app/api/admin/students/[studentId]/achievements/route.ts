@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z, ZodError } from 'zod';
 import { prisma } from '@/lib/db';
 import { hasPermission, requirePermission } from '@/lib/auth/rbac';
+import { canAccessCourse, courseIdFilter } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { awardBadge, checkCourseCompletion, revokeBadge } from '@/lib/badges';
 import { issueCertificate, lessonCompletion } from '@/lib/certificates';
@@ -58,6 +59,7 @@ const actionSchema = z.discriminatedUnion('action', [
     notify: z.boolean().default(true),
   }),
   z.object({ action: z.literal('issue-certificate'), courseId: z.string().min(1), allowIncomplete: z.boolean().default(false) }),
+  z.object({ action: z.literal('unlock-level'), courseId: z.string().min(1) }),
 ]);
 
 async function paidEnrollment(studentId: string, courseId: string) {
@@ -74,10 +76,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ stud
   const { studentId } = await params;
   const sid = studentId.trim().toUpperCase();
 
+  const scoped = await courseIdFilter(guard.session);
   const [badges, assessments, certificates] = await Promise.all([
-    prisma.badgeAward.findMany({ where: { studentUserId: sid }, orderBy: { issuedAt: 'desc' } }),
-    prisma.learnerAssessment.findMany({ where: { studentUserId: sid }, orderBy: { assessedOn: 'desc' } }),
-    prisma.certificate.findMany({ where: { studentUserId: sid }, orderBy: { issuedAt: 'desc' } }),
+    prisma.badgeAward.findMany({ where: { studentUserId: sid, ...scoped }, orderBy: { issuedAt: 'desc' } }),
+    prisma.learnerAssessment.findMany({ where: { studentUserId: sid, ...scoped }, orderBy: { assessedOn: 'desc' } }),
+    prisma.certificate.findMany({ where: { studentUserId: sid, ...scoped }, orderBy: { issuedAt: 'desc' } }),
   ]);
   return NextResponse.json({ badges, assessments, certificates });
 }
@@ -103,12 +106,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
 
   if (body.action === 'revoke-badge') {
     const award = await prisma.badgeAward.findFirst({ where: { id: body.awardId, studentUserId: sid } });
-    if (!award) return NextResponse.json({ error: 'Badge not found' }, { status: 404 });
+    if (!award || !(await canAccessCourse(session, award.courseId))) {
+      return NextResponse.json({ error: 'Badge not found' }, { status: 404 });
+    }
     return NextResponse.json(await revokeBadge(award.id, body.reason));
   }
 
   const course = await prisma.course.findUnique({ where: { id: body.courseId }, select: { id: true, name: true, metadata: true } });
   if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 });
+  if (!(await canAccessCourse(session, course.id))) {
+    return NextResponse.json({ error: 'Forbidden', reason: 'You are not assigned to this course' }, { status: 403 });
+  }
   if (!(await paidEnrollment(sid, course.id))) {
     return NextResponse.json({ error: 'Student has no paid enrollment in this course' }, { status: 400 });
   }
@@ -190,6 +198,20 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
       }
       const { certificate, created } = await issueCertificate(student, course);
       return NextResponse.json(certificate, { status: created ? 201 : 200 });
+    }
+
+    case 'unlock-level': {
+      // Opens a series level ahead of the previous level's certificate. An admin decision
+      // (enrollments.manage), not an instructor one.
+      if (!hasPermission(session, digitikaPerm('enrollments', 'manage'))) {
+        return NextResponse.json({ error: 'Forbidden', permission: digitikaPerm('enrollments', 'manage') }, { status: 403 });
+      }
+      const row = await prisma.levelUnlock.upsert({
+        where: { studentUserId_courseId: { studentUserId: sid, courseId: course.id } },
+        create: { studentUserId: sid, courseId: course.id, unlockedBy: by },
+        update: {},
+      });
+      return NextResponse.json(row, { status: 201 });
     }
   }
 }

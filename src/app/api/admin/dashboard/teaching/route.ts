@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 // GET /api/admin/dashboard/teaching: the teaching section of the role-based dashboard
@@ -15,9 +16,12 @@ export async function GET(req: NextRequest) {
   const guard = await requirePermission(req, digitikaPerm('classroom', 'view'));
   if ('response' in guard) return guard.response;
 
-  const [courseRows, unansweredRows, badges] = await Promise.all([
+  // An instructor's dashboard covers their own courses, drafts waiting to be published included.
+  const scope = await scopedCourseIds(guard.session);
+
+  const [allCourseRows, unansweredRows, badges] = await Promise.all([
     prisma.$queryRaw<
-      { id: string; name: string; category_id: string; learners: bigint; lessons: bigint; completed: bigint }[]
+      { id: string; name: string; category_id: string; is_active: boolean; learners: bigint; lessons: bigint; completed: bigint }[]
     >(Prisma.sql`
       WITH learners AS (
         SELECT course_id, student_user_id FROM enrollments
@@ -37,14 +41,13 @@ export async function GET(req: NextRequest) {
         WHERE p.completed_at IS NOT NULL
         GROUP BY m.course_id
       )
-      SELECT c.id, c.name, c.category_id,
+      SELECT c.id, c.name, c.category_id, c.is_active,
              (SELECT COUNT(*) FROM learners le WHERE le.course_id = c.id) AS learners,
              COALESCE(lc.lessons, 0) AS lessons,
              COALESCE(d.completed, 0) AS completed
       FROM courses c
       LEFT JOIN lesson_counts lc ON lc.course_id = c.id
       LEFT JOIN done d ON d.course_id = c.id
-      WHERE c.is_active = true
       ORDER BY c.category_id, c.sort_order
     `),
     // A question is unanswered until staff reply to it.
@@ -54,13 +57,14 @@ export async function GET(req: NextRequest) {
       GROUP BY t.course_id
     `),
     prisma.badgeAward.findMany({
-      where: { revoked: false },
+      where: { revoked: false, ...(scope ? { courseId: { in: scope } } : {}) },
       orderBy: { issuedAt: 'desc' },
       take: 8,
       select: { id: true, name: true, emoji: true, kind: true, studentName: true, courseName: true, issuedAt: true, verifyToken: true },
     }),
   ]);
 
+  const courseRows = allCourseRows.filter((r) => (scope ? scope.includes(r.id) : r.is_active));
   const unanswered = new Map(unansweredRows.map((r) => [r.course_id, Number(r.n)]));
   const courses = courseRows.map((r) => {
     const learners = Number(r.learners);
@@ -70,6 +74,7 @@ export async function GET(req: NextRequest) {
       id: r.id,
       name: r.name,
       categoryId: r.category_id,
+      isActive: r.is_active,
       learners,
       lessons,
       avgProgressPct: possible > 0 ? Math.round((Number(r.completed) / possible) * 100) : null,

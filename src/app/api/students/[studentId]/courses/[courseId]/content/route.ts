@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ studentId: string; courseId: string }> }
 ) {
   const { studentId, courseId } = await params;
-  const { student, hasAccess } = await resolvePaidAccess(studentId, courseId);
+  const { student, hasAccess, levelLock } = await resolvePaidAccess(studentId, courseId);
 
   if (!student) {
     return NextResponse.json({ error: 'Student not found' }, { status: 404 });
@@ -75,6 +75,8 @@ export async function GET(
 
   return NextResponse.json({
     hasAccess,
+    // Set when the learner paid for this level but the previous level is not finished yet.
+    levelLock: levelLock.locked ? levelLock : null,
     badges,
     modules: shaped,
     progressPct: totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0,

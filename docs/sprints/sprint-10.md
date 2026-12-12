@@ -55,8 +55,21 @@
   dashboard.view, so Olek Joseph Omondi (Digitika Instructor) always saw Access Denied. /admin is now a
   role-based dashboard open to all staff (Teaching for classroom.view, Business for dashboard.view),
   Classroom and Course Content open a course from ?course=, and refused API calls are logged.
+  The first deploy failed on a Docker Hub 500 while tagging the image; the re-run deployed it (12 Dec).
+- [x] Instructors work only on the courses they are assigned to or created. Admins assign them on
+  the course editor's new Instructors tab. Instructors can draft a course, which stays hidden until
+  an admin sets the price and publishes it. Admins can no longer hand out a role or permission they
+  do not hold, change someone wider than themselves, or change their own role.
+- [x] Levelled courses are grouped as series (ICDL 1 to 5, Scratch 1 to 3). Level 1 sells one level
+  or all levels in one checkout at the bundle price; each level stays its own enrollment, and a
+  level opens only when the certificate for the one before is issued (or an admin opens it).
 
 ## Open items
+- [ ] Assign Olek Joseph Omondi as instructor on all three Scratch levels (approved; done from the
+  Instructors tab or the API once a fresh platform token is available). Until then the scoped
+  course list shows him no courses.
+- [ ] Set a whole-series discount on Scratch Level 1 and ICDL Level 1 if I want the bundle to cost
+  less than the levels bought one by one (it is 0% now).
 - [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on
   every restart. Worth adding (Loki or similar) so a missed payment can be traced after the fact.
 - [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility (submitted 11 Dec 2026, pending). Once it shows APPROVED, drop its

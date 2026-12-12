@@ -66,6 +66,8 @@ export interface CourseMetadata {
   installmentPolicy?: InstallmentPolicy | null;
   /** Digital badges this course awards. See src/lib/badge-rules.ts. */
   badges?: import('@/lib/badge-rules').CourseBadges;
+  /** Levelled series this course belongs to. See src/lib/course-series.ts. */
+  series?: import('@/lib/course-series').CourseSeriesLink | null;
   /** System-owned: last seed revision applied to this row. */
   _seedVersion?: number;
 }

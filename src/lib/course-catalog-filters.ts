@@ -5,6 +5,8 @@ export type CatalogCourse = Omit<DbCourse, 'metadata' | 'createdAt' | 'updatedAt
   ageRange?: string;
   /** Open all year with no cohorts (metadata.enrollmentMode = continuous). */
   continuous?: boolean;
+  /** Levelled series the course belongs to (src/lib/course-series.ts). */
+  series?: { name: string; level: number; levels: number };
 };
 
 // ── Facets ─────────────────────────────────────────────────────────────────

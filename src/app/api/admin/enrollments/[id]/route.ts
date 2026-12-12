@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { canAccessCourse } from '@/lib/auth/course-scope';
+import { syncBundleStatus } from '@/lib/series-enrollment';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { summarizeEnrollmentPayments } from '@/lib/installments';
 
@@ -28,6 +30,9 @@ export async function GET(
     },
   });
   if (!enrollment) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  if (!(await canAccessCourse(guard.session, enrollment.courseId))) {
+    return NextResponse.json({ error: 'Forbidden', reason: 'You are not assigned to this course' }, { status: 403 });
+  }
   return NextResponse.json({
     ...enrollment,
     id: enrollment.id.toString(),
@@ -95,6 +100,7 @@ export async function PATCH(
       ...(data.cohortId ? { cohortId: BigInt(data.cohortId) } : {}),
     },
   });
+  if (data.paymentStatus) await syncBundleStatus(updated.id);
 
   return NextResponse.json({ ...updated, id: updated.id.toString() });
 }

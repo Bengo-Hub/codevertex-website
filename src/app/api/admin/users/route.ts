@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requirePermission, resolvePlatformTenantId, AUTH_API_URL } from '@/lib/auth/rbac';
+import { guardRole } from '@/lib/auth/escalation';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 export async function GET(req: NextRequest) {
@@ -71,6 +72,8 @@ export async function POST(req: NextRequest) {
   if (!role) {
     return NextResponse.json({ error: `Unknown role code "${body.digitikaRoleCode}"` }, { status: 400 });
   }
+  const denied = await guardRole(guard.session, role.code, 'assign');
+  if (denied) return denied;
 
   const internalKey = process.env.INTERNAL_SERVICE_KEY;
   if (!internalKey) {

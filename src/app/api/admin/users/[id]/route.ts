@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requirePermission, AUTH_API_URL } from '@/lib/auth/rbac';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
+import { guardRole } from '@/lib/auth/escalation';
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const guard = await requirePermission(req, digitikaPerm('users', 'manage'));
@@ -22,10 +23,18 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const user = await prisma.siteUser.findUnique({ where: { id } });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
+  const { session } = guard;
+  if (!session.isBypass && user.id === session.userId) {
+    return NextResponse.json({ error: 'You cannot change your own role. Ask another admin.' }, { status: 403 });
+  }
   if (body.digitikaRoleCode !== null) {
     const role = await prisma.digitikaRole.findUnique({ where: { code: body.digitikaRoleCode } });
     if (!role) return NextResponse.json({ error: `Unknown role code "${body.digitikaRoleCode}"` }, { status: 400 });
   }
+  const denied =
+    (await guardRole(session, user.digitikaRoleCode, 'change')) ??
+    (await guardRole(session, body.digitikaRoleCode, 'assign'));
+  if (denied) return denied;
 
   const updated = await prisma.siteUser.update({
     where: { id },
@@ -54,6 +63,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const { id } = await params;
   const user = await prisma.siteUser.findUnique({ where: { id } });
   if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
+  const denied = await guardRole(guard.session, user.digitikaRoleCode, 'change');
+  if (denied) return denied;
 
   const purge = new URL(req.url).searchParams.get('purge') === 'true';
   if (purge) {

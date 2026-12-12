@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
+import { narrowCourseFilter, scopedCourseIds } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 
 const createSchema = z.object({
@@ -23,8 +24,9 @@ export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const courseId = url.searchParams.get('courseId') ?? undefined;
 
+  const scope = await scopedCourseIds(guard.session);
   const items = await prisma.cohort.findMany({
-    where: courseId ? { courseId } : {},
+    where: narrowCourseFilter(scope, courseId),
     orderBy: { startDate: 'desc' },
     include: { _count: { select: { enrollments: true } } },
   });
