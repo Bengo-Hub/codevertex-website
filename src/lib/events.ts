@@ -151,6 +151,8 @@ export interface DigitikaCertificateEvent extends NoticePeople {
   courseName: string;
   certificateNumber: string;
   certificateLink: string;
+  /** Set when the certificate was earned on a provider's LMS (ICDL, Cisco); the link opens it there. */
+  certificateProvider?: string;
 }
 
 /** A milestone badge (level, project or recognition); session badges stay silent by default. */

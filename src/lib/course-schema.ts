@@ -3,6 +3,7 @@ import type { CourseMetadata } from '@/types/course';
 import { installmentPolicySchema } from '@/lib/installments';
 import { ENROLLMENT_MODES } from '@/lib/course-mode';
 import { courseBadgesSchema } from '@/lib/badge-rules';
+import { externalProviderSchema } from '@/lib/external-provider';
 
 // Shared validation for admin course create/update (POST /api/admin/courses and
 // PATCH /api/admin/courses/[id]). One schema so both routes accept the same fields.
@@ -55,6 +56,9 @@ export const courseMetadataSchema = z
         bundleDiscountPct: z.number().int().min(0).max(90).optional(),
       })
       .nullable(),
+    // Certified on another organisation's LMS (ICDL, Cisco); see src/lib/external-provider.ts.
+    // null makes it a Digitika-certified course again.
+    externalProvider: externalProviderSchema,
   })
   .partial()
   .strict();
@@ -118,8 +122,9 @@ export function stripManagerOnlyFields<T extends Record<string, unknown>>(input:
   const out: Record<string, unknown> = { ...input };
   for (const key of MANAGER_ONLY_COURSE_FIELDS) delete out[key];
   if (out.metadata && typeof out.metadata === 'object') {
-    // The series link carries the bundle discount, so it is a pricing decision too.
-    const { series: _series, ...rest } = out.metadata as Record<string, unknown>;
+    // The series link carries the bundle discount, so it is a pricing decision too; who certifies
+    // the course is a catalog decision.
+    const { series: _series, externalProvider: _provider, ...rest } = out.metadata as Record<string, unknown>;
     out.metadata = rest;
   }
   return out as T;

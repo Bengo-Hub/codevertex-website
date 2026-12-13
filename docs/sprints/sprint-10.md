@@ -69,9 +69,19 @@
   actually paid, and receipts name the payer (the guardian for a child). The Scratch Level 2
   enrollment from 12 Dec was corrected in place (first payment, method M-Pesa, family discount
   linked), and its receipt plus the 11 Dec ICDL receipt now carry the payer's name (13 Dec).
-- [x] Enrollment learners and guardians are added to MarketFlow contacts when new.
+- [x] Enrollment learners and guardians are added to MarketFlow contacts when new. Treasury
+  now does the same for every payer of every tenant: after a payment succeeds it finds or creates
+  the payer's MarketFlow contact in the intent's own tenant and keeps the contact id on the intent.
+- [x] Courses certified on a provider's LMS (ICDL levels, CCNA parts 1 to 3) are marked external.
+  Staff record the provider's certificate link in Classroom, Grades; the learner and guardian get
+  the link, the next level opens, and every certificate link opens the provider's certificate.
 
 ## Open items
+- [ ] Decide whether the CCNA Exam Prep Bootcamp (the Cisco exam is taken at Pearson VUE) and the
+  Certified Data Analyst Programme (with ICDL Data Analytics) are external. Both still issue a
+  Digitika certificate.
+- [ ] notifications-api's certificate email and WhatsApp still say "your certificate" without the
+  provider's name. The event now carries `certificateProvider` for that wording.
 - [ ] MarketFlow bulk-import keeps an existing contact as it is. Filling in a missing name or
   phone on an existing contact needs a change in marketflow-api (`upsertOne`), which I have not
   approved yet.

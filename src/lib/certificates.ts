@@ -33,6 +33,33 @@ async function nextCertificateNumber(): Promise<string> {
   return nextNumberAfter(last?.certificateNumber ?? null, year);
 }
 
+/** A certificate the learner earned on a provider's own LMS (ICDL, Cisco). */
+export interface ExternalCertificate {
+  url: string;
+  provider: string;
+  credentialId?: string | null;
+}
+
+/** The link a certificate notice carries: the provider's certificate when it has one, else the
+ *  Digitika verify page (which offers the PDF). */
+export function certificateLinkOf(cert: { verifyToken: string; externalUrl?: string | null }): string {
+  return cert.externalUrl || `${siteUrl()}/certificates/${cert.verifyToken}`;
+}
+
+function notifyCertificate(
+  student: StudentContacts,
+  courseName: string,
+  cert: { certificateNumber: string; verifyToken: string; externalUrl?: string | null; externalProvider?: string | null },
+) {
+  publishCertificateIssued({
+    ...noticePeople(student),
+    courseName,
+    certificateNumber: cert.certificateNumber,
+    certificateLink: certificateLinkOf(cert),
+    ...(cert.externalUrl && cert.externalProvider ? { certificateProvider: cert.externalProvider } : {}),
+  }).catch(() => {});
+}
+
 export interface IssueResult {
   certificate: Awaited<ReturnType<typeof prisma.certificate.create>>;
   created: boolean;
@@ -45,12 +72,24 @@ export interface IssueResult {
 export async function issueCertificate(
   student: StudentContacts,
   course: { id: string; name: string },
-  opts: { notify?: boolean } = {}
+  opts: { notify?: boolean; external?: ExternalCertificate; issuedAt?: Date } = {}
 ): Promise<IssueResult> {
   const existing = await prisma.certificate.findFirst({
     where: { studentUserId: student.id, courseId: course.id, revoked: false },
   });
-  if (existing) return { certificate: existing, created: false };
+  if (existing) {
+    const ext = opts.external;
+    if (!ext || (ext.url === existing.externalUrl && (ext.credentialId ?? null) === existing.externalCredentialId)) {
+      return { certificate: existing, created: false };
+    }
+    // A corrected or newly earned provider link: saved on the live certificate and sent again.
+    const certificate = await prisma.certificate.update({
+      where: { id: existing.id },
+      data: { externalUrl: ext.url, externalProvider: ext.provider, externalCredentialId: ext.credentialId ?? null },
+    });
+    if (opts.notify !== false) notifyCertificate(student, course.name, certificate);
+    return { certificate, created: false };
+  }
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const certificateNumber = await nextCertificateNumber();
@@ -62,16 +101,17 @@ export async function issueCertificate(
           studentName: student.fullName,
           courseName: course.name,
           certificateNumber,
+          ...(opts.issuedAt ? { issuedAt: opts.issuedAt } : {}),
+          ...(opts.external
+            ? {
+                externalUrl: opts.external.url,
+                externalProvider: opts.external.provider,
+                externalCredentialId: opts.external.credentialId ?? null,
+              }
+            : {}),
         },
       });
-      if (opts.notify !== false) {
-        publishCertificateIssued({
-          ...noticePeople(student),
-          courseName: course.name,
-          certificateNumber,
-          certificateLink: `${siteUrl()}/certificates/${certificate.verifyToken}`,
-        }).catch(() => {});
-      }
+      if (opts.notify !== false) notifyCertificate(student, course.name, certificate);
       return { certificate, created: true };
     } catch (err) {
       const clash = err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002';

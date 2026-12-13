@@ -1150,7 +1150,26 @@ const INSTALLMENT_WEEKS: Record<string, [string, string]> = {
   'advanced-analytics': ['Week 3', 'Week 5'],
 };
 
+// Courses certified on the provider's own LMS. Staff record the provider's certificate link
+// (Classroom > Grades); Digitika issues no certificate of its own. The seed only backfills this
+// key when it is missing, so an admin change on the course editor always wins (clearing it
+// stores null, which the seed leaves alone). ICDL (icdl.org) awards the certificate; learners
+// study and collect it on the Skillsbox LMS, the lmsUrl.
+const EXTERNAL_PROVIDERS: Record<string, { name: string; lmsUrl?: string }> = {
+  'icdl-l1': { name: 'ICDL', lmsUrl: 'https://core.skillsbox.com/' },
+  'icdl-l2': { name: 'ICDL', lmsUrl: 'https://core.skillsbox.com/' },
+  'icdl-l3': { name: 'ICDL', lmsUrl: 'https://core.skillsbox.com/' },
+  'icdl-l4': { name: 'ICDL', lmsUrl: 'https://core.skillsbox.com/' },
+  'icdl-l5': { name: 'ICDL', lmsUrl: 'https://core.skillsbox.com/' },
+  'ccna-1': { name: 'Cisco Networking Academy', lmsUrl: 'https://www.netacad.com' },
+  'ccna-2': { name: 'Cisco Networking Academy', lmsUrl: 'https://www.netacad.com' },
+  'ccna-3': { name: 'Cisco Networking Academy', lmsUrl: 'https://www.netacad.com' },
+};
+
 export const COURSES: (CourseSeed & { installmentPlans: InstallmentPlan[] })[] = RAW_COURSES.map((c) => ({
   ...c,
   installmentPlans: c.installmentPlans ?? makeInstallmentPlans(c.price, INSTALLMENT_WEEKS[c.id]),
+  ...(EXTERNAL_PROVIDERS[c.id]
+    ? { metadata: { ...(c.metadata ?? {}), externalProvider: EXTERNAL_PROVIDERS[c.id] } }
+    : {}),
 }));

@@ -15,6 +15,7 @@ import { durationLabel, enrollmentMode, showsAlumni, type EnrollmentMode } from 
 import { CourseCategoriesPanel, type AdminCategory } from './CourseCategoriesPanel';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { seriesOf } from '@/lib/course-series';
+import { externalProviderOf, KNOWN_PROVIDERS } from '@/lib/external-provider';
 import { digitikaPerm, hasBypassRole, hasDigitikaPermission } from '@/lib/digitika-rbac-catalog';
 
 type InstallmentPayment = InstallmentPlan['payments'][number];
@@ -532,6 +533,7 @@ export function CourseEditor({
     ? categories
     : [...categories, { ...placeholderCategory(course.categoryId), sortOrder: 0, isActive: false, courseCount: 0 }];
   const initialSeries = course.id ? seriesOf(course) : null;
+  const initialProvider = externalProviderOf(course.metadata);
   const [form, setForm] = useState({
     id: course.id,
     slug: course.slug,
@@ -571,6 +573,8 @@ export function CourseEditor({
     seriesName: initialSeries?.name ?? '',
     seriesLevel: initialSeries ? String(initialSeries.level) : '',
     bundleDiscountPct: initialSeries?.bundleDiscountPct != null ? String(initialSeries.bundleDiscountPct) : '',
+    providerName: initialProvider?.name ?? '',
+    providerLmsUrl: initialProvider?.lmsUrl ?? '',
   });
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<Tab>('details');
@@ -643,6 +647,10 @@ export function CourseEditor({
                     ...(form.bundleDiscountPct.trim() ? { bundleDiscountPct: Math.round(Number(form.bundleDiscountPct) || 0) } : {}),
                   }
                 : initialSeries ? null : undefined,
+              // Blank provider = certified by Digitika.
+              externalProvider: form.providerName.trim()
+                ? { name: form.providerName.trim(), ...(form.providerLmsUrl.trim() ? { lmsUrl: form.providerLmsUrl.trim() } : {}) }
+                : initialProvider ? null : undefined,
             }
           : {}),
       },
@@ -859,6 +867,25 @@ export function CourseEditor({
                     <p className="text-xs text-muted-foreground mt-1">Taken off the sum of the level prices when a learner buys every level at once.</p>
                   </div>
                 )}
+              </div>
+              <div className="rounded-lg border border-border p-3 space-y-3">
+                <div>
+                  <p className="text-sm font-medium text-foreground">Certified by an external provider</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    For courses whose certificate is earned on the provider&apos;s own platform, such as ICDL or Cisco Networking Academy. Digitika then issues no certificate of its own: staff record the provider&apos;s certificate link from Classroom &gt; Grades, and the learner and guardian are sent it. Leave blank for a Digitika certificate.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Provider</label>
+                    <input value={form.providerName} onChange={(e) => set('providerName', e.target.value)} list="known-providers" placeholder="e.g. ICDL" className={INPUT_CLS} />
+                    <datalist id="known-providers">{KNOWN_PROVIDERS.map((p) => <option key={p} value={p} />)}</datalist>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Learner portal link (optional)</label>
+                    <input value={form.providerLmsUrl} onChange={(e) => set('providerLmsUrl', e.target.value)} placeholder="https://…" className={INPUT_CLS} />
+                  </div>
+                </div>
               </div>
               <div>
                 <label className="block text-xs font-medium text-muted-foreground mb-1">Price ({course.currency})</label>

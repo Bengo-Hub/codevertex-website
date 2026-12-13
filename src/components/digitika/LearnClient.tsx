@@ -46,6 +46,9 @@ interface ContentResponse {
   hasAccess: boolean;
   /** Paid, but a series level waiting for the previous level's certificate. */
   levelLock?: { locked: boolean; previous?: { id: string; name: string } } | null;
+  /** Certified on a provider's LMS (ICDL, Cisco): the certificate is collected there. */
+  externalProvider?: { name: string; lmsUrl?: string } | null;
+  certificate?: { url: string; external: boolean } | null;
   badges?: { name: string; emoji: string | null; kind: string; verifyToken: string }[];
   modules: Module[];
   progressPct: number;
@@ -448,15 +451,23 @@ export function LearnClient({ courseId, courseName }: { courseId: string; course
               </div>
             )}
 
-            {data.progressPct === 100 && (
+            {(data.progressPct === 100 || data.certificate) && (
               <div className="mt-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3.5 space-y-2">
                 <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                   <Award className="h-4 w-4" /> Course complete!
                 </p>
-                {certUrl ? (
-                  <a href={certUrl} className="text-xs font-semibold underline underline-offset-2 text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                {certUrl || data.certificate ? (
+                  <a href={data.certificate?.url ?? certUrl ?? '#'} className="text-xs font-semibold underline underline-offset-2 text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                     View your certificate <ChevronRight className="h-3 w-3" />
                   </a>
+                ) : data.externalProvider ? (
+                  <p className="text-xs text-emerald-700 dark:text-emerald-400">
+                    Your certificate is issued by {data.externalProvider.name}
+                    {data.externalProvider.lmsUrl && (
+                      <> on <a href={data.externalProvider.lmsUrl} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2">the course learner portal</a></>
+                    )}
+                    . Once you earn it, your instructor adds it here and we send you the link.
+                  </p>
                 ) : (
                                  <Button size="sm" disabled={busy} onClick={issueCertificate} className="w-full">
                     {busy ? (

@@ -525,6 +525,11 @@ model Certificate {
   courseName        String   @map("course_name")    // snapshot at issue time — survives course catalog edits
   issuedAt          DateTime @default(now()) @map("issued_at")
   revoked           Boolean  @default(false)
+  // Courses certified on a provider's own LMS (ICDL, Cisco): the certificate the learner earned
+  // there. When set, every download link opens it instead of the Digitika PDF.
+  externalUrl          String? @map("external_url")
+  externalProvider     String? @map("external_provider")
+  externalCredentialId String? @map("external_credential_id")
 
   studentUser StudentUser @relation(fields: [studentUserId], references: [id], onDelete: Cascade)
   course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)

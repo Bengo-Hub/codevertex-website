@@ -68,6 +68,8 @@ export interface CourseMetadata {
   badges?: import('@/lib/badge-rules').CourseBadges;
   /** Levelled series this course belongs to. See src/lib/course-series.ts. */
   series?: import('@/lib/course-series').CourseSeriesLink | null;
+  /** Certified on another organisation's LMS. See src/lib/external-provider.ts. */
+  externalProvider?: { name: string; lmsUrl?: string } | null;
   /** System-owned: last seed revision applied to this row. */
   _seedVersion?: number;
 }

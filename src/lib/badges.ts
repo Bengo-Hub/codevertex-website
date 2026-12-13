@@ -10,6 +10,7 @@ import { prisma } from '@/lib/db';
 import { publishBadgeAwarded } from '@/lib/events';
 import { noticePeople, type StudentContacts } from '@/lib/notice-contacts';
 import { issueCertificate, lessonCompletion, siteUrl } from '@/lib/certificates';
+import { externalProviderOf } from '@/lib/external-provider';
 import {
   badgeForQuizLesson,
   courseBadges,
@@ -120,7 +121,11 @@ export async function checkCourseCompletion(student: StudentContacts, course: Co
         evidence: { narrative: `Completed every lesson of ${course.name}.` },
       })
     : null;
-  const certificate = cfg.autoCertificate === false ? null : await issueCertificate(student, course, { notify: opts.notify });
+  // A course certified on a provider's LMS (ICDL, Cisco) gets its certificate there; staff record
+  // that link (record-external-certificate), so no Digitika certificate is issued here.
+  const certificate = cfg.autoCertificate === false || externalProviderOf(course.metadata)
+    ? null
+    : await issueCertificate(student, course, { notify: opts.notify });
   return { complete: true as const, level, certificate };
 }
 

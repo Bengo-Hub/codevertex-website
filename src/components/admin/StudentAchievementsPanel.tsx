@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { courseBadges, shouldNotify, type BadgeDef } from '@/lib/badge-rules';
 import { seriesOf } from '@/lib/course-series';
+import { externalProviderOf, type ExternalProvider } from '@/lib/external-provider';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { digitikaPerm, hasBypassRole, hasDigitikaPermission } from '@/lib/digitika-rbac-catalog';
 
@@ -29,7 +30,17 @@ interface Award {
   awardedBy: string;
 }
 interface Assessment { id: string; courseId: string; title: string; kind: string; score: number; maxScore: number; assessedOn: string; remarks: string | null }
-interface Certificate { id: string; courseId: string; certificateNumber: string; issuedAt: string; verifyToken: string; revoked: boolean }
+interface Certificate {
+  id: string;
+  courseId: string;
+  certificateNumber: string;
+  issuedAt: string;
+  verifyToken: string;
+  revoked: boolean;
+  externalUrl?: string | null;
+  externalProvider?: string | null;
+  externalCredentialId?: string | null;
+}
 
 const inputCls = 'w-full h-9 text-sm rounded-lg border border-input bg-background px-3 text-foreground focus:outline-none focus:ring-2 focus:ring-ring';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -62,6 +73,9 @@ export function StudentAchievementsPanel({
   const [doneOn, setDoneOn] = useState(today());
   const [completeNotify, setCompleteNotify] = useState(true);
   const [seriesLevel, setSeriesLevel] = useState(0);
+  // Courses certified on a provider's LMS (ICDL, Cisco): staff paste the earned certificate's link.
+  const [provider, setProvider] = useState<ExternalProvider | null>(null);
+  const [ext, setExt] = useState({ url: '', credentialId: '', issuedOn: today(), notify: true });
   const user = useAuthStore((s) => s.user);
   const canUnlock =
     hasBypassRole(user?.roles, user?.is_platform_owner, user?.tenant_slug) ||
@@ -84,6 +98,7 @@ export function StudentAchievementsPanel({
       const parsed = courseBadges(course.metadata);
       setCfg(parsed);
       setSeriesLevel(seriesOf(course)?.level ?? 0);
+      setProvider(externalProviderOf(course.metadata));
       setDefs([...parsed.definitions, ...(parsed.levelBadge ? [{ ...parsed.levelBadge, kind: 'level' as const }] : [])]);
     }
     setLoading(false);
@@ -242,12 +257,16 @@ export function StudentAchievementsPanel({
         {cert ? (
           <p className="text-sm flex-1">
             <BadgeCheck className="inline h-4 w-4 text-emerald-500 mr-1" />
-            Certificate <a href={`/certificates/${cert.verifyToken}`} target="_blank" rel="noreferrer" className="font-mono underline">{cert.certificateNumber}</a> issued {fmt(cert.issuedAt)}.
+            Certificate <a href={`/certificates/${cert.verifyToken}`} target="_blank" rel="noreferrer" className="font-mono underline">{cert.certificateNumber}</a> issued {fmt(cert.issuedAt)}
+            {cert.externalUrl && (
+              <> from {cert.externalProvider}: <a href={cert.externalUrl} target="_blank" rel="noreferrer" className="underline">open on {cert.externalProvider} <ExternalLink className="inline h-3 w-3" /></a></>
+            )}.
           </p>
         ) : (
           <>
             <p className="text-sm flex-1 min-w-60">
-              {progressPct < 100 ? 'Finished the level in class? Credit the remaining lessons. This awards' : 'Every lesson is done. Completing the level awards'} the session badges silently, then the level badge and the certificate{completeNotify ? ', and notifies the learner and guardian' : ''}.
+              {progressPct < 100 ? 'Finished the level in class? Credit the remaining lessons. This awards' : 'Every lesson is done. Completing the level awards'} the session badges silently, then the level badge{provider ? '' : ' and the certificate'}{completeNotify ? ', and notifies the learner and guardian' : ''}.
+              {provider && ` ${provider.name} issues the certificate on its own platform; record its link below.`}
             </p>
             <input type="date" value={doneOn} onChange={(e) => setDoneOn(e.target.value)} className={cn(inputCls, 'w-40')} />
             <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={completeNotify} onChange={(e) => setCompleteNotify(e.target.checked)} /> Notify</label>
@@ -265,6 +284,59 @@ export function StudentAchievementsPanel({
           </>
         )}
       </section>
+
+      {provider && (
+        <section className="lg:col-span-2 rounded-xl border border-border bg-card p-4 space-y-3">
+          <p className="flex items-center gap-2 text-sm font-semibold">
+            <ExternalLink className="h-4 w-4 text-primary" /> {cert?.externalUrl ? 'Update' : 'Record'} the {provider.name} certificate
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Paste the link to the certificate the learner earned on {provider.name}
+            {provider.lmsUrl && <> (<a href={provider.lmsUrl} target="_blank" rel="noreferrer" className="underline">learner portal</a>)</>}.
+            {ext.notify ? ' The learner and their guardian get it by email and WhatsApp.' : ''}
+            {seriesLevel > 0 ? ' The next level of the series opens with it.' : ''}
+          </p>
+          <div className="grid gap-2 sm:grid-cols-[1fr_12rem_10rem]">
+            <input
+              value={ext.url}
+              onChange={(e) => setExt({ ...ext, url: e.target.value })}
+              placeholder={cert?.externalUrl ?? 'https://… certificate link'}
+              className={inputCls}
+              type="url"
+            />
+            <input
+              value={ext.credentialId}
+              onChange={(e) => setExt({ ...ext, credentialId: e.target.value })}
+              placeholder={cert?.externalCredentialId ?? 'Credential ID (optional)'}
+              className={inputCls}
+            />
+            <input type="date" value={ext.issuedOn} max={today()} onChange={(e) => setExt({ ...ext, issuedOn: e.target.value })} className={inputCls} />
+          </div>
+          <div className="flex items-center justify-end gap-3">
+            <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={ext.notify} onChange={(e) => setExt({ ...ext, notify: e.target.checked })} /> Notify</label>
+            <Button
+              size="sm"
+              disabled={busy !== null || !ext.url.trim()}
+              onClick={async () => {
+                const ok = await act(
+                  'external',
+                  {
+                    action: 'record-external-certificate',
+                    url: ext.url.trim(),
+                    credentialId: ext.credentialId.trim() || undefined,
+                    issuedOn: cert ? undefined : ext.issuedOn,
+                    notify: ext.notify,
+                  },
+                  ext.notify ? 'Certificate saved and the link sent' : 'Certificate saved',
+                );
+                if (ok) setExt({ url: '', credentialId: '', issuedOn: today(), notify: true });
+              }}
+            >
+              {busy === 'external' ? <Loader2 className="h-4 w-4 animate-spin" /> : cert?.externalUrl ? 'Update link' : 'Save certificate'}
+            </Button>
+          </div>
+        </section>
+      )}
 
       {seriesLevel > 1 && canUnlock && (
         <section className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-3">

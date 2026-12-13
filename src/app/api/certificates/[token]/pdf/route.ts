@@ -13,6 +13,8 @@ export async function GET(
   if (!cert || cert.revoked) {
     return NextResponse.json({ error: 'Certificate not found' }, { status: 404 });
   }
+  // Earned on a provider's LMS (ICDL, Cisco): every download link opens the provider's certificate.
+  if (cert.externalUrl) return NextResponse.redirect(cert.externalUrl, 302);
 
   // Behind the proxy req.url is the pod's own address (0.0.0.0:3000), so the public site URL is used.
   const verifyUrl = `${siteUrl()}/certificates/${cert.verifyToken}`;

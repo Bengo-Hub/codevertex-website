@@ -7,6 +7,7 @@ import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { awardBadge, checkCourseCompletion, revokeBadge } from '@/lib/badges';
 import { issueCertificate, lessonCompletion } from '@/lib/certificates';
 import { BADGE_KINDS, courseBadges, findBadgeDef } from '@/lib/badge-rules';
+import { externalCertificateUrlSchema, externalProviderOf } from '@/lib/external-provider';
 
 // GET  /api/admin/students/[studentId]/achievements  badges, assessments and certificates
 // POST /api/admin/students/[studentId]/achievements  one action (see actionSchema)
@@ -60,6 +61,15 @@ const actionSchema = z.discriminatedUnion('action', [
   }),
   z.object({ action: z.literal('issue-certificate'), courseId: z.string().min(1), allowIncomplete: z.boolean().default(false) }),
   z.object({ action: z.literal('unlock-level'), courseId: z.string().min(1) }),
+  // A course certified on a provider's LMS (ICDL, Cisco): the certificate the learner earned there.
+  z.object({
+    action: z.literal('record-external-certificate'),
+    courseId: z.string().min(1),
+    url: externalCertificateUrlSchema,
+    credentialId: z.string().trim().max(120).optional(),
+    issuedOn: day.optional(),
+    notify: z.boolean().default(true),
+  }),
 ]);
 
 async function paidEnrollment(studentId: string, courseId: string) {
@@ -192,11 +202,39 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
       if (!hasPermission(session, digitikaPerm('certificates', 'manage'))) {
         return NextResponse.json({ error: 'Forbidden', permission: digitikaPerm('certificates', 'manage') }, { status: 403 });
       }
+      const provider = externalProviderOf(course.metadata);
+      if (provider) {
+        return NextResponse.json(
+          { error: `${course.name} is certified by ${provider.name}. Record the certificate link from ${provider.name} instead.` },
+          { status: 400 }
+        );
+      }
       const { complete, done, total } = await lessonCompletion(sid, course.id);
       if (!complete && !body.allowIncomplete) {
         return NextResponse.json({ error: 'Course not yet complete', completedLessons: done, totalLessons: total }, { status: 400 });
       }
       const { certificate, created } = await issueCertificate(student, course);
+      return NextResponse.json(certificate, { status: created ? 201 : 200 });
+    }
+
+    case 'record-external-certificate': {
+      if (!hasPermission(session, digitikaPerm('certificates', 'manage'))) {
+        return NextResponse.json({ error: 'Forbidden', permission: digitikaPerm('certificates', 'manage') }, { status: 403 });
+      }
+      const provider = externalProviderOf(course.metadata);
+      if (!provider) {
+        return NextResponse.json(
+          { error: `${course.name} is certified by Digitika. Set its external provider on the course first.` },
+          { status: 400 }
+        );
+      }
+      // Recording it again with a new link updates the certificate and resends the notice. A
+      // first record also opens the next level of a series, like any certificate.
+      const { certificate, created } = await issueCertificate(student, course, {
+        notify: body.notify,
+        external: { url: body.url, provider: provider.name, credentialId: body.credentialId },
+        issuedAt: body.issuedOn ? new Date(`${body.issuedOn}T12:00:00Z`) : undefined,
+      });
       return NextResponse.json(certificate, { status: created ? 201 : 200 });
     }
 

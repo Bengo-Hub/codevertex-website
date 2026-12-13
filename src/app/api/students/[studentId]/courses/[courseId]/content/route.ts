@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { resolvePaidAccess } from '@/lib/digitika-access';
+import { externalProviderOf } from '@/lib/external-provider';
 
 export async function GET(
   _req: NextRequest,
@@ -67,17 +68,27 @@ export async function GET(
     0
   );
 
-  const badges = await prisma.badgeAward.findMany({
-    where: { studentUserId: student.id, courseId, revoked: false },
-    orderBy: { issuedAt: 'asc' },
-    select: { name: true, emoji: true, kind: true, verifyToken: true },
-  });
+  const [badges, course, certificate] = await Promise.all([
+    prisma.badgeAward.findMany({
+      where: { studentUserId: student.id, courseId, revoked: false },
+      orderBy: { issuedAt: 'asc' },
+      select: { name: true, emoji: true, kind: true, verifyToken: true },
+    }),
+    prisma.course.findUnique({ where: { id: courseId }, select: { metadata: true } }),
+    prisma.certificate.findFirst({
+      where: { studentUserId: student.id, courseId, revoked: false },
+      select: { verifyToken: true, externalUrl: true },
+    }),
+  ]);
 
   return NextResponse.json({
     hasAccess,
     // Set when the learner paid for this level but the previous level is not finished yet.
     levelLock: levelLock.locked ? levelLock : null,
     badges,
+    // Certified on a provider's LMS (ICDL, Cisco): the learner collects the certificate there.
+    externalProvider: externalProviderOf(course?.metadata),
+    certificate: certificate ? { url: `/certificates/${certificate.verifyToken}`, external: Boolean(certificate.externalUrl) } : null,
     modules: shaped,
     progressPct: totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0,
     completedLessons,

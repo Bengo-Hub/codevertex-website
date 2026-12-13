@@ -28,13 +28,17 @@ export default async function VerifyCertificatePage({
             <div>
               <h1 className="text-xl font-bold">Certificate Verified</h1>
               <p className="text-sm text-muted-foreground mt-1">
-                This is a genuine Digitika Academy certificate.
+                {cert.externalUrl
+                  ? `Earned on ${cert.externalProvider ?? 'the provider'}'s platform through Digitika Academy.`
+                  : 'This is a genuine Digitika Academy certificate.'}
               </p>
             </div>
             <div className="rounded-lg bg-muted/50 p-4 text-left text-sm space-y-1.5">
               <p><span className="text-muted-foreground">Student:</span> <span className="font-medium">{cert.studentName}</span></p>
               <p><span className="text-muted-foreground">Course:</span> <span className="font-medium">{cert.courseName}</span></p>
               <p><span className="text-muted-foreground">Certificate No:</span> <span className="font-mono">{cert.certificateNumber}</span></p>
+              {cert.externalProvider && <p><span className="text-muted-foreground">Awarded by:</span> <span className="font-medium">{cert.externalProvider}</span></p>}
+              {cert.externalCredentialId && <p><span className="text-muted-foreground">Credential ID:</span> <span className="font-mono">{cert.externalCredentialId}</span></p>}
               <p><span className="text-muted-foreground">Issued:</span> {cert.issuedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             </div>
             <a
@@ -42,14 +46,14 @@ export default async function VerifyCertificatePage({
               target="_blank"
               className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold"
             >
-              <Download className="h-4 w-4" /> Download PDF
+              <Download className="h-4 w-4" /> {cert.externalUrl ? `Open certificate on ${cert.externalProvider ?? 'provider site'}` : 'Download PDF'}
             </a>
             <a
               href={linkedInAddUrl({
                 name: cert.courseName,
                 issuedAt: cert.issuedAt,
                 url: `${siteUrl()}/certificates/${token}`,
-                certId: cert.certificateNumber,
+                certId: cert.externalCredentialId ?? cert.certificateNumber,
               })}
               target="_blank"
               rel="noopener noreferrer"
