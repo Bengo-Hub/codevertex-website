@@ -4,6 +4,7 @@ node_modules/
 .env
 *.log
 dist/
+resources/
 .DS_Store
 
 /src/generated/prisma
