@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { marketflow, enquirySource } from '@/lib/marketflow';
 import { prisma } from '@/lib/db';
-import { classifyEnquiry } from '@/config/enquiry-classification';
+import { applicationKind, classifyEnquiry } from '@/config/enquiry-classification';
 import { checkSpam } from '@/lib/spam-guard';
 import { publishContactReceived } from '@/lib/events';
 import { normalisePhone } from '@/lib/phone-countries';
@@ -70,12 +70,12 @@ export async function POST(req: NextRequest) {
     // Attachment applications, job enquiries and businesses offering services are not sales leads
     // (owner, 2026-11-24): they go to the applications store, never to MarketFlow. A real enquiry
     // is a lead in MarketFlow (the CRM owns leads); a person who wrote before keeps one lead.
-    const kind = classifyEnquiry({ form: data.source, service: data.service, message: data.message });
-    let markSent: () => Promise<unknown>;
+    let kind = classifyEnquiry({ form: data.source, service: data.service, message: data.message });
+    let markSent: () => Promise<unknown> = async () => undefined;
     // The id MarketFlow's Conversions API uses for this lead, so the browser pixel's Lead matches it.
     let eventId: string | undefined;
     if (kind === 'lead') {
-      const { lead } = await marketflow.captureLead({
+      const { lead, not_a_lead: refused } = await marketflow.captureLead({
         name: data.name,
         email: data.email,
         phone: data.phone,
@@ -92,9 +92,15 @@ export async function POST(req: NextRequest) {
         utm_medium: data.attribution?.utm_medium,
         utm_campaign: data.attribution?.utm_campaign,
       });
-      if (lead.tenant_id) eventId = leadEventId(lead.tenant_id, lead.id);
-      markSent = () => marketflow.patchLead(lead.id, { metadata: { notice_sent_at: new Date().toISOString() } });
-    } else {
+      // MarketFlow's own filter refused it: it is an application after all. A known customer has no
+      // lead either (the enquiry is on their contact), and there is nothing to mark then.
+      if (refused) kind = applicationKind(refused);
+      if (lead) {
+        if (lead.tenant_id) eventId = leadEventId(lead.tenant_id, lead.id);
+        markSent = () => marketflow.patchLead(lead.id, { metadata: { notice_sent_at: new Date().toISOString() } });
+      }
+    }
+    if (kind !== 'lead') {
       const app = await prisma.application.create({
         data: { kind, name: data.name, email: data.email, phone: data.phone, service: data.service || null, message: data.message, form: data.source },
         select: { id: true },
@@ -102,7 +108,7 @@ export async function POST(req: NextRequest) {
       markSent = () => prisma.application.update({ where: { id: app.id }, data: { noticeSentAt: new Date() } });
     }
     // A business pitching its services gets no acknowledgement.
-    if (kind === 'service_offer') return NextResponse.json({ success: true });
+    if (kind === 'service_offer') return NextResponse.json({ success: true, lead: false });
 
     // notifications-api acknowledges the visitor by email and WhatsApp and emails the team.
     // The send time is recorded so an unsent notice can be resent from /admin/contacts.
@@ -125,7 +131,7 @@ export async function POST(req: NextRequest) {
       console.error('[contact] acknowledgement not published', kind);
     }
 
-    return NextResponse.json({ success: true, ...(eventId ? { event_id: eventId } : {}) });
+    return NextResponse.json({ success: true, lead: kind === 'lead', ...(eventId ? { event_id: eventId } : {}) });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: err.issues }, { status: 400 });

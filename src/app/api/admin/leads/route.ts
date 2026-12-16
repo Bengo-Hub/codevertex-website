@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   }
   const d = parsed.data;
   try {
-    const { lead, created } = await marketflow.captureLead({
+    const { lead, created, not_a_lead: refused } = await marketflow.captureLead({
       name: d.name,
       email: d.email || null,
       phone: d.phone || null,
@@ -63,6 +63,12 @@ export async function POST(req: NextRequest) {
         ...(d.notes ? { notes: d.notes } : {}),
       },
     });
+    if (!lead) {
+      const error = refused
+        ? 'This reads as an attachment, job or service enquiry, so it was not saved as a lead.'
+        : 'This person is already a customer. The enquiry is on their contact in MarketFlow.';
+      return NextResponse.json({ error }, { status: 409 });
+    }
     return NextResponse.json({ ...toAdminLead(lead), existing: !created }, { status: created ? 201 : 200 });
   } catch (err) {
     console.error('[admin/leads] create', err);

@@ -387,7 +387,13 @@ export const INTEGRATION_TOPICS: { value: string; label: string }[] = [
   { value: 'other_integration', label: 'Another integration, or not sure' },
 ];
 
-/** The contact form's "What is it about?" list, in groups: products, integrations, services. */
+/** People who want to work or train here. These enquiries are applications, never sales leads. */
+export const CAREER_TOPICS: { value: string; label: string }[] = [
+  { value: 'attachment', label: 'Industrial attachment or internship' },
+  { value: 'job', label: 'A job at Codevertex' },
+];
+
+/** The contact form's "What is it about?" list, in groups: products, integrations, services, careers. */
 export const ENQUIRY_GROUPS: { label: string; topics: { value: string; label: string }[] }[] = [
   {
     label: 'Our products',
@@ -398,6 +404,7 @@ export const ENQUIRY_GROUPS: { label: string; topics: { value: string; label: st
     label: 'Services',
     topics: [...SERVICE_PILLARS.map((s) => ({ value: s.id, label: s.name })), { value: 'other', label: 'Something else' }],
   },
+  { label: 'Attachment, internships and jobs', topics: CAREER_TOPICS },
 ];
 
 /** Every option of the contact form's list, flat, for lookups. */

@@ -18,6 +18,26 @@ const DEFAULT_SERVICE_OFFER_KEYWORDS = [
   'our services include', 'outsource', 'white label partner', 'seo services', 'we offer our services', 'projects for clients worldwide',
 ];
 
+// A phrase list misses the next wording ("apply for my attachments"), so these patterns also read
+// how applicants write. They run on lower-case words with the punctuation removed. A file
+// attachment ("see my attachment", "thanks for the attachment", "email attachments") is not one.
+// marketflow-api's internal/modules/leads/nonlead.go holds the same patterns: change both.
+const APPLICANT_PATTERNS: { kind: EnquiryKind; re: RegExp }[] = [
+  { kind: 'attachment', re: /\b(apply|applying|applied|application|request|requesting|looking|seeking|searching|interested|opportunity|chance|place|position|placement|slot|space|vacancy|enquire|inquire|enquiring|inquiring)( \w+){0,2} (for|in|about|on)( (a|an|my|our|his|her|industrial|student|school|college|university|\w+ months?|\w+ weeks?|ict|it))* attachments?\b/ },
+  { kind: 'attachment', re: /\battachments? (opportunit(y|ies)|places?|placements?|positions?|vacanc(y|ies)|slots?|program(me)?s?|applications?|students?|intake)\b/ },
+  { kind: 'attachment', re: /\b(industrial|student|school|college) attachments?\b/ },
+  { kind: 'attachment', re: /\b(intern|internships?|attachee)\b/ },
+  { kind: 'job', re: /\b(am|i m|im|to|i) (apply|applying) for (a|an|the|any|your)( \w+){0,3} (jobs?|role|position|vacancy)\b/ },
+];
+
+/** The contact form's topics for applicants (CAREER_TOPICS in services.ts). */
+const APPLICANT_TOPICS: Record<string, EnquiryKind> = { attachment: 'attachment', internship: 'attachment', job: 'job' };
+
+/** MarketFlow's not_a_lead answer as an enquiry kind; anything it adds later is a job enquiry. */
+export function applicationKind(notALead: string): EnquiryKind {
+  return notALead === 'attachment' || notALead === 'service_offer' ? notALead : 'job';
+}
+
 function list(env: string | undefined, fallback: string[]): string[] {
   const v = (env ?? '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   return v.length ? v : fallback;
@@ -38,10 +58,13 @@ export function classifyEnquiry(
   keywords = ENQUIRY_KEYWORDS,
 ): EnquiryKind {
   if (input.form === 'attachment') return 'attachment';
+  const topic = APPLICANT_TOPICS[(input.service ?? '').trim().toLowerCase()];
+  if (topic) return topic;
   const text = ` ${(input.service ?? '').toLowerCase()} ${(input.message ?? '').toLowerCase()} `.replace(/\s+/g, ' ');
   const has = (words: string[]) => words.some((w) => text.includes(w));
   if (has(keywords.attachment)) return 'attachment';
   if (has(keywords.job)) return 'job';
   if (has(keywords.serviceOffer)) return 'service_offer';
-  return 'lead';
+  const words = text.replace(/[^\p{L}\p{N}]+/gu, ' ');
+  return APPLICANT_PATTERNS.find((p) => p.re.test(words))?.kind ?? 'lead';
 }

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { checkSpam } from '@/lib/spam-guard';
 import { marketflow } from '@/lib/marketflow';
 import { prisma } from '@/lib/db';
-import { classifyEnquiry } from '@/config/enquiry-classification';
+import { applicationKind, classifyEnquiry, type EnquiryKind } from '@/config/enquiry-classification';
 
 const schema = z.object({
   name: z.string().trim().max(120).optional(),
@@ -29,17 +29,19 @@ export async function POST(req: NextRequest) {
     }
 
     // Someone asking for attachment or a job, or pitching their own services, is not a lead.
+    const keepApplication = async (kind: EnquiryKind) => {
+      if (kind === 'service_offer' || !data.email) return;
+      await prisma.application.create({
+        data: { kind, name: data.name || data.email, email: data.email, phone: data.phone ?? null, service: data.topic ?? null, message: data.notes || data.topic || '', form: data.source },
+      });
+    };
     const kind = classifyEnquiry({ service: data.topic, message: [data.topic, data.notes].filter(Boolean).join(' ') });
     if (kind !== 'lead') {
-      if (kind !== 'service_offer' && data.email) {
-        await prisma.application.create({
-          data: { kind, name: data.name || data.email, email: data.email, phone: data.phone ?? null, service: data.topic ?? null, message: data.notes || data.topic || '', form: data.source },
-        });
-      }
+      await keepApplication(kind);
       return NextResponse.json({ success: true });
     }
 
-    await marketflow.captureLead({
+    const { not_a_lead: refused } = await marketflow.captureLead({
       name: data.name,
       email: data.email,
       phone: data.phone,
@@ -50,6 +52,7 @@ export async function POST(req: NextRequest) {
         ...(data.notes ? { notes: data.notes } : {}),
       },
     });
+    if (refused) await keepApplication(applicationKind(refused));
 
     return NextResponse.json({ success: true });
   } catch (err) {

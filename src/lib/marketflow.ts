@@ -124,9 +124,13 @@ export const marketflow = {
       `/internal/leads/stats${query(q)}`,
     ),
   getLead: (id: string) => call<{ lead: MFLead }>('GET', `/internal/leads/${encodeURIComponent(id)}`).then((r) => r.lead),
-  /** Creates the lead, or records the submission on the person's existing lead (same email or phone). */
+  /**
+   * Creates the lead, or records the submission on the person's existing lead (same email or phone).
+   * lead is null when MarketFlow kept none: not_a_lead says why (attachment, job, service_offer),
+   * and a known customer's enquiry goes on their contact.
+   */
   captureLead: (l: LeadInput) =>
-    call<{ lead: MFLead; created: boolean }>('POST', '/internal/leads', {
+    call<{ lead: MFLead | null; created: boolean; not_a_lead?: string }>('POST', '/internal/leads', {
       service_origin: 'codevertex-website',
       source: l.source,
       email: l.email || undefined,

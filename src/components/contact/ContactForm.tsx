@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -81,8 +82,9 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         }),
       });
       if (res.ok) {
-        const answer = (await res.json().catch(() => ({}))) as { event_id?: string };
-        trackLead({ form: 'contact', service: data.service, eventId: answer.event_id });
+        const answer = (await res.json().catch(() => ({}))) as { event_id?: string; lead?: boolean };
+        // An application is not a conversion, so the ad platforms never hear about it.
+        if (answer.lead !== false) trackLead({ form: 'contact', service: data.service, eventId: answer.event_id });
         setSentTo(data.name.split(' ')[0]);
         reset({ countryCode: data.countryCode, service: '' });
         return;
@@ -148,6 +150,17 @@ export function ContactForm({ initialService }: { initialService?: string }) {
             </optgroup>
           ))}
         </select>
+        {watch('service') === 'attachment' && (
+          <p className="text-sm text-muted-foreground mt-1.5">
+            The <Link href="/careers/attachment" className="text-primary underline underline-offset-2">attachment application form</Link> asks
+            for your school, course and dates, so we can answer you faster.
+          </p>
+        )}
+        {watch('service') === 'job' && (
+          <p className="text-sm text-muted-foreground mt-1.5">
+            See the <Link href="/careers" className="text-primary underline underline-offset-2">open roles</Link> and apply there if one fits you.
+          </p>
+        )}
       </div>
 
       <div>

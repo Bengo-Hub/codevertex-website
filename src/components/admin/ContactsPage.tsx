@@ -71,6 +71,18 @@ export function ContactsPage() {
     load();
   }
 
+  async function moveToApplications(row: Contact, kind: string) {
+    const res = await authedFetch(`/api/admin/contacts/${row.id}/application`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) toast.success(`${row.name} is under Applications now and no longer a lead`);
+    else toast.error(body.error ?? 'Could not move the enquiry');
+    load();
+  }
+
   const waLink = (phone: string) => `https://wa.me/${phone.replace(/[^\d]/g, '').replace(/^0/, '254')}`;
 
   const columns: Column<Contact>[] = [
@@ -142,6 +154,17 @@ export function ContactsPage() {
           )}
           {row.phone && view === 'enquiries' && (
             <button onClick={() => resend(row)} disabled={resending === row.id} title={row.noticeSentAt ? 'Send the acknowledgement again' : 'Send the acknowledgement'} className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><RotateCw className={`h-3.5 w-3.5 ${resending === row.id ? 'animate-spin' : ''}`} /></button>
+          )}
+          {view === 'enquiries' && (
+            <select
+              value=""
+              onChange={(e) => moveToApplications(row, e.target.value)}
+              aria-label={`${row.name} is not a lead: move to applications`}
+              className="rounded-lg border border-border bg-background px-1.5 py-1 text-xs text-muted-foreground"
+            >
+              <option value="" disabled>Not a lead</option>
+              {Object.entries(KIND_LABEL).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+            </select>
           )}
           <button onClick={() => setDeleting(row)} title="Delete" className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
         </div>
