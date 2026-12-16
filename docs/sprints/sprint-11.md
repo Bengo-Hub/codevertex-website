@@ -14,12 +14,12 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] Career paths: public pages, admin editor, learner view, path badge and certificate.
 - [x] The student dashboard lists every course a learner is on. It used to show only the newest.
 - [x] Learner code that never ends is stopped with a clear message. It used to freeze the whole page.
-- [x] 44 courses have their full lessons, labs and quizzes on the website. 27 new courses are on sale.
+- [x] 46 courses have their full lessons, labs and quizzes on the website. 27 new courses are on sale.
 - [x] Career path pages show the route as a map, with course pictures, and a phone layout of their own.
 - [x] The admin Course Content page shows labs and practice lessons. It used to crash on them.
 - [x] "View as learner" on the Course Content page: staff read any course, hidden ones included, the way a learner sees it. Labs run, quiz answers can be shown, nothing is saved.
 - [x] Lesson text, blog posts and the legal pages show headings, lists and tables properly. The typography plugin was installed but never loaded.
-- [x] 18 course covers redrawn, because their photos did not show the subject. Each one now shows what the learner makes or works with.
+- [x] 18 course covers redrawn, because their photos did not show the subject. The old photos are deleted. Each one now shows what the learner makes or works with.
 - [x] A course page can show a mind map of its subject. Cloud & DevOps has a CI/CD one.
 
 ## Known limits
@@ -27,7 +27,7 @@ instructor, and career paths that show what to take next. Details are in integra
 - pandas, R and Tailwind load from their own CDNs, so those labs need a working connection.
 
 ## Open
-- [ ] Write the content for DevOps, Cybersecurity, AI for Business, Machine Learning and CCNA Exam Prep. They are on sale with no lessons yet.
+- [ ] Write the content for DevOps, Cybersecurity and Machine Learning. They are on sale with no lessons yet. (CCNA Exam Prep and AI for Business are done.)
 - [ ] Explanations for about 1,750 quiz questions, capstones with marking guides, and a check of every course against current sources.
 - [ ] Data Science: replace the workbooks that came from another school, then upload it.
 - [ ] Prices for Android Level 2, Data Science and Data Protection.
