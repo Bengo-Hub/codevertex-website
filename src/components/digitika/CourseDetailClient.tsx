@@ -279,7 +279,7 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
                   </div>
                   <div>
                     <p className="text-sm font-bold text-foreground">You'll earn a certificate</p>
-                    <p className="text-xs text-muted-foreground">Recognised across East African employers and institutions</p>
+                    <p className="text-xs text-muted-foreground">It carries a link where any employer can check that it is genuine</p>
                   </div>
                 </div>
 
