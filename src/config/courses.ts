@@ -13,52 +13,50 @@ export type { InstallmentPlan, WeeklyModule, Testimonial, CourseMetadata } from 
 // plus CC0 photos. Sources are listed in docs/image-credits.md.
 // Licence credits for covers that need one, keyed by image path; shown behind PhotoCredit.
 const DEV_PHOTO_CREDIT = 'Photo: JMcRae-WMF, CC BY-SA 4.0, via Wikimedia Commons, edited with the Codevertex screen added. This image is shared under CC BY-SA 4.0.';
-const HACKATHON_PHOTO_CREDIT = 'Photo: Yacoub Doungous, Wikimania 2025 Hackathon, Nairobi, CC BY 4.0, via Wikimedia Commons, cropped.';
 export const COURSE_COVER_CREDITS: Record<string, string> = {
-  '/images/courses/fullstack.jpg': DEV_PHOTO_CREDIT,
   '/images/courses/full-stack-web-development.jpg': DEV_PHOTO_CREDIT,
   '/images/courses/mobile-dev.jpg': DEV_PHOTO_CREDIT,
-  '/images/courses/python-django.jpg': HACKATHON_PHOTO_CREDIT,
-  '/images/courses/data-analyst.jpg': HACKATHON_PHOTO_CREDIT,
 };
 
 export const COURSE_COVER_IMAGES: Record<string, string> = {
   // Software Engineering
   'code-starter':   '/images/courses/code-starter.jpg',
-  'fullstack':      '/images/courses/fullstack.jpg',
+  'fullstack':      '/images/courses/full-stack-web-development.jpg',
   'mobile-dev':     '/images/courses/mobile-dev.jpg',
-  'devops':         '/images/courses/devops.jpg',
+  'devops':         '/images/courses/devops.webp',
   'cybersec':       '/images/courses/cybersec.jpg',
-  'kids-scratch':   '/images/courses/kids-scratch.jpg',
-  'teens-web':      '/images/courses/teens-web.jpg',
+  'kids-scratch':   '/images/courses/kids-scratch.webp',
+  'kids-scratch-l2': '/images/courses/kids-scratch-l2.webp',
+  'kids-scratch-l3': '/images/courses/kids-scratch-l3.webp',
+  'teens-web':      '/images/courses/teens-web.webp',
   'kids-games':     '/images/courses/kids-games.jpg',
   'kids-robotics-ai': '/images/courses/kids-robotics-ai.jpg',
   // ICDL (Levels 1–5)
-  'icdl-l1':       '/images/courses/icdl-l1.jpg',
-  'icdl-l2':       '/images/courses/icdl-l2.jpg',
-  'icdl-l3':       '/images/courses/icdl-l3.jpg',
-  'icdl-l4':       '/images/courses/icdl-l4.jpg',
-  'icdl-l5':       '/images/courses/icdl-l5.jpg',
+  'icdl-l1':       '/images/courses/icdl-l1.webp',
+  'icdl-l2':       '/images/courses/icdl-l2.webp',
+  'icdl-l3':       '/images/courses/icdl-l3.webp',
+  'icdl-l4':       '/images/courses/icdl-l4.webp',
+  'icdl-l5':       '/images/courses/icdl-l5.webp',
   // CCNA
   'ccna-1':        '/images/courses/ccna-1.jpg',
   'ccna-2':        '/images/courses/ccna-2.jpg',
-  'ccna-3':        '/images/courses/ccna-3.jpg',
-  'ccna-cert':     '/images/courses/ccna-cert.jpg',
+  'ccna-3':        '/images/courses/ccna-3.webp',
+  'ccna-cert':     '/images/courses/ccna-cert.webp',
   // AI
   'ai-fundamentals': '/images/courses/ai-fundamentals.jpg',
-  'ml-python':       '/images/courses/ml-python.jpg',
-  'genai-llm':       '/images/courses/genai-llm.jpg',
-  'ai-business':     '/images/courses/ai-business.jpg',
+  'ml-python':       '/images/courses/ml-python.webp',
+  'genai-llm':       '/images/courses/genai-llm.webp',
+  'ai-business':     '/images/courses/ai-business.webp',
   // Data Analytics
   'data-python':          '/images/courses/data-python.jpg',
   'power-bi':             '/images/courses/power-bi.jpg',
   'sql-db':               '/images/courses/sql-db.jpg',
-  'advanced-analytics':   '/images/courses/advanced-analytics.jpg',
-  'data-analyst':         '/images/courses/data-analyst.jpg',
+  'advanced-analytics':   '/images/courses/advanced-analytics.webp',
+  'data-analyst':         '/images/courses/data-analyst.webp',
   // Courses created in admin (Dec 2026)
   'digital-skills-launchpad': '/images/courses/digital-skills-launchpad.jpg',
   'it-support-engineer':      '/images/courses/it-support-engineer.jpg',
-  'python-django':            '/images/courses/python-django.jpg',
+  'python-django':            '/images/courses/python-django.webp',
 };
 
 // Categories are DB rows now (course_categories, edited in /admin/courses). Server code

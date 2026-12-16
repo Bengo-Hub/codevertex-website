@@ -33,9 +33,19 @@ export interface Testimonial {
  * admin course editor. Keys starting with "_" are system-owned (e.g. _seedVersion) and
  * are never exposed to or overwritten by the admin editor.
  */
+/** The course subject as one picture: a centre and its branches. */
+export interface CourseMindMap {
+  title: string;
+  centre: string;
+  intro?: string;
+  branches: { title: string; items: string[] }[];
+}
+
 export interface CourseMetadata {
   /** Week-by-week curriculum shown on the course page. */
   curriculum?: WeeklyModule[];
+  /** Mind map shown on the course page. null or absent hides it. */
+  mindMap?: CourseMindMap | null;
   /** Course-specific testimonials (falls back to none). */
   testimonials?: Testimonial[];
   /** Show the shared alumni-companies strip on the course page. On unless set to false. */

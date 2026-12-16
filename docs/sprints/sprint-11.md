@@ -17,6 +17,10 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] 44 courses have their full lessons, labs and quizzes on the website. 27 new courses are on sale.
 - [x] Career path pages show the route as a map, with course pictures, and a phone layout of their own.
 - [x] The admin Course Content page shows labs and practice lessons. It used to crash on them.
+- [x] "View as learner" on the Course Content page: staff read any course, hidden ones included, the way a learner sees it. Labs run, quiz answers can be shown, nothing is saved.
+- [x] Lesson text, blog posts and the legal pages show headings, lists and tables properly. The typography plugin was installed but never loaded.
+- [x] 18 course covers redrawn, because their photos did not show the subject. Each one now shows what the learner makes or works with.
+- [x] A course page can show a mind map of its subject. Cloud & DevOps has a CI/CD one.
 
 ## Known limits
 - A SQL query that never ends (a recursive query without a stop) still freezes the lab.

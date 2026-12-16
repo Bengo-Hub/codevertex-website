@@ -75,7 +75,7 @@ test('the alumni strip is on unless turned off', () => {
 
 test('course cover falls back to the built-in cover, then the category cover', () => {
   assert.equal(courseCover({ id: 'x', coverImage: '/a.jpg' }, { coverImage: '/c.jpg' }), '/a.jpg');
-  assert.equal(courseCover({ id: 'icdl-l1', coverImage: null }, { coverImage: '/c.jpg' }), '/images/courses/icdl-l1.jpg');
+  assert.equal(courseCover({ id: 'icdl-l1', coverImage: null }, { coverImage: '/c.jpg' }), '/images/courses/icdl-l1.webp');
   assert.equal(courseCover({ id: 'new-course', coverImage: '' }, { coverImage: '/c.jpg' }), '/c.jpg');
   assert.equal(courseCover({ id: 'new-course', coverImage: null }, null), null);
 });

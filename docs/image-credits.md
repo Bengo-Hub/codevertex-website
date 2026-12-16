@@ -18,9 +18,8 @@ EXIF, including GPS. Crops remove number plates, burned-in timestamps and the ol
 | `photos/rongo-cctv-*.webp`, `photos/rubana-*.webp` | Copies of project photos used on /integrations | Same files as the project seed |
 | `photos/brand-vest.webp`, `hub.jpg` | Company vest at the office, Oct 2026 | `hub.jpg` keeps the path live blog posts use |
 | `prisma/seed/project-photos/**` | Project photos shared by the team, Sep 2026 | Plate (Rongo) and timestamp (Migori) cropped out |
-| `courses/icdl-l2.jpg`, `courses/icdl-l4.jpg` | ALEHU ICDL training photos | Replace stock covers that showed non-African people |
-| `courses/ai-business.jpg`, `ccna-1.jpg`, `ccna-cert.jpg`, `ml-python.jpg`, `teens-web.jpg`, `advanced-analytics.jpg` | Our hackathon, rack and event photos | Same reason |
-| `courses/*.webp` | Drawn for the courses added in Dec 2026, one picture per course | Our own drawings, made in code |
+| `courses/ccna-1.jpg` | A rack we worked on | |
+| `courses/*.webp` | Drawn in Dec 2026, one picture per course, each showing what the learner makes or works with | Our own drawings, made in code |
 
 ## Product scenes (`public/images/products/*-scene.webp`)
 
@@ -65,12 +64,9 @@ screens above and the listed backdrops.
 | `photos/data-centre.webp` | "A view of the server room at The National Archives", The National Archives (UK) | CC BY 3.0, credited on the card |
 | `courses/kids-scratch.jpg`, `courses/kids-games.jpg` | "Looking at the laptop 02", "Students using a computer laptop", Kwameghana | CC0 |
 | `courses/cybersec.jpg` | Our own render: a hardening-check terminal and standards badges | Ours |
-| `courses/fullstack.jpg` | Real photo of two developers at the Wikimania 2025 hackathon in Nairobi, our storefront and its code on the laptop, a Codevertex sign on the wall | CC BY-SA 4.0, JMcRae-WMF. Credited behind the info button (`COURSE_COVER_CREDITS`) |
+| `courses/full-stack-web-development.jpg` | Real photo of two developers at the Wikimania 2025 hackathon in Nairobi, our storefront and its code on the laptop, a Codevertex sign on the wall | CC BY-SA 4.0, JMcRae-WMF. Credited behind the info button (`COURSE_COVER_CREDITS`) |
 | `courses/mobile-dev.jpg` | Real photo of a developer at the same hackathon, emulator, code and terminal on the laptop | CC BY-SA 4.0, JMcRae-WMF. Credited the same way |
 | `courses/sql-db.jpg` | Our own render: a SQL query, its results and a revenue-by-branch chart | Ours |
-| `courses/full-stack-web-development.jpg` | Same file as `courses/fullstack.jpg` (the live Full-Stack course row points at this name) | CC BY-SA 4.0, JMcRae-WMF, credited the same way |
-| `courses/python-django.jpg` | "Wikimania 2025 Hackathon 13": developers coding at the Nairobi hackathon, cropped to 3:2 | CC BY 4.0, Yacoub Doungous. Credited behind the info button |
-| `courses/data-analyst.jpg` | "Wikimania 2025 Hackathon 11": three participants at their laptops, cropped to 3:2 | CC BY 4.0, Yacoub Doungous. Credited the same way |
 
 Our own photos used as covers for courses created in admin (Dec 2026): `courses/digital-skills-launchpad.jpg`
 is the ALEHU computer skills session (`alehu-session.webp`), and `courses/it-support-engineer.jpg` is our

@@ -1,7 +1,11 @@
 import type { LessonBody as ServerLesson } from '@/lib/lesson-view';
 
 // Dates arrive as text over the API.
-export type LessonBody = Omit<ServerLesson, 'completedAt'> & { completedAt: string | null };
+export type LessonBody = Omit<ServerLesson, 'completedAt'> & {
+  completedAt: string | null;
+  /** Only in the staff preview, in question order. */
+  answerKey?: { correctIndex: number; why: string }[];
+};
 
 export type LessonType = 'VIDEO' | 'TEXT' | 'QUIZ' | 'RESOURCE' | 'LAB' | 'PRACTICE';
 

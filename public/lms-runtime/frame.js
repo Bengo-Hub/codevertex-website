@@ -12,6 +12,13 @@
 
   window.cvxLoopGuard.install(window);
 
+  // Added here and not in frame.html: the CDN rewrites font links in pages to same-site addresses,
+  // and a frame without an origin may not load those.
+  var fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap';
+  document.head.prepend(fonts);
+
   var root = document.getElementById('root');
   var store = {}, files = {}, started = false, readOnly = false;
 

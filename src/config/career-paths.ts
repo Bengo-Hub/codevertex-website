@@ -41,7 +41,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Business, finance, health, NGO and research staff, and graduates who want to work with data.',
     roles: ['Data analyst', 'BI analyst', 'Research and M&E analyst', 'Data scientist', 'Data engineer'],
     color: '#0EA5E9',
-    coverImage: '/images/courses/data-analyst.jpg',
+    coverImage: '/images/courses/data-analyst.webp',
     stages: [
       { title: 'Build your base', need: 'optional', note: 'Take the ones you are missing.', tracks: [['excel-advanced'], ['sql-db'], ['python-beginners']] },
       { title: 'Become an analyst', need: 'all', tracks: [['data-analyst']] },
@@ -112,7 +112,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Office staff, administrators, teachers, managers and job seekers.',
     roles: ['Office administrator', 'Executive assistant', 'Operations officer', 'Team lead'],
     color: '#9100B0',
-    coverImage: '/images/courses/icdl-l2.jpg',
+    coverImage: '/images/courses/digital-collaboration.webp',
     stages: [
       { title: 'Start with the basics', need: 'all', tracks: [['digital-skills-launchpad']] },
       { title: 'Get certified', need: 'optional', note: 'ICDL is an international certification, earned level by level.', tracks: [['icdl-l1'], ['icdl-l2'], ['icdl-l3'], ['icdl-l4'], ['icdl-l5']] },

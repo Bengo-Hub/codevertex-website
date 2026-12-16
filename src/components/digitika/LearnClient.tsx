@@ -37,8 +37,9 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
   const [options, setOptions] = useState<LearnerOption[]>([]);
   const [message, setMessage] = useState<string | null>(null);
 
-  // null while looking at the free lessons without an account.
+  // null while looking at the free lessons without an account, and in the staff preview.
   const [studentId, setStudentId] = useState<string | null>(null);
+  const [staffView, setStaffView] = useState(false);
   const [data, setData] = useState<CourseContent | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [lesson, setLesson] = useState<LessonBody | null>(null);
@@ -52,23 +53,26 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
   const lessons = useMemo(() => data?.modules.flatMap((m) => m.lessons) ?? [], [data]);
   const preview = `/api/courses/${encodeURIComponent(courseId)}/preview`;
 
+  const staffPreview = `/api/admin/courses/${encodeURIComponent(courseId)}/preview`;
+
   const loadOutline = useCallback(
-    (sid: string | null) => learnFetch<CourseContent>(sid ? studentApi(sid, `courses/${courseId}/content`) : preview),
-    [courseId, preview]
+    (sid: string | null, staff: boolean) => learnFetch<CourseContent>(sid ? studentApi(sid, `courses/${courseId}/content`) : staff ? staffPreview : preview),
+    [courseId, preview, staffPreview]
   );
   const loadLesson = useCallback(
-    (sid: string | null, id: string) =>
-      learnFetch<LessonBody>(sid ? studentApi(sid, `lessons/${id}`) : `${preview}?lesson=${encodeURIComponent(id)}`),
-    [preview]
+    (sid: string | null, id: string, staff: boolean) =>
+      learnFetch<LessonBody>(sid ? studentApi(sid, `lessons/${id}`) : `${staff ? staffPreview : preview}?lesson=${encodeURIComponent(id)}`),
+    [preview, staffPreview]
   );
 
   const open = useCallback(
-    async (sid: string | null) => {
+    async (sid: string | null, staff = false) => {
       try {
-        const outline = await loadOutline(sid);
+        const outline = await loadOutline(sid, staff);
         const all = outline.modules.flatMap((m) => m.lessons);
         const wanted = queryParam('lesson');
         setStudentId(sid);
+        setStaffView(staff);
         setData(outline);
         setMessage(null);
         setActiveId(all.some((l) => l.id === wanted && !l.locked) ? wanted : resumeLesson(all));
@@ -94,6 +98,8 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
       try {
         const { learners } = await learnFetch<{ learners: LearnerOption[] }>(`/api/students/learners?courseId=${encodeURIComponent(courseId)}`);
         if (cancelled) return;
+        // The editor's "View as learner" button: staff read the course without any learner.
+        if (queryParam('view') === 'staff') return void (await open(null, true));
         setSignedIn(true);
         setOptions(learners);
         const enrolled = learners.filter((l) => l.enrolled);
@@ -119,7 +125,7 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
   useEffect(() => {
     if (phase !== 'open' || !activeId) return;
     let cancelled = false;
-    loadLesson(studentId, activeId)
+    loadLesson(studentId, activeId, staffView)
       .then((body) => {
         if (cancelled) return;
         setLesson(body);
@@ -131,7 +137,7 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
     return () => {
       cancelled = true;
     };
-  }, [phase, studentId, activeId, loadLesson]);
+  }, [phase, studentId, staffView, activeId, loadLesson]);
 
   function openLesson(id: string) {
     setPanel('lesson');
@@ -149,10 +155,10 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
 
   const refresh = useCallback(async () => {
     if (!activeId) return;
-    const [outline, body] = await Promise.all([loadOutline(studentId), loadLesson(studentId, activeId)]);
+    const [outline, body] = await Promise.all([loadOutline(studentId, staffView), loadLesson(studentId, activeId, staffView)]);
     setData(outline);
     setLesson(body);
-  }, [studentId, activeId, loadOutline, loadLesson]);
+  }, [studentId, staffView, activeId, loadOutline, loadLesson]);
 
   function toggleDataSaver() {
     const next = !dataSaver;
@@ -231,6 +237,13 @@ export function LearnClient({ courseId, courseName, hasPreview }: { courseId: st
             {data.learner && data.viewer !== 'learner' && (
               <p className="mt-1 text-sm text-muted-foreground">
                 {readOnly ? `Viewing ${data.learner.name}'s course (read only)` : `Learning as ${data.learner.name}`}
+              </p>
+            )}
+
+            {staffView && (
+              <p className="mt-3 rounded-lg border border-border bg-muted/40 p-3 text-sm text-foreground">
+                You see this course as a learner does. Labs work, but nothing is saved.{' '}
+                <a href={`/admin/content?course=${encodeURIComponent(courseId)}`} className={LINK}>Back to the editor</a>
               </p>
             )}
 

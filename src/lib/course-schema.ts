@@ -31,6 +31,15 @@ export const courseMetadataSchema = z
     curriculum: z
       .array(z.object({ week: z.union([z.number().int(), text(30)]), title: text(150).min(1), topics: list(20, 200) }))
       .max(52),
+    // Mind map of the subject on the course page. null removes it.
+    mindMap: z
+      .object({
+        title: text(100).min(1),
+        centre: text(30).min(1),
+        intro: text(300).optional(),
+        branches: z.array(z.object({ title: text(60).min(1), items: list(8, 60) })).min(2).max(12),
+      })
+      .nullable(),
     testimonials: z
       .array(z.object({ name: text(80).min(1), role: text(80), company: text(80), quote: text(800).min(1), avatar: text(500).optional() }))
       .max(20),

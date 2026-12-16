@@ -19,6 +19,7 @@ export function QuizView({ studentId, lesson, readOnly, onPassed }: Props) {
   const [result, setResult] = useState<QuizResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showKey, setShowKey] = useState(false);
   const quiz = lesson.quiz;
   if (!quiz) return null;
   const answered = Object.keys(answers).length;
@@ -49,7 +50,8 @@ export function QuizView({ studentId, lesson, readOnly, onPassed }: Props) {
         {lesson.completedAt && !result && ' You have already passed this quiz.'}
       </p>
       {quiz.questions.map((q, qi) => {
-        const review = result?.review?.[qi];
+        const key = showKey ? lesson.answerKey?.[qi] : undefined;
+        const review = result?.review?.[qi] ?? (key && { ...key, correct: answers[qi] === key.correctIndex });
         return (
           <fieldset key={q.id} disabled={Boolean(result)} className="min-w-0">
             <legend className="mb-2.5 text-sm font-bold text-foreground">{qi + 1}. {q.prompt}</legend>
@@ -111,7 +113,9 @@ export function QuizView({ studentId, lesson, readOnly, onPassed }: Props) {
         )}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       </div>
-      {result ? (
+      {lesson.answerKey ? (
+        <Button variant="outline" aria-pressed={showKey} onClick={() => setShowKey((s) => !s)}>{showKey ? 'Hide the answers' : 'Show the answers'}</Button>
+      ) : result ? (
         <Button variant="outline" onClick={() => { setResult(null); setAnswers({}); }}>Try again</Button>
       ) : studentId && !readOnly ? (
         <Button onClick={submit} disabled={busy || answered < total}>

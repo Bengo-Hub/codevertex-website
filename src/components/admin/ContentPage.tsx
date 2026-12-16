@@ -84,6 +84,11 @@ const LESSON_TYPE_STYLE: Record<LessonType, { chip: string; icon: string; label:
 const inputCls =
   'w-full text-sm rounded-lg border border-border bg-background px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
 
+/** The learner's page in staff mode: the whole course, read only, for this lesson or the first one. */
+function staffViewHref(courseId: string, lessonId?: string): string {
+  return `/digitika/${encodeURIComponent(courseId)}/learn?view=staff${lessonId ? `&lesson=${encodeURIComponent(lessonId)}` : ''}`;
+}
+
 function formatDuration(sec: number | null): string | null {
   if (!sec) return null;
   const m = Math.round(sec / 60);
@@ -448,11 +453,13 @@ function LessonForm({
 
 function LessonRow({
   lesson,
+  viewHref,
   onEdit,
   onDeleted,
   onEditQuiz,
 }: {
   lesson: Lesson;
+  viewHref: string;
   onEdit: () => void;
   onDeleted: () => void;
   onEditQuiz: () => void;
@@ -483,7 +490,7 @@ function LessonRow({
       <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${style.chip}`} title={style.label}>
         <Icon className={`h-3.5 w-3.5 ${style.icon}`} />
       </span>
-      <span className="text-sm text-foreground flex-1 truncate font-medium">{lesson.title}</span>
+      <a href={viewHref} target="_blank" rel="noreferrer" title="View this lesson as a learner" className="text-sm text-foreground flex-1 truncate font-medium hover:text-primary hover:underline underline-offset-2">{lesson.title}</a>
       {duration && <span className="text-[11px] font-mono text-muted-foreground shrink-0">{duration}</span>}
       {lesson.isPreview ? (
         <span title="Free preview"><Eye className="h-3 w-3 text-primary shrink-0" /></span>
@@ -647,6 +654,7 @@ function ModuleBlock({
                   <LessonRow
                     key={lesson.id}
                     lesson={lesson}
+                    viewHref={staffViewHref(mod.courseId, lesson.id)}
                     onEdit={() => setEditingLesson(lesson)}
                     onDeleted={onReload}
                     onEditQuiz={() => setQuizLesson(lesson)}
@@ -852,7 +860,7 @@ export function ContentPage() {
                   <h2 className="text-lg font-bold text-foreground truncate">{selectedCourse.name}</h2>
                   <p className="text-xs text-muted-foreground">Curriculum outline</p>
                 </div>
-                <div className="flex items-center gap-4 text-sm">
+                <div className="flex flex-wrap items-center gap-4 text-sm">
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <Layers className="h-3.5 w-3.5 text-primary" />
                     <span className="font-semibold text-foreground">{stats.totalModules}</span> modules
@@ -865,6 +873,11 @@ export function ContentPage() {
                     <ListChecks className="h-3.5 w-3.5 text-primary" />
                     <span className="font-semibold text-foreground">{stats.totalQuizzes}</span> quizzes
                   </span>
+                  {stats.totalLessons > 0 && (
+                    <a href={staffViewHref(selectedCourse.id)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                      <Eye aria-hidden="true" className="h-4 w-4" /> View as learner
+                    </a>
+                  )}
                 </div>
               </div>
 

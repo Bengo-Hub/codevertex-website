@@ -274,7 +274,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'intermediate',
     sortOrder: 2,
-    coverImage: '/images/courses/fullstack.jpg',
+    coverImage: '/images/courses/full-stack-web-development.jpg',
     audience: 'Adults',
     description:
       'Build modern web applications from frontend to backend with real-world projects and production-ready code.',
@@ -336,7 +336,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'intermediate',
     sortOrder: 4,
-    coverImage: '/images/courses/devops.jpg',
+    coverImage: '/images/courses/devops.webp',
     audience: 'Adults',
     description: 'Modern DevOps practices: CI/CD, containerisation, Kubernetes, and cloud-native architecture.',
     longDescription:
@@ -353,6 +353,23 @@ const RAW_COURSES: CourseSeed[] = [
     careerPaths: ['DevOps Engineer', 'Cloud Engineer', 'Site Reliability Engineer', 'Platform Engineer'],
     includes: ['10 weeks instruction', 'Cloud lab environments', 'Terraform templates', 'Alumni certificate'],
     stack: 'Docker, Kubernetes, GitHub Actions, AWS, GCP, Terraform, Nginx',
+    metadata: {
+      mindMap: {
+        title: 'CI/CD on one page',
+        centre: 'CI/CD',
+        intro: 'How a change goes from your laptop to people using it, and what keeps it safe on the way.',
+        branches: [
+          { title: 'Plan and code', items: ['Git branches', 'small commits', 'pull requests', 'code review'] },
+          { title: 'Build', items: ['GitHub Actions', 'Docker images', 'cached steps', 'one build for every environment'] },
+          { title: 'Test', items: ['Lint and type checks', 'unit tests', 'integration tests', 'stop on the first failure'] },
+          { title: 'Secure', items: ['Secret scanning', 'dependency checks', 'image scanning', 'least access'] },
+          { title: 'Release', items: ['Version tags', 'image registry', 'release notes', 'approval gates'] },
+          { title: 'Deploy', items: ['Kubernetes', 'GitOps with Argo CD', 'rolling, blue-green and canary', 'rollback'] },
+          { title: 'Run and watch', items: ['Logs', 'metrics', 'alerts', 'incident reviews'] },
+          { title: 'Cloud and infrastructure', items: ['AWS and GCP', 'Terraform', 'Nginx and networking', 'cost control'] },
+        ],
+      },
+    },
   },
   {
     id: 'cybersec',
@@ -398,7 +415,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'beginner',
     sortOrder: 7,
-    coverImage: '/images/courses/teens-web.jpg',
+    coverImage: '/images/courses/teens-web.webp',
     audience: 'Teens (Age 13–17)',
     description: 'Teens aged 13–17 build their own websites and web apps using real industry tools.',
     longDescription:
@@ -428,7 +445,7 @@ const RAW_COURSES: CourseSeed[] = [
     level: 'beginner',
     featured: true,
     sortOrder: 1,
-    coverImage: '/images/courses/kids-scratch.jpg',
+    coverImage: '/images/courses/kids-scratch.webp',
     audience: 'Kids (Age 6-10)',
     description:
       'Digital play, creativity and first steps into tech. Kids aged 6-10 learn to use computers safely, create digital art and stories, and code their first games in ScratchJr and Scratch.',
@@ -613,7 +630,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'beginner',
     sortOrder: 1,
-    coverImage: '/images/courses/icdl-l1.jpg',
+    coverImage: '/images/courses/icdl-l1.webp',
     stack: 'ICDL Modules: Computer & Online Essentials (intro), Digital Citizen, Digital Citizen Plus, Tablet Essentials',
     description:
       'Foundational digital literacy for absolute beginners — using computers and devices safely, online communication, and being a confident digital citizen. Globally recognised entry point to the ICDL pathway.',
@@ -650,7 +667,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'beginner',
     sortOrder: 2,
-    coverImage: '/images/courses/icdl-l2.jpg',
+    coverImage: '/images/courses/icdl-l2.webp',
     stack: 'ICDL Modules: Computer & Online Essentials, Documents, Application Essentials, Information & Collaboration Essentials',
     description: 'Everyday workplace computing: operating systems, file management, word-processed documents, online collaboration and information handling.',
     longDescription:
@@ -684,7 +701,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'intermediate',
     sortOrder: 3,
-    coverImage: '/images/courses/icdl-l3.jpg',
+    coverImage: '/images/courses/icdl-l3.webp',
     stack: 'ICDL Modules: Spreadsheets, Presentation, Using Databases, Image Editing, Cyber Security, AI Essentials',
     description: 'The classic office toolkit plus modern essentials: spreadsheets, presentations, databases, image editing, cyber security and AI essentials.',
     longDescription:
@@ -718,7 +735,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 4,
-    coverImage: '/images/courses/icdl-l4.jpg',
+    coverImage: '/images/courses/icdl-l4.webp',
     stack: 'ICDL Modules: Advanced Documents/Spreadsheets/Presentation, Data Analytics, Project Planning, Teamwork, Digital Marketing, E-Commerce, Data Protection',
     description:
       'Advanced productivity and applied business skills: advanced Word/Excel/PowerPoint, data analytics, project planning, digital marketing, e-commerce and data protection.',
@@ -754,7 +771,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 5,
-    coverImage: '/images/courses/icdl-l5.jpg',
+    coverImage: '/images/courses/icdl-l5.webp',
     stack: 'ICDL Modules: Coding Principles, Cloud Computing, Big Data, Blockchain, Internet of Things, 3D Design',
     description:
       'The specialist tier: coding principles, cloud computing, big data, blockchain, the Internet of Things and 3D design — the emerging technologies shaping the future of work.',
@@ -851,7 +868,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 3,
-    coverImage: '/images/courses/ccna-3.jpg',
+    coverImage: '/images/courses/ccna-3.webp',
     description:
       'WAN technologies, network security, QoS, and network automation with Python and REST APIs.',
     longDescription:
@@ -880,7 +897,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 4,
-    coverImage: '/images/courses/ccna-cert.jpg',
+    coverImage: '/images/courses/ccna-cert.webp',
     description:
       'Intensive exam preparation for the Cisco CCNA 200-301 certification. Practice exams, lab simulations, and targeted topic review.',
     outcomes: [
@@ -935,7 +952,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'intermediate',
     sortOrder: 2,
-    coverImage: '/images/courses/ml-python.jpg',
+    coverImage: '/images/courses/ml-python.webp',
     description:
       'Build and deploy machine learning models with Python, scikit-learn, and TensorFlow. From data preprocessing to model evaluation and deployment.',
     longDescription:
@@ -964,7 +981,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 3,
-    coverImage: '/images/courses/genai-llm.jpg',
+    coverImage: '/images/courses/genai-llm.webp',
     description:
       'Deep-dive into LLMs, RAG pipelines, fine-tuning, and building production AI applications with the Anthropic and OpenAI APIs.',
     longDescription:
@@ -992,7 +1009,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'beginner',
     sortOrder: 4,
-    coverImage: '/images/courses/ai-business.jpg',
+    coverImage: '/images/courses/ai-business.webp',
     description:
       "Designed for executives and managers who want to understand AI's impact on their industry and lead digital transformation initiatives confidently.",
     longDescription:
@@ -1105,7 +1122,7 @@ const RAW_COURSES: CourseSeed[] = [
     currency: 'KES',
     level: 'advanced',
     sortOrder: 4,
-    coverImage: '/images/courses/advanced-analytics.jpg',
+    coverImage: '/images/courses/advanced-analytics.webp',
     description:
       'Combine statistical modelling, A/B testing, and data storytelling to turn raw data into decisions. Ideal for analysts ready to step up to senior roles.',
     longDescription:

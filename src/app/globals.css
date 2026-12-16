@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @config "../../tailwind.config.ts";
+@plugin "@tailwindcss/typography";
 /* shared-ui-lib (careers, payments) ships raw Tailwind classes; scan them or they are unstyled. */
 @source "../../node_modules/@bengo-hub/shared-ui-lib/dist";
 

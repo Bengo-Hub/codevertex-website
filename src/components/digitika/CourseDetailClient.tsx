@@ -14,6 +14,7 @@ import { type DbCourse } from '@/types/course';
 import type { SeriesSummary } from '@/lib/course-series';
 import { formatCurrency } from '@/lib/utils';
 import { EnrollmentModal } from './EnrollmentModal';
+import { CourseMindMap } from './CourseMindMap';
 import { cn } from '@/lib/utils';
 import { PhotoCredit } from '@/components/site/PhotoCredit';
 import { durationLabel, isContinuous, showsAlumni } from '@/lib/course-mode';
@@ -357,6 +358,8 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
                 </div>
               </motion.section>
             )}
+
+            {meta.mindMap && <CourseMindMap map={meta.mindMap} color={category.color} />}
 
             {/* Curriculum (if available) */}
             {hasCurriculum && (

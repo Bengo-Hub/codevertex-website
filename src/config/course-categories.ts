@@ -42,7 +42,7 @@ export const DEFAULT_COURSE_CATEGORIES: CourseCategory[] = [
     tagline: 'International Computer Driving Licence',
     description: 'Globally recognised ICT competency certification, structured into the Levels 1-5 progression used by Kenyan colleges and universities, from foundational digital literacy to specialist emerging technologies.',
     color: '#9100B0',
-    coverImage: '/images/courses/icdl-l2.jpg',
+    coverImage: '/images/courses/icdl-l3.webp',
   },
   {
     id: 'ccna',
