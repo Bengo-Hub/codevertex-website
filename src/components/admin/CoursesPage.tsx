@@ -13,6 +13,7 @@ import type { DbCourse, InstallmentPlan, WeeklyModule, Testimonial } from '@/typ
 import { DEFAULT_INSTALLMENT_POLICY, coursePolicy, customLimits, type InstallmentPolicy } from '@/lib/installments';
 import { durationLabel, enrollmentMode, showsAlumni, type EnrollmentMode } from '@/lib/course-mode';
 import { CourseCategoriesPanel, type AdminCategory } from './CourseCategoriesPanel';
+import { CareerPathsPanel } from './CareerPathsPanel';
 import { useAuthStore } from '@/lib/store/auth-store';
 import { seriesOf } from '@/lib/course-series';
 import { externalProviderOf, KNOWN_PROVIDERS } from '@/lib/external-provider';
@@ -1018,7 +1019,7 @@ export function CoursesPage() {
   const [page, setPage] = useState(1);
   const router = useRouter();
   const [toggling, setToggling] = useState<string | null>(null);
-  const [view, setView] = useState<'courses' | 'categories'>('courses');
+  const [view, setView] = useState<'courses' | 'categories' | 'paths'>('courses');
   const [categories, setCategories] = useState<AdminCategory[]>([]);
   const canManage = useCanManageCourses();
 
@@ -1080,7 +1081,9 @@ export function CoursesPage() {
     <div className="max-w-7xl mx-auto">
       <AdminPageHeader
         title="Courses"
-        description={view === 'categories'
+        description={view === 'paths'
+          ? 'Career paths'
+          : view === 'categories'
           ? `${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}`
           : `${filtered.length} course${filtered.length !== 1 ? 's' : ''}${search || categoryFilter ? ' (filtered)' : ''}`}
         actions={
@@ -1104,8 +1107,8 @@ export function CoursesPage() {
         }
       />
 
-      <div role="tablist" aria-label="Courses or categories" className="flex border-b border-border mb-6">
-        {([['courses', 'Courses'], ['categories', 'Categories']] as const).map(([id, label]) => (
+      <div role="tablist" aria-label="Courses, categories or career paths" className="flex border-b border-border mb-6">
+        {([['courses', 'Courses'], ['categories', 'Categories'], ['paths', 'Career paths']] as const).map(([id, label]) => (
           <button
             key={id}
             role="tab"
@@ -1118,7 +1121,9 @@ export function CoursesPage() {
         ))}
       </div>
 
-      {view === 'categories' ? (
+      {view === 'paths' ? (
+        <CareerPathsPanel courses={courses} canManage={canManage} />
+      ) : view === 'categories' ? (
         <CourseCategoriesPanel categories={categories} onChanged={() => { loadCategories(); load(); }} />
       ) : (
       <>

@@ -1,7 +1,42 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
+import { learnerPaths } from '@/lib/path-progress';
 import { resolveDigitikaSession } from '@/lib/auth/rbac';
 import { findStudentByEmail } from '@/lib/enrollment-helpers';
+
+type EnrollmentRow = Prisma.EnrollmentGetPayload<{ include: { installments: true; cohort: true } }>;
+
+function shapeEnrollment(e: EnrollmentRow) {
+  return {
+    id: e.id.toString(),
+    courseId: e.courseId,
+    courseName: e.courseName,
+    category: e.category,
+    paymentStatus: e.paymentStatus,
+    paymentPlan: e.paymentPlan,
+    amount: e.amount,
+    totalAmount: e.totalAmount,
+    currency: e.currency,
+    cohort: e.cohort
+      ? {
+          id: e.cohort.id.toString(),
+          name: e.cohort.name,
+          startDate: e.cohort.startDate,
+          endDate: e.cohort.endDate,
+        }
+      : null,
+    installments: e.installments.map((item) => ({
+      id: item.id.toString(),
+      installmentNo: item.installmentNo,
+      amount: item.amount,
+      currency: item.currency,
+      status: item.status,
+      dueDate: item.dueDate,
+      paidAt: item.paidAt,
+    })),
+  };
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -25,7 +60,6 @@ export async function GET(req: NextRequest) {
           orderBy: {
             createdAt: 'desc',
           },
-          take: 1,
           include: {
             installments: {
               orderBy: {
@@ -64,7 +98,19 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const enrollment = student.enrollments[0] ?? null;
+    // A course bought twice (a retried checkout) is listed once, the paid row first.
+    const paid = (status: string) => status === 'succeeded' || status === 'paid';
+    const byCourse = new Map<string, (typeof student.enrollments)[number]>();
+    for (const e of student.enrollments) {
+      const kept = byCourse.get(e.courseId);
+      if (!kept || (!paid(kept.paymentStatus) && paid(e.paymentStatus))) byCourse.set(e.courseId, e);
+    }
+    const enrollments = [...byCourse.values()].map(shapeEnrollment);
+    // Career paths are extra: the dashboard still opens without them.
+    const paths = await learnerPaths(student.id).catch((err) => {
+      console.error('[students/me] career paths failed', err);
+      return [];
+    });
 
     return NextResponse.json({
       student: {
@@ -75,36 +121,9 @@ export async function GET(req: NextRequest) {
         createdAt: student.createdAt,
       },
 
-      enrollment: enrollment
-        ? {
-            id: enrollment.id.toString(),
-            courseId: enrollment.courseId,
-            courseName: enrollment.courseName,
-            category: enrollment.category,
-            paymentStatus: enrollment.paymentStatus,
-            paymentPlan: enrollment.paymentPlan,
-            amount: enrollment.amount,
-            totalAmount: enrollment.totalAmount,
-            currency: enrollment.currency,
-            cohort: enrollment.cohort
-              ? {
-                  id: enrollment.cohort.id.toString(),
-                  name: enrollment.cohort.name,
-                  startDate: enrollment.cohort.startDate,
-                  endDate: enrollment.cohort.endDate,
-                }
-              : null,
-            installments: enrollment.installments.map((item) => ({
-              id: item.id.toString(),
-              installmentNo: item.installmentNo,
-              amount: item.amount,
-              currency: item.currency,
-              status: item.status,
-              dueDate: item.dueDate,
-              paidAt: item.paidAt,
-            })),
-          }
-        : null,
+      // Newest first; the dashboard opens on the first one.
+      enrollments,
+      paths,
 
       progress: student.progress.map((item) => ({
         lessonId: item.lessonId,

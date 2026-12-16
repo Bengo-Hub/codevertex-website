@@ -6,6 +6,8 @@ import { canAccessCourse, courseIdFilter } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { awardBadge, checkCourseCompletion, revokeBadge } from '@/lib/badges';
 import { issueCertificate, lessonCompletion } from '@/lib/certificates';
+import { lessonMetadata } from '@/lib/lesson-metadata';
+import { afterCourseCertified } from '@/lib/path-progress';
 import { BADGE_KINDS, courseBadges, findBadgeDef } from '@/lib/badge-rules';
 import { externalCertificateUrlSchema, externalProviderOf } from '@/lib/external-provider';
 
@@ -165,10 +167,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
     }
 
     case 'complete-lessons': {
-      const lessons = await prisma.lesson.findMany({
+      const found = await prisma.lesson.findMany({
         where: { module: { courseId: course.id }, ...(body.lessonIds ? { id: { in: body.lessonIds } } : {}) },
-        select: { id: true },
+        select: { id: true, metadata: true },
       });
+      // Completing a whole course never passes a project that needs a mark: the certificate says an
+      // instructor marked it. Naming the lesson still completes it (work marked on paper).
+      const lessons = body.lessonIds ? found : found.filter((l) => !lessonMetadata(l.metadata).lab?.reviewed);
       const at = body.completedOn ? new Date(`${body.completedOn}T12:00:00Z`) : new Date();
       // Lessons already done keep their original date.
       const done = await prisma.lessonProgress.findMany({
@@ -195,7 +200,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
         }
       }
       const completion = await checkCourseCompletion(student, course, { notify: body.notify });
-      return NextResponse.json({ marked: todo.length, alreadyDone: doneIds.size, ...completion });
+      return NextResponse.json({ marked: todo.length, alreadyDone: doneIds.size, projectsToMark: found.length - lessons.length, ...completion });
     }
 
     case 'issue-certificate': {
@@ -214,6 +219,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
         return NextResponse.json({ error: 'Course not yet complete', completedLessons: done, totalLessons: total }, { status: 400 });
       }
       const { certificate, created } = await issueCertificate(student, course);
+      await afterCourseCertified(student, course.id);
       return NextResponse.json(certificate, { status: created ? 201 : 200 });
     }
 
@@ -235,6 +241,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
         external: { url: body.url, provider: provider.name, credentialId: body.credentialId },
         issuedAt: body.issuedOn ? new Date(`${body.issuedOn}T12:00:00Z`) : undefined,
       });
+      await afterCourseCertified(student, course.id, { notify: body.notify });
       return NextResponse.json(certificate, { status: created ? 201 : 200 });
     }
 

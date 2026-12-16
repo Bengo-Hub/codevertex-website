@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
   // An instructor's dashboard covers their own courses, drafts waiting to be published included.
   const scope = await scopedCourseIds(guard.session);
 
-  const [allCourseRows, unansweredRows, badges] = await Promise.all([
+  const [allCourseRows, unansweredRows, projectRows, badges] = await Promise.all([
     prisma.$queryRaw<
       { id: string; name: string; category_id: string; is_active: boolean; learners: bigint; lessons: bigint; completed: bigint }[]
     >(Prisma.sql`
@@ -56,6 +56,18 @@ export async function GET(req: NextRequest) {
       WHERE NOT EXISTS (SELECT 1 FROM course_replies r WHERE r.thread_id = t.id AND r.is_admin_reply = true)
       GROUP BY t.course_id
     `),
+    // Projects sent in since their last mark (the same rule as reviewState in lesson-metadata.ts).
+    prisma.$queryRaw<{ course_id: string; n: bigint }[]>(Prisma.sql`
+      SELECT m.course_id, COUNT(*) AS n
+      FROM lesson_progress p
+      JOIN lessons l ON l.id = p.lesson_id
+      JOIN course_modules m ON m.id = l.module_id
+      WHERE l.metadata->'lab'->>'reviewed' = 'true'
+        AND p.metadata->>'submittedAt' IS NOT NULL
+        AND COALESCE(p.metadata->'review'->>'passed', 'false') <> 'true'
+        AND COALESCE(p.metadata->'review'->>'at', '') < p.metadata->>'submittedAt'
+      GROUP BY m.course_id
+    `),
     prisma.badgeAward.findMany({
       where: { revoked: false, ...(scope ? { courseId: { in: scope } } : {}) },
       orderBy: { issuedAt: 'desc' },
@@ -66,6 +78,7 @@ export async function GET(req: NextRequest) {
 
   const courseRows = allCourseRows.filter((r) => (scope ? scope.includes(r.id) : r.is_active));
   const unanswered = new Map(unansweredRows.map((r) => [r.course_id, Number(r.n)]));
+  const toMark = new Map(projectRows.map((r) => [r.course_id, Number(r.n)]));
   const courses = courseRows.map((r) => {
     const learners = Number(r.learners);
     const lessons = Number(r.lessons);
@@ -79,6 +92,7 @@ export async function GET(req: NextRequest) {
       lessons,
       avgProgressPct: possible > 0 ? Math.round((Number(r.completed) / possible) * 100) : null,
       unansweredQuestions: unanswered.get(r.id) ?? 0,
+      projectsToMark: toMark.get(r.id) ?? 0,
     };
   });
 
@@ -88,6 +102,7 @@ export async function GET(req: NextRequest) {
       teaching: courses.filter((c) => c.learners > 0).length,
       learners: courses.reduce((s, c) => s + c.learners, 0),
       unansweredQuestions: courses.reduce((s, c) => s + c.unansweredQuestions, 0),
+      projectsToMark: courses.reduce((s, c) => s + c.projectsToMark, 0),
       withoutContent: courses.filter((c) => c.lessons === 0).length,
     },
     courses,

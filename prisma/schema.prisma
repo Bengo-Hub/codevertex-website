@@ -402,6 +402,10 @@ enum LessonType {
   TEXT
   QUIZ
   RESOURCE
+  // Hands-on project: a checklist of steps the learner ticks, plus an optional work link.
+  LAB
+  // Interactive tool or question drill, run in the sandboxed lab runtime (public/lms-runtime).
+  PRACTICE
 }
 
 model CourseModule {
@@ -409,6 +413,8 @@ model CourseModule {
   courseId    String   @map("course_id")
   title       String
   description String?
+  // Stable id of the module in its source document; see Lesson.sourceKey.
+  sourceKey   String?  @map("source_key")
   sortOrder   Int      @default(0) @map("sort_order")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
@@ -439,6 +445,12 @@ model Lesson {
   videoUrlSd   String?    @map("video_url_sd")
   // Free-preview lessons are visible to anyone, even without a paid enrollment.
   isPreview    Boolean    @default(false) @map("is_preview")
+  // Stable id of the lesson in its source document, e.g. "langsql:w2-s5-1". The content import
+  // updates the row with the same key in place, so learners keep their progress. The same key in
+  // two courses marks a shared lesson: finishing it in one counts in the other.
+  sourceKey    String?    @map("source_key")
+  // Shape: LessonMetadata in src/lib/lesson-metadata.ts (format, lab steps, kit, sources).
+  metadata     Json       @default("{}")
   sortOrder    Int        @default(0) @map("sort_order")
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
@@ -448,6 +460,7 @@ model Lesson {
   progress LessonProgress[]
 
   @@index([moduleId])
+  @@index([sourceKey])
   @@map("lessons")
 }
 
@@ -457,6 +470,8 @@ model LessonProgress {
   studentUserId       String    @map("student_user_id")
   completedAt         DateTime? @map("completed_at")
   lastPositionSec     Int?      @map("last_position_sec")   // video resume point
+  // Saved work, shape LessonWork in src/lib/lesson-metadata.ts (ticks, code drafts, project link, mark).
+  metadata            Json      @default("{}")
   createdAt           DateTime  @default(now()) @map("created_at")
   updatedAt           DateTime  @updatedAt @map("updated_at")
 
@@ -530,13 +545,64 @@ model Certificate {
   externalUrl          String? @map("external_url")
   externalProvider     String? @map("external_provider")
   externalCredentialId String? @map("external_credential_id")
+  // Set on a career path certificate; courseId is then a completed course of the path.
+  pathId               String? @map("path_id")
 
   studentUser StudentUser @relation(fields: [studentUserId], references: [id], onDelete: Cascade)
   course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@index([studentUserId])
   @@index([courseId])
+  @@index([pathId])
   @@map("certificates")
+}
+
+// ---------------------------------------------------------------------------
+// Files of the lab runtime that are course content, so they cannot live in the public repo: each
+// kit's practice tools (kit.js, kit.css) and its datasets and notebooks. Uploaded from the content
+// repo through /api/admin/lms-assets and served by content hash from /api/lms-assets.
+// ---------------------------------------------------------------------------
+model LmsAsset {
+  id        String   @id @default(cuid())
+  kit       String
+  name      String
+  hash      String
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([kit, name])
+  @@index([hash])
+  @@map("lms_assets")
+}
+
+// ---------------------------------------------------------------------------
+// Career paths: an ordered route through courses, from an entry course to advanced ones.
+// Edited from /admin/courses (Career paths tab), seeded once from src/config/career-paths.ts.
+// stages is JSON, shape PathStage[] in src/lib/career-paths.ts. A path recommends an order and
+// never blocks an enrollment; finishing its required steps earns a path badge and certificate.
+// ---------------------------------------------------------------------------
+model CareerPath {
+  id          String   @id
+  slug        String   @unique
+  name        String
+  tagline     String   @default("")
+  description String   @default("") @db.Text
+  audience    String   @default("")
+  roles       String[] @default([])
+  color       String   @default("#9100B0")
+  coverImage  String?  @map("cover_image")
+  stages      Json     @default("[]")
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("career_paths")
 }
 
 // ---------------------------------------------------------------------------

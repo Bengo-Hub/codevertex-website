@@ -67,15 +67,16 @@ export interface IssueResult {
 
 /**
  * Issues the learner's certificate for a course, or returns the live one they already hold.
- * Completion rules are the caller's; this only allocates, stores and notifies.
+ * Completion rules are the caller's; this only allocates, stores and notifies. With `pathId` it is
+ * the certificate of a career path, kept apart from the certificate of the course it is filed under.
  */
 export async function issueCertificate(
   student: StudentContacts,
   course: { id: string; name: string },
-  opts: { notify?: boolean; external?: ExternalCertificate; issuedAt?: Date } = {}
+  opts: { notify?: boolean; external?: ExternalCertificate; issuedAt?: Date; pathId?: string } = {}
 ): Promise<IssueResult> {
   const existing = await prisma.certificate.findFirst({
-    where: { studentUserId: student.id, courseId: course.id, revoked: false },
+    where: { studentUserId: student.id, revoked: false, ...(opts.pathId ? { pathId: opts.pathId } : { courseId: course.id, pathId: null }) },
   });
   if (existing) {
     const ext = opts.external;
@@ -101,6 +102,7 @@ export async function issueCertificate(
           studentName: student.fullName,
           courseName: course.name,
           certificateNumber,
+          ...(opts.pathId ? { pathId: opts.pathId } : {}),
           ...(opts.issuedAt ? { issuedAt: opts.issuedAt } : {}),
           ...(opts.external
             ? {

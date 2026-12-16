@@ -59,6 +59,19 @@ export function courseJsonLd(course: CourseJsonLdInput) {
   };
 }
 
+/** A career path as the ordered list of its courses. */
+export function careerPathJsonLd(path: { slug: string; name: string; description: string }, courses: readonly { id: string; name: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${path.name} career path`,
+    description: path.description,
+    url: `${SITE.url}/digitika/paths/${path.slug}`,
+    numberOfItems: courses.length,
+    itemListElement: courses.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE.url}/digitika/${c.id}` })),
+  };
+}
+
 interface ArticleJsonLdInput {
   title: string;
   excerpt?: string | null;

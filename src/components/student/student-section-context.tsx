@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
-export type StudentSection = 'overview' | 'course' | 'payments' | 'certificates' | 'referrals' | 'quizzes';
+export type StudentSection = 'overview' | 'course' | 'path' | 'payments' | 'certificates' | 'referrals' | 'quizzes';
 
 interface StudentSectionContextValue {
   activeSection: StudentSection;

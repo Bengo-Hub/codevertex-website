@@ -11,6 +11,7 @@ import { publishBadgeAwarded } from '@/lib/events';
 import { noticePeople, type StudentContacts } from '@/lib/notice-contacts';
 import { issueCertificate, lessonCompletion, siteUrl } from '@/lib/certificates';
 import { externalProviderOf } from '@/lib/external-provider';
+import { afterCourseCertified } from '@/lib/path-progress';
 import {
   badgeForQuizLesson,
   courseBadges,
@@ -126,6 +127,7 @@ export async function checkCourseCompletion(student: StudentContacts, course: Co
   const certificate = cfg.autoCertificate === false || externalProviderOf(course.metadata)
     ? null
     : await issueCertificate(student, course, { notify: opts.notify });
+  await afterCourseCertified(student, course.id, opts);
   return { complete: true as const, level, certificate };
 }
 

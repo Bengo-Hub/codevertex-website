@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Gift,
   LayoutDashboard,
+  Route,
   LogOut,
   Compass,
   X,
@@ -22,6 +23,7 @@ import { useStudentSection, type StudentSection } from './student-section-contex
 const NAV_ITEMS: { section: StudentSection; label: string; icon: typeof LayoutDashboard }[] = [
   { section: 'overview', label: 'Overview', icon: LayoutDashboard },
   { section: 'course', label: 'My Course', icon: BookOpen },
+  { section: 'path', label: 'My Career Path', icon: Route },
   { section: 'payments', label: 'Payments', icon: CreditCard },
   { section: 'certificates', label: 'Certificates', icon: Award },
   { section: 'referrals', label: 'Refer a Friend', icon: Gift },

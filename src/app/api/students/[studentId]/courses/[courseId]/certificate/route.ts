@@ -1,36 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { resolvePaidAccess } from '@/lib/digitika-access';
+import { courseAccess, requireLearner } from '@/lib/digitika-access';
 import { issueCertificate, lessonCompletion } from '@/lib/certificates';
+import { afterCourseCertified } from '@/lib/path-progress';
 import { externalProviderOf } from '@/lib/external-provider';
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ studentId: string; courseId: string }> }
 ) {
   const { studentId, courseId } = await params;
-  const sid = studentId.trim().toUpperCase();
+  const who = await requireLearner(req, studentId, { courseId });
+  if ('response' in who) return who.response;
 
   const cert = await prisma.certificate.findFirst({
-    where: { studentUserId: sid, courseId, revoked: false },
+    where: { studentUserId: who.student.id, courseId, pathId: null, revoked: false },
   });
   return NextResponse.json(cert ?? null);
 }
 
 export async function POST(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ studentId: string; courseId: string }> }
 ) {
   const { studentId, courseId } = await params;
-  const { student, hasAccess } = await resolvePaidAccess(studentId, courseId);
-
-  if (!student) return NextResponse.json({ error: 'Student not found' }, { status: 404 });
+  const who = await requireLearner(req, studentId, { courseId, write: true });
+  if ('response' in who) return who.response;
+  const { student } = who;
+  const { hasAccess } = await courseAccess(student.id, courseId);
   if (!hasAccess) return NextResponse.json({ error: 'No paid enrollment for this course' }, { status: 403 });
 
   const course = await prisma.course.findUnique({ where: { id: courseId }, select: { id: true, name: true, metadata: true } });
   if (!course) return NextResponse.json({ error: 'Course not found' }, { status: 404 });
 
-  const live = await prisma.certificate.findFirst({ where: { studentUserId: student.id, courseId, revoked: false } });
+  const live = await prisma.certificate.findFirst({ where: { studentUserId: student.id, courseId, pathId: null, revoked: false } });
   if (live) return NextResponse.json(live);
 
   const provider = externalProviderOf(course.metadata);
@@ -50,5 +53,6 @@ export async function POST(
   }
 
   const { certificate } = await issueCertificate(student, course);
+  await afterCourseCertified(student, course.id);
   return NextResponse.json(certificate, { status: 201 });
 }

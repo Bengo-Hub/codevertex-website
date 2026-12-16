@@ -466,9 +466,31 @@ Badges follow the Open Badges 3.0 model (1EdTech): an achievement with criteria,
 
 Credly: I checked whether to issue through Credly as well. Its issuer API (`POST /v1/organizations/{org}/badges` with a badge template and the earner's email) needs a paid Credly organisation, and every earner needs a Credly account, which the children in the Scratch courses cannot hold. Our own pages already give the same verify link, OB 3.0 JSON and LinkedIn button. Credly is worth adding later for adult certificate courses (ICDL, CCNA) if I take up an organisation plan; the badge definitions would then carry a Credly template id in metadata.
 
-Content import: `POST /api/admin/courses/[id]/content-import[?replace=true]` (`content.manage`) loads modules, lessons, quizzes and badges from one JSON document in one transaction. Replacing content that learners have started is refused, as deleting lessons would delete their progress. Source documents for Scratch live in `docs/scratchjr/content/level-1.json` to `level-3.json`. Lesson text renders as Markdown (no raw HTML).
+Content import: `POST /api/admin/courses/[id]/content-import[?replace=true]` (`content.manage`) loads modules, lessons, quizzes and badges from one JSON document in one transaction. Replacing content that learners have started is refused, as deleting lessons would delete their progress. With `?update=true` the import changes lessons in place, matched by their `key` (`lessons.source_key`) and otherwise by module and title, so learners keep their progress; lessons missing from the new document are reported and never deleted. `?dryRun=true` only reports. Course content is kept in a private repository and is never committed here, because this repository is public.
 
 Levels are separate courses with their own fee, like ICDL: `kids-scratch` (Level 1, Scratch Explorer), `kids-scratch-l2` (Scratch Creator) and `kids-scratch-l3` (Scratch Game Designer). A family discount is a single-use discount code locked to the course.
+
+#### Lessons, labs and projects
+
+| Part | How it works |
+|---|---|
+| Who may open lessons | `requireLearner` (`src/lib/digitika-access.ts`): the learner's own account, their guardian (account or one-time code), or staff who teach the course (read only). A Student ID alone is refused. `/api/students/learners` lists who the signed-in account may learn as. Free previews come from `/api/courses/[id]/preview` without an account. |
+| Lesson types | Video, reading, quiz, LAB and PRACTICE. `lessons.metadata` (`src/lib/lesson-metadata.ts`) holds the format, minutes, lab steps, marking guide, tools and sources. |
+| Lab tools | A course's tools are a "kit": files stored in `lms_assets` and served by content hash at `/api/lms-assets/<hash>/<name>`. Loaded with `PUT /api/admin/lms-assets` by staff who manage all courses. |
+| Sandbox | Labs run in `/lms-runtime/frame.html` inside a frame without same-origin access, so code a learner runs cannot reach their session. Never add `allow-same-origin`. Saved work passes to the page by message and is stored through `PUT .../lessons/[lessonId]/work` (120 KB a lesson). Third-party libraries and their licences are in `public/lms-runtime/`. |
+| Finishing a lesson | `completionProblem` decides on the server: every lab step ticked, a quiz passed, a required link sent, or a project passed by an instructor. |
+| Marking projects | Classroom, Projects (`GET/POST /api/admin/courses/[id]/submissions`, `classroom.manage` to mark). Points follow the marking guide. A pass finishes the lesson, records a `project` row in `learner_assessments`, awards the project badge with the link and mark as evidence, and runs the completion check. Below the pass mark the learner is asked for changes. The teaching dashboard counts projects waiting. |
+| Shared lessons | The same lesson in two courses has the same `source_key`. Finishing it in one counts in the other when that course is opened. |
+
+#### Career paths
+
+| Part | How it works |
+|---|---|
+| Data | `career_paths`: stages in order, each with tracks and a rule (`all`, `one`, `optional`). A track can be several courses taken in order. Rules are pure functions in `src/lib/career-paths.ts`; queries and awards in `src/lib/path-progress.ts`. |
+| Seeding | `src/config/career-paths.ts` creates missing rows only. Admins own a path afterwards (Courses, Career paths; `/api/admin/career-paths`, `courses` permissions). A path starts hidden when one of its required courses is not on sale. |
+| Public pages | `/digitika/paths` and `/digitika/paths/[slug]`, in the sitemap, linked from the catalogue and each course page. |
+| Learner | `/student`, My Career Path, and "Next in your path" on a finished course. |
+| Awards | After any course certificate, `checkPathCompletion` gives the `path-<id>` badge and a certificate with `path_id` set. Both are given once. Code that looks for a course certificate must filter `pathId: null`. |
 
 Learner evidence (photos and video of children) is never committed: `docs/scratchjr/clara progress/` and zips there are git-ignored.
 

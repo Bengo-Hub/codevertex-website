@@ -36,6 +36,8 @@ interface Props {
   category: CourseCategory;
   /** The levelled series this course belongs to, if any. */
   series?: SeriesSummary | null;
+  /** Career paths this course is a step of. */
+  paths?: { slug: string; name: string; step: number; steps: number; stage: string; next: string | null }[];
 }
 
 const LEVEL_CONFIG: Record<string, { label: string; steps: number; color: string }> = {
@@ -53,7 +55,7 @@ function fadeUp(delay = 0) {
   };
 }
 
-export function CourseDetailClient({ course, category, series }: Props) {
+export function CourseDetailClient({ course, category, series, paths = [] }: Props) {
   // Every page section below is DB-driven (Course row + Course.metadata), editable in /admin/courses.
   const meta = course.metadata ?? {};
   const plans = course.installmentsEnabled ? course.installmentPlans : [];
@@ -188,6 +190,20 @@ export function CourseDetailClient({ course, category, series }: Props) {
                     {series.index === 0 && series.bundleTotal < series.bundleSubtotal && ` instead of ${formatCurrency(series.bundleSubtotal, course.currency)}`}
                     {series.index === 0 && '.'}
                   </p>
+                </div>
+              )}
+
+              {paths.length > 0 && (
+                <div className="mb-5 border-y border-border py-3 text-sm">
+                  <p className="font-semibold text-foreground">Where this course takes you</p>
+                  <ul className="mt-1.5 space-y-1.5">
+                    {paths.map((p) => (
+                      <li key={p.slug} className="text-muted-foreground">
+                        <Link href={`/digitika/paths/${p.slug}`} className="font-semibold text-primary underline underline-offset-2">{p.name}</Link>
+                        {`, step ${p.step} of ${p.steps}.`}{p.next && ` Next: ${p.next}.`}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 

@@ -31,6 +31,11 @@ import { useStudentSection } from './student-section-context';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
 import { authedFetch } from '@/lib/auth/authed-fetch';
+import { MyPaths } from '@/components/digitika/paths/MyPaths';
+import type { LearnerPath } from '@/lib/path-progress';
+
+/** What the API sends: every enrolment, newest first. */
+type StudentPayload = Omit<StudentData, 'enrollment'> & { enrollments: NonNullable<StudentData['enrollment']>[] };
 
 interface StudentData {
   student: {
@@ -61,6 +66,7 @@ interface StudentData {
       paidAt: string | null;
     }[];
   } | null;
+  paths: LearnerPath[];
   progress: {
     lessonId: string;
     completedAt: string | null;
@@ -89,7 +95,7 @@ class PortalError extends Error {
   }
 }
 
-async function fetchStudentData(): Promise<StudentData> {
+async function fetchStudentData(): Promise<StudentPayload> {
   const response = await authedFetch('/api/students/me', { cache: 'no-store' });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -173,6 +179,7 @@ const fadeUp: Variants = {
 const SECTION_META: Record<string, { title: string; description: string }> = {
   overview: { title: 'Dashboard', description: 'Your learning snapshot at a glance' },
   course: { title: 'My Course', description: 'Track progress on your active enrollment' },
+  path: { title: 'My Career Path', description: 'What you have finished and what to take next' },
   payments: { title: 'Payments', description: 'Installments and payment history' },
   certificates: { title: 'Certificates', description: 'Credentials you have earned' },
   referrals: { title: 'Refer a Friend', description: 'Share your code, earn rewards' },
@@ -183,7 +190,13 @@ export function StudentDashboard() {
   const setIdentity = useSetStudentIdentity();
   const { activeSection } = useStudentSection();
 
-  const [data, setData] = useState<StudentData | null>(null);
+  const [payload, setData] = useState<StudentPayload | null>(null);
+  // The course the dashboard is showing; a learner can be on several.
+  const [courseId, setCourseId] = useState<string | null>(null);
+  const data = useMemo<StudentData | null>(
+    () => payload && { ...payload, enrollment: payload.enrollments.find((e) => e.courseId === courseId) ?? payload.enrollments[0] ?? null },
+    [payload, courseId]
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   // Signed in, but this account has no student record here (and is nobody's guardian).
@@ -388,6 +401,25 @@ export function StudentDashboard() {
         </div>
       )}
 
+      {payload && payload.enrollments.length > 1 && ['overview', 'course', 'payments', 'quizzes'].includes(activeSection) && (
+        <label className="mb-5 flex flex-wrap items-center gap-2 text-sm">
+          <span className="font-semibold text-foreground">Course</span>
+          <select
+            value={data.enrollment?.courseId ?? ''}
+            onChange={(e) => {
+              setContent(null);
+              setCourseId(e.target.value);
+            }}
+            className="h-11 min-w-0 max-w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+          >
+            {payload.enrollments.map((e) => (
+              <option key={e.courseId} value={e.courseId}>{e.courseName}</option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {activeSection === 'path' && <MyPaths paths={data.paths} />}
       {activeSection === 'overview' && (
         <OverviewSection
           data={data}

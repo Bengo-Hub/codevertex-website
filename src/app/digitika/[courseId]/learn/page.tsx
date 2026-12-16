@@ -16,8 +16,17 @@ export default async function LearnPage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const course = await prisma.course.findFirst({ where: { id: courseId, isActive: true } });
+  // Not limited to active courses: a learner keeps a course they paid for after it leaves the
+  // catalogue. The APIs behind the page decide who may open it.
+  const course = await prisma.course.findUnique({
+    where: { id: courseId },
+    select: {
+      name: true,
+      isActive: true,
+      modules: { where: { lessons: { some: { isPreview: true } } }, take: 1, select: { id: true } },
+    },
+  });
   if (!course) notFound();
 
-  return <LearnClient courseId={courseId} courseName={course.name} />;
+  return <LearnClient courseId={courseId} courseName={course.name} hasPreview={course.isActive && course.modules.length > 0} />;
 }

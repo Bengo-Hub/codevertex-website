@@ -414,6 +414,7 @@ export function ParentPortalClient() {
                     <p className="text-xs text-muted-foreground mt-0.5">
                       {e.cohort ? `${e.cohort.name} · starts ${fmtDate(e.cohort.startDate)}` : 'Cohort to be confirmed'}
                     </p>
+                    <Link href={`/digitika/${e.courseId}/learn`} className="mt-2 inline-block text-sm font-semibold text-primary underline underline-offset-2">Open lessons</Link>
                   </div>
                   <span className={`self-start text-xs font-bold px-2.5 py-1 rounded-full ${e.remainingBalance === 0 ? 'bg-emerald-500/10 text-emerald-600' : e.overdueAmount > 0 ? 'bg-amber-500/10 text-amber-600' : 'bg-primary/10 text-primary'}`}>
                     {e.remainingBalance === 0 ? 'Fully paid' : e.overdueAmount > 0 ? 'Payment overdue' : 'Balance due'}

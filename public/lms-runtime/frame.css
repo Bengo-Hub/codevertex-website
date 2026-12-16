@@ -1,0 +1,7 @@
+/* Loaded after a kit's own styles are added, these rules only fit a lesson to the player. */
+html, body { margin: 0; padding: 0; background: transparent !important; overflow-x: hidden; }
+#root { max-width: none; margin: 0; padding: 2px 2px 24px; }
+#root img, #root svg, #root video { max-width: 100%; }
+#root .tbl { overflow-x: auto; }
+.lms-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; font: 14px/1.5 system-ui, sans-serif; background: #fff3de; color: #6b3f00; }
+.lms-note button { margin-left: 8px; font: inherit; font-weight: 700; text-decoration: underline; background: none; border: 0; color: inherit; cursor: pointer; }

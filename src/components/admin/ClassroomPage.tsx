@@ -1,11 +1,12 @@
 'use client';
 
 import { Fragment, useEffect, useState, useCallback } from 'react';
+import { ProjectsTab } from './ProjectsTab';
 import { StudentAchievementsPanel } from './StudentAchievementsPanel';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Megaphone, MessagesSquare, GraduationCap, Plus, Trash2, Pin, PinOff,
-  Send, CheckCircle2, Loader2, Users, Award,
+  Send, CheckCircle2, Loader2, Users, Award, FileCheck2, BookOpen,
 } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { authedFetch } from '@/lib/auth/authed-fetch';
@@ -60,7 +61,8 @@ interface RosterRow {
   quizScores: QuizScore[];
 }
 
-type Tab = 'announcements' | 'qa' | 'grades';
+const TABS = ['announcements', 'qa', 'projects', 'grades'] as const;
+type Tab = (typeof TABS)[number];
 
 const inputCls =
   'w-full h-10 text-sm rounded-lg border border-input bg-background px-3.5 text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background';
@@ -88,6 +90,8 @@ export function ClassroomPage() {
       if (res.ok) {
         const data: CourseOption[] = await res.json();
         setCourses(data);
+        const linkedTab = TABS.find((t) => t === new URLSearchParams(window.location.search).get('tab'));
+        if (linkedTab) setTab(linkedTab);
         // ?course=<id> (links from the dashboard) opens that course; otherwise the first one.
         const wanted = new URLSearchParams(window.location.search).get('course');
         const start = data.find((c) => c.id === wanted) ?? data[0];
@@ -99,6 +103,7 @@ export function ClassroomPage() {
   const tabs = [
     { key: 'announcements' as const, label: 'Announcements', icon: Megaphone },
     { key: 'qa' as const, label: 'Q&A', icon: MessagesSquare },
+    { key: 'projects' as const, label: 'Projects', icon: FileCheck2 },
     { key: 'grades' as const, label: 'Grades', icon: GraduationCap },
   ];
 
@@ -106,7 +111,7 @@ export function ClassroomPage() {
     <div className="max-w-6xl mx-auto">
       <AdminPageHeader
         title="Classroom"
-        description="Announcements, student Q&A, and progress/grades — per course."
+        description="Announcements, questions, projects to mark and grades for each course."
       />
 
       <div className="mt-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -143,6 +148,7 @@ export function ClassroomPage() {
           <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
             {tab === 'announcements' && <AnnouncementsTab courseId={courseId} />}
             {tab === 'qa' && <QaTab courseId={courseId} />}
+            {tab === 'projects' && <ProjectsTab key={courseId} courseId={courseId} />}
             {tab === 'grades' && <GradesTab courseId={courseId} />}
           </motion.div>
         </AnimatePresence>
@@ -460,7 +466,12 @@ function GradesTab({ courseId }: { courseId: string }) {
                     </div>
                   )}
                 </td>
-                <td className="px-4 py-3.5 text-right">
+                <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                  <Button asChild size="sm" variant="outline" className="mr-2">
+                    <a href={`/digitika/${courseId}/learn?student=${encodeURIComponent(r.studentId)}`} target="_blank" rel="noreferrer">
+                      <BookOpen className="h-3.5 w-3.5 mr-1" /> Lessons
+                    </a>
+                  </Button>
                   <Button size="sm" variant={openId === r.studentId ? 'default' : 'outline'} onClick={() => setOpenId(openId === r.studentId ? null : r.studentId)}>
                     <Award className="h-3.5 w-3.5 mr-1" /> Achievements
                   </Button>

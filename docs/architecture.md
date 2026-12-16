@@ -141,6 +141,22 @@ refuses. The admin form takes a date of birth, flags courses the student is alre
 in, finds an existing student by email, prefills the guardian on record and asks for one when
 the learner is under 18.
 
+### Learning platform (Dec 2026)
+
+| Part | Where |
+|------|-------|
+| Who may open lessons | `src/lib/learner-identity.ts`, `src/lib/digitika-access.ts`: the learner, their guardian, or staff who teach the course. A Student ID alone is refused |
+| Lesson formats and saved work | `Lesson.metadata`, `LessonProgress.metadata`, read through `src/lib/lesson-metadata.ts` |
+| Course tools ("kits") | `lms_assets` table, served by content hash. They hold answers, so they never enter this public repo |
+| Lab page | `public/lms-runtime/`, in a frame without access to the site's session |
+| Endless loops | `public/lms-runtime/loop-guard.js` stops JavaScript after 5 seconds and Python after 12 |
+| Career paths | Rules in `src/lib/career-paths.ts`, queries in `src/lib/path-progress.ts`, defaults in `src/config/career-paths.ts` |
+
+A career path is a list of stages. Each stage needs all of its courses, one of them, or none
+(optional). Finishing the needed stages gives a path badge and a certificate with `pathId` set, once.
+Code that looks for a course certificate must filter on `pathId: null`. Seeding adds missing paths
+only, so admin edits stay.
+
 ### `leads`
 ```sql
 CREATE TABLE IF NOT EXISTS leads (

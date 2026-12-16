@@ -30,7 +30,7 @@ export async function levelLockFor(studentUserId: string, courseId: string): Pro
   if (!prev) return OPEN;
 
   const [cert, unlock] = await Promise.all([
-    prisma.certificate.findFirst({ where: { studentUserId, courseId: prev.id, revoked: false }, select: { id: true } }),
+    prisma.certificate.findFirst({ where: { studentUserId, courseId: prev.id, pathId: null, revoked: false }, select: { id: true } }),
     prisma.levelUnlock.findUnique({ where: { studentUserId_courseId: { studentUserId, courseId } } }),
   ]);
   if (cert || unlock) return OPEN;

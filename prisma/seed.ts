@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { seedDigitikaRbac, pushDigitikaRolesToAuthRegistry } from './seed/digitika-rbac';
 import { DEFAULT_COURSE_CATEGORIES } from '../src/config/course-categories';
+import { DEFAULT_CAREER_PATHS } from '../src/config/career-paths';
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
@@ -96,6 +97,28 @@ async function main() {
       console.log(`  = Kept (admin-managed): ${course.name}`);
     }
   }
+
+  // ── Career paths ─────────────────────────────────────────────────────────
+  // Create-only: admins own a path once it exists (/admin/courses, Career paths tab). A new path
+  // starts hidden while one of its required courses is not on sale yet.
+  const onSale = new Set((await prisma.course.findMany({ where: { isActive: true }, select: { id: true } })).map((c) => c.id));
+  const ready = (stages: (typeof DEFAULT_CAREER_PATHS)[number]['stages']) =>
+    stages
+      .filter((s) => s.need !== 'optional')
+      .every((s) => {
+        const open = s.tracks.map((t) => t.every((id) => onSale.has(id)));
+        return s.need === 'one' ? open.some(Boolean) : open.every(Boolean);
+      });
+  const createdPaths = await prisma.careerPath.createMany({
+    data: DEFAULT_CAREER_PATHS.map((p, i) => ({
+      ...p,
+      stages: p.stages as unknown as Prisma.InputJsonValue,
+      isActive: ready(p.stages),
+      sortOrder: (i + 1) * 10,
+    })),
+    skipDuplicates: true,
+  });
+  console.log(`\n🧭 Career paths: ${createdPaths.count} created`);
 
   // ── One-time: alumni strip on by default (Dec 2026) ───────────────────────
   // The admin form used to default "Show alumni companies strip" to off, so every course

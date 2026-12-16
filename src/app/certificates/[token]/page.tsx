@@ -35,7 +35,7 @@ export default async function VerifyCertificatePage({
             </div>
             <div className="rounded-lg bg-muted/50 p-4 text-left text-sm space-y-1.5">
               <p><span className="text-muted-foreground">Student:</span> <span className="font-medium">{cert.studentName}</span></p>
-              <p><span className="text-muted-foreground">Course:</span> <span className="font-medium">{cert.courseName}</span></p>
+              <p><span className="text-muted-foreground">{cert.pathId ? 'Career path:' : 'Course:'}</span> <span className="font-medium">{cert.courseName}</span></p>
               <p><span className="text-muted-foreground">Certificate No:</span> <span className="font-mono">{cert.certificateNumber}</span></p>
               {cert.externalProvider && <p><span className="text-muted-foreground">Awarded by:</span> <span className="font-medium">{cert.externalProvider}</span></p>}
               {cert.externalCredentialId && <p><span className="text-muted-foreground">Credential ID:</span> <span className="font-mono">{cert.externalCredentialId}</span></p>}

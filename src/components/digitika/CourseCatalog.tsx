@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { cached } from '@/lib/server-cache';
 import { getCourseCategories, categoryFrom, hiddenCategoryIds, type CourseCategory } from '@/lib/course-categories';
+import { getCareerPaths } from '@/lib/path-progress';
 import { isContinuous } from '@/lib/course-mode';
 import { groupSeries } from '@/lib/course-series';
 import { CourseCatalogClient, type CatalogCourse } from './CourseCatalogClient';
@@ -37,7 +39,7 @@ async function fetchCourses(): Promise<CatalogCourse[]> {
 }
 
 export async function CourseCatalog() {
-  const [all, active, hidden] = await Promise.all([fetchCourses(), getCourseCategories(), hiddenCategoryIds()]);
+  const [all, active, hidden, paths] = await Promise.all([fetchCourses(), getCourseCategories(), hiddenCategoryIds(), getCareerPaths()]);
 
   // Courses in a hidden category are hidden with it. Active categories render in their
   // admin order; a categoryId with no row at all still shows under a neutral placeholder,
@@ -58,6 +60,20 @@ export async function CourseCatalog() {
           <p className="text-muted-foreground mt-2 max-w-2xl">
             {courses.length} courses for adults, teens and kids. Search, filter by level, format, duration or price, or browse by category.
           </p>
+          {paths.length > 0 && (
+            <nav aria-label="Career paths" className="mt-5">
+              <p className="text-base font-semibold text-foreground">
+                Know the job you want? <Link href="/digitika/paths" className="text-primary underline underline-offset-2">Follow a career path</Link>
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-base">
+                {paths.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/digitika/paths/${p.slug}`} className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">{p.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
         {/* useSearchParams() needs a Suspense boundary */}
         <Suspense fallback={<div className="h-96 rounded-2xl bg-muted/40 animate-pulse" />}>

@@ -8,6 +8,7 @@ import { prisma } from '@/lib/db';
 import { cached } from '@/lib/server-cache';
 import { CourseDetailClient } from '@/components/digitika/CourseDetailClient';
 import { summarizeSeries } from '@/lib/course-series';
+import { getCareerPaths } from '@/lib/path-progress';
 import { JsonLd, breadcrumbJsonLd, courseJsonLd } from '@/lib/json-ld';
 import { absoluteUrl, DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
 
@@ -76,8 +77,12 @@ export default async function CourseDetailPage({ params }: Props) {
   const { courseId } = await params;
   const dbCourse = await getCourse(courseId);
   if (!dbCourse) notFound();
-  const [category, seriesIndex] = await Promise.all([getCourseCategory(dbCourse.categoryId), getSeriesIndex()]);
+  const [category, seriesIndex, careerPaths] = await Promise.all([getCourseCategory(dbCourse.categoryId), getSeriesIndex(), getCareerPaths()]);
   const series = summarizeSeries(dbCourse.id, seriesIndex);
+  const paths = careerPaths.flatMap((p) => {
+    const i = p.stages.findIndex((s) => s.tracks.flat().includes(dbCourse.id));
+    return i < 0 ? [] : [{ slug: p.slug, name: p.name, step: i + 1, steps: p.stages.length, stage: p.stages[i].title, next: p.stages[i + 1]?.title ?? null }];
+  });
 
   return (
     <>
@@ -97,7 +102,7 @@ export default async function CourseDetailPage({ params }: Props) {
           ]),
         ]}
       />
-      <CourseDetailClient course={dbCourse} category={category} series={series} />
+      <CourseDetailClient course={dbCourse} category={category} series={series} paths={paths} />
     </>
   );
 }

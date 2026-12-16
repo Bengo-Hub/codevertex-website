@@ -58,6 +58,24 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
+        // Lab runtime: the lesson frame has no origin, so its libraries need open CORS.
+        source: '/lms-runtime/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
+        // The frame runs the code it is sent. This keeps it without an origin even when someone
+        // opens or embeds it directly, so it can never act as our site.
+        source: '/lms-runtime/frame.html',
+        headers: [{ key: 'Content-Security-Policy', value: "sandbox allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads; frame-ancestors 'self'" }],
+      },
+      {
+        source: '/lms-runtime/lib/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
         source: '/:path*',
         headers: [
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
@@ -76,12 +94,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
          // Safety net: a stray nested course path (e.g. /digitika/icdl-l3/l5) is not a
-      // real route and would 404 â€” collapse it to the base course page instead.
-      // Excludes /learn specifically, since that's a real route
-      // (/digitika/[courseId]/learn — the lesson viewer) and this catch-all was
+      // real route and would 404, so collapse it to the base course page instead.
+      // Excludes career paths (/digitika/paths/[slug]) and /learn, since that's a real route
+      // (/digitika/[courseId]/learn, the lesson viewer) and this catch-all was
       // previously swallowing it before it ever reached that page.
       {
-        source: '/digitika/:courseId/:rest((?!learn$).+)',
+        source: '/digitika/:courseId((?!paths/)[^/]+)/:rest((?!learn$).+)',
         destination: '/digitika/:courseId',
         permanent: false,
       },

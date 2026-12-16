@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, GraduationCap, MessagesSquare, School, Award, FileWarning } from 'lucide-react';
+import { BookOpen, GraduationCap, MessagesSquare, School, Award, FileWarning, FileCheck2 } from 'lucide-react';
 import { StatCard } from './StatCard';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 
@@ -14,10 +14,11 @@ interface TeachingCourse {
   lessons: number;
   avgProgressPct: number | null;
   unansweredQuestions: number;
+  projectsToMark: number;
 }
 
 interface TeachingStats {
-  totals: { courses: number; teaching: number; learners: number; unansweredQuestions: number; withoutContent: number };
+  totals: { courses: number; teaching: number; learners: number; unansweredQuestions: number; projectsToMark: number; withoutContent: number };
   courses: TeachingCourse[];
   recentBadges: { id: string; name: string; emoji: string | null; kind: string; studentName: string; courseName: string; issuedAt: string; verifyToken: string }[];
 }
@@ -56,15 +57,16 @@ export function TeachingDashboard({ canEditContent }: { canEditContent: boolean 
 
   // Courses with learners first, then the rest (new levels, courses not yet started).
   const sorted = [...data.courses].sort((a, b) => Number(b.learners > 0) - Number(a.learners > 0));
-  const visible = showAll ? sorted : sorted.filter((c) => c.learners > 0 || c.unansweredQuestions > 0).slice(0, 12);
+  const visible = showAll ? sorted : sorted.filter((c) => c.learners > 0 || c.unansweredQuestions > 0 || c.projectsToMark > 0).slice(0, 12);
   const list = visible.length > 0 ? visible : sorted.slice(0, 12);
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard label="Courses with learners" value={data.totals.teaching} sub={`${data.totals.courses} active courses`} icon={School} color="text-primary" />
         <StatCard label="Learners" value={data.totals.learners} sub="Enrolled and paid" icon={GraduationCap} color="text-blue-500" />
         <StatCard label="Unanswered questions" value={data.totals.unansweredQuestions} sub="In Classroom Q&A" icon={MessagesSquare} color="text-amber-500" />
+        <StatCard label="Projects to mark" value={data.totals.projectsToMark} sub="In Classroom projects" icon={FileCheck2} color="text-emerald-600" />
         <StatCard label="Courses without lessons" value={data.totals.withoutContent} sub="Need content" icon={FileWarning} color="text-muted-foreground" />
       </div>
 
@@ -83,6 +85,7 @@ export function TeachingDashboard({ canEditContent }: { canEditContent: boolean 
                 <p className="text-xs text-muted-foreground">
                   {c.learners} learner{c.learners === 1 ? '' : 's'} · {c.lessons} lesson{c.lessons === 1 ? '' : 's'}
                   {c.unansweredQuestions > 0 && <span className="text-amber-600"> · {c.unansweredQuestions} unanswered</span>}
+                  {c.projectsToMark > 0 && <span className="text-emerald-700 dark:text-emerald-400"> · {c.projectsToMark} to mark</span>}
                 </p>
               </div>
               <div className="w-32">

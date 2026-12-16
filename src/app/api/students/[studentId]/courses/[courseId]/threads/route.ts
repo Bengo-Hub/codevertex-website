@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { resolvePaidAccess } from '@/lib/digitika-access';
+import { courseAccess, requireLearner } from '@/lib/digitika-access';
 
 // GET /api/students/[studentId]/courses/[courseId]/threads
 // List Q&A threads for a course, newest-first with pinned threads on top, replies included.
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ studentId: string; courseId: string }> }
 ) {
   const { studentId, courseId } = await params;
-  const { student } = await resolvePaidAccess(studentId, courseId);
-  if (!student) {
-    return NextResponse.json({ error: 'Student not found' }, { status: 404 });
-  }
+  const who = await requireLearner(req, studentId, { courseId });
+  if ('response' in who) return who.response;
+  const { student } = who;
 
   const threads = await prisma.courseThread.findMany({
     where: { courseId },
@@ -53,17 +52,17 @@ const createSchema = z.object({
 });
 
 // POST — create a new question thread. Requires a paid enrollment, same bar as
-// viewing locked lesson content (see resolvePaidAccess) — this is a course-specific
+// viewing locked lesson content (see courseAccess). This is a course-specific
 // benefit, not a public forum.
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ studentId: string; courseId: string }> }
 ) {
   const { studentId, courseId } = await params;
-  const { student, hasAccess } = await resolvePaidAccess(studentId, courseId);
-  if (!student) {
-    return NextResponse.json({ error: 'Student not found' }, { status: 404 });
-  }
+  const who = await requireLearner(req, studentId, { courseId, write: true });
+  if ('response' in who) return who.response;
+  const { student } = who;
+  const { hasAccess } = await courseAccess(student.id, courseId);
   if (!hasAccess) {
     return NextResponse.json({ error: 'Complete enrollment payment to post in the course discussion.' }, { status: 403 });
   }

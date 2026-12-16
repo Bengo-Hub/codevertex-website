@@ -34,6 +34,8 @@ Each row matches a file in `docs/sprints/`.
 | Sprint 7 | Kids and Teens relaunch, admin and website sync, parent portal | Done |
 | Sprint 8 | Custom payment plans, student and parent accounts, manual deposits | Done |
 | Sprint 9 | Website redesign, real imagery and the enquiry notices | Done, open items listed |
+| Sprint 10 | Course categories, Scratch levels, badges and certificates | Done, open items listed |
+| Sprint 11 | Learning platform: labs, saved progress, marked projects, career paths | Platform built, course content in progress |
 | Next | SEO, performance and PWA; blog CMS; corporate portal | Planned |
 
 ---
