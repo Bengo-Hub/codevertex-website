@@ -98,6 +98,8 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
     }
   };
 
+  // A session course may hold two sessions a week, so its outline says "Session 1" itself.
+  const bySession = /session/i.test(course.duration) || /^Session/.test(String(meta.curriculum?.[0]?.week ?? ''));
   const hasCurriculum = Boolean(meta.curriculum && meta.curriculum.length > 0);
   const hasInstallments = plans.length > 0;
   const hasTestimonials = Boolean(meta.testimonials && meta.testimonials.length > 0);
@@ -365,12 +367,12 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
                 >
                   <span className="flex items-center gap-2">
                     <BookOpen className="h-5 w-5 text-primary" />
-                    {meta.curriculum!.length}-Week Curriculum
+                    {bySession ? `${meta.curriculum!.length} sessions, one by one` : `${meta.curriculum!.length} weeks, one by one`}
                   </span>
                   {showCurriculum ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                 </button>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Click to {showCurriculum ? 'hide' : 'expand'} the full week-by-week breakdown
+                  {showCurriculum ? 'Hide' : 'Show'} what each {bySession ? 'session' : 'week'} covers
                 </p>
 
                 {showCurriculum && (
@@ -384,7 +386,7 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
                         className="flex gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/20 transition-colors"
                       >
                         <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xs font-bold bg-primary text-primary-foreground">
-                          W{mod.week}
+                          {typeof mod.week === 'number' ? `${bySession ? 'S' : 'W'}${mod.week}` : mod.week.replace(/^Session /, 'S')}
                         </div>
                         <div>
                           <p className="font-bold text-foreground text-sm mb-2">{mod.title}</p>

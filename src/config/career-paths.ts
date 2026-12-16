@@ -23,6 +23,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'School leavers, career changers and self-taught coders who want a portfolio that employers can open and try.',
     roles: ['Junior web developer', 'Android developer', 'Backend developer', 'Freelance developer'],
     color: '#10B981',
+    coverImage: '/images/photos/hackathon-pairing.webp',
     stages: [
       { title: 'Get comfortable with a computer', need: 'optional', note: 'Skip this if you already use a computer every day.', tracks: [['digital-skills-launchpad']] },
       { title: 'Learn to program', need: 'all', tracks: [['code-starter']] },
@@ -40,6 +41,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Business, finance, health, NGO and research staff, and graduates who want to work with data.',
     roles: ['Data analyst', 'BI analyst', 'Research and M&E analyst', 'Data scientist', 'Data engineer'],
     color: '#0EA5E9',
+    coverImage: '/images/courses/data-analyst.jpg',
     stages: [
       { title: 'Build your base', need: 'optional', note: 'Take the ones you are missing.', tracks: [['excel-advanced'], ['sql-db'], ['python-beginners']] },
       { title: 'Become an analyst', need: 'all', tracks: [['data-analyst']] },
@@ -57,6 +59,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Developers, analysts and business owners who want to build with AI and not only chat with it.',
     roles: ['AI automation specialist', 'Chatbot developer', 'AI engineer'],
     color: '#8B5CF6',
+    coverImage: '/images/courses/ai-fundamentals.jpg',
     stages: [
       { title: 'Understand AI and learn Python', need: 'all', tracks: [['ai-fundamentals'], ['python-beginners']] },
       { title: 'Automate real work', need: 'optional', tracks: [['ai-automation']] },
@@ -74,6 +77,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'People who like working with equipment, and technicians who want a recognised networking certification.',
     roles: ['IT support technician', 'CCTV or fibre installer', 'Network technician', 'Junior security analyst'],
     color: '#F59E0B',
+    coverImage: '/images/photos/rongo-cctv-engineer.webp',
     stages: [
       { title: 'Start in IT support', need: 'all', tracks: [['it-support-engineer']] },
       { title: 'Add a hands-on trade', need: 'optional', tracks: [['computer-repair'], ['phone-repair'], ['cctv-installation'], ['networking-mikrotik'], ['fibre-ftth']] },
@@ -91,6 +95,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Designers, content creators, small business owners and marketers.',
     roles: ['Graphic designer', 'UI/UX designer', 'Video editor', '3D artist', 'Digital marketer'],
     color: '#EC4899',
+    coverImage: '/images/courses/graphic-design.webp',
     stages: [
       { title: 'Learn to design', need: 'all', tracks: [['graphic-design']] },
       { title: 'Choose your craft', need: 'one', tracks: [['ui-ux'], ['video-editing'], ['blender-3d'], ['digital-marketing']] },
@@ -107,6 +112,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     audience: 'Office staff, administrators, teachers, managers and job seekers.',
     roles: ['Office administrator', 'Executive assistant', 'Operations officer', 'Team lead'],
     color: '#9100B0',
+    coverImage: '/images/courses/icdl-l2.jpg',
     stages: [
       { title: 'Start with the basics', need: 'all', tracks: [['digital-skills-launchpad']] },
       { title: 'Get certified', need: 'optional', note: 'ICDL is an international certification, earned level by level.', tracks: [['icdl-l1'], ['icdl-l2'], ['icdl-l3'], ['icdl-l4'], ['icdl-l5']] },
@@ -119,12 +125,13 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     id: 'kids-teens',
     slug: 'kids-teens',
     name: 'Kids & Teens',
-    tagline: 'From first clicks to real code, ages 4 to 17',
+    tagline: 'From first clicks to real code, ages 6 to 17',
     description:
       'Children make things from the first day: stories, games, robots and websites. Each course has an age range, so start where your child fits.',
     audience: 'Parents who want their child to create with technology and not only watch it.',
     roles: [],
     color: '#F97316',
+    coverImage: '/images/courses/kids-scratch.jpg',
     stages: [
       { title: 'First steps', need: 'optional', note: 'For the youngest learners.', tracks: [['kids-techtots']] },
       { title: 'Learn to code with Scratch', need: 'all', tracks: [['kids-scratch', 'kids-scratch-l2', 'kids-scratch-l3']] },

@@ -20,6 +20,7 @@ EXIF, including GPS. Crops remove number plates, burned-in timestamps and the ol
 | `prisma/seed/project-photos/**` | Project photos shared by the team, Sep 2026 | Plate (Rongo) and timestamp (Migori) cropped out |
 | `courses/icdl-l2.jpg`, `courses/icdl-l4.jpg` | ALEHU ICDL training photos | Replace stock covers that showed non-African people |
 | `courses/ai-business.jpg`, `ccna-1.jpg`, `ccna-cert.jpg`, `ml-python.jpg`, `teens-web.jpg`, `advanced-analytics.jpg` | Our hackathon, rack and event photos | Same reason |
+| `courses/*.webp` | Drawn for the courses added in Dec 2026, one picture per course | Our own drawings, made in code |
 
 ## Product scenes (`public/images/products/*-scene.webp`)
 

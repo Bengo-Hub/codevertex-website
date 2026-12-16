@@ -4,6 +4,7 @@
 import { cache } from 'react';
 import { prisma } from '@/lib/db';
 import { cached } from '@/lib/server-cache';
+import { courseCover } from '@/config/courses';
 import type { StudentContacts } from '@/lib/notice-contacts';
 import { anchorCourse, nextCourses, pathComplete, pathCourseIds, pathProgress, pathStages, type CareerPathData } from '@/lib/career-paths';
 
@@ -37,18 +38,30 @@ export interface PathCourse {
   duration: string;
   price: number;
   currency: string;
+  audience: string | null;
+  cover: string | null;
 }
+
+/** The picture for a path: its own, or the cover of its first course that has one. */
+export const pathCover = (path: CareerPathData, courses: Map<string, PathCourse>): string | null =>
+  path.coverImage || (pathCourseIds(path.stages).map((id) => courses.get(id)?.cover).find(Boolean) ?? null);
 
 /** Every course on sale, by id, in the few fields a path shows. */
 export const getPathCourses = cache(async (): Promise<Map<string, PathCourse>> => {
   try {
     const rows = await cached(
       'courses:paths:courses',
-      () =>
-        prisma.course.findMany({
-          where: { isActive: true },
-          select: { id: true, name: true, shortName: true, description: true, duration: true, price: true, currency: true },
-        }),
+      async () => {
+        const [list, categories] = await Promise.all([
+          prisma.course.findMany({
+            where: { isActive: true },
+            select: { id: true, name: true, shortName: true, description: true, duration: true, price: true, currency: true, audience: true, coverImage: true, categoryId: true },
+          }),
+          prisma.courseCategory.findMany({ select: { id: true, coverImage: true } }),
+        ]);
+        const byId = new Map(categories.map((c) => [c.id, c]));
+        return list.map(({ coverImage, categoryId, ...c }) => ({ ...c, cover: courseCover({ id: c.id, coverImage }, byId.get(categoryId)) }));
+      },
       TTL,
     );
     return new Map(rows.map((r) => [r.id, r]));
