@@ -44,20 +44,27 @@ export interface LessonProgressRow {
 
 /** The course outline. With no learner (the public preview) nothing is complete. */
 export async function courseOutline(courseId: string, opts: { hasAccess: boolean; studentUserId?: string }) {
-  const [modules, progress] = await Promise.all([
+  const mineInCourse = opts.studentUserId ? { studentUserId: opts.studentUserId, lesson: { module: { courseId } } } : null;
+  const [modules, progress, projects] = await Promise.all([
     prisma.courseModule.findMany({
       where: { courseId },
       orderBy: { sortOrder: 'asc' },
       select: { id: true, title: true, description: true, lessons: { orderBy: { sortOrder: 'asc' }, select: outlineSelect } },
     }),
-    opts.studentUserId
+    mineInCourse
+      ? prisma.lessonProgress.findMany({ where: mineInCourse, select: { lessonId: true, completedAt: true, lastPositionSec: true } })
+      : [],
+    // Saved work holds every code draft, so it is read only for marked projects, which need it
+    // to show their state.
+    mineInCourse
       ? prisma.lessonProgress.findMany({
-          where: { studentUserId: opts.studentUserId, lesson: { module: { courseId } } },
-          select: { lessonId: true, completedAt: true, lastPositionSec: true, metadata: true },
+          where: { ...mineInCourse, lesson: { module: { courseId }, metadata: { path: ['lab', 'reviewed'], equals: true } } },
+          select: { lessonId: true, metadata: true },
         })
       : [],
   ]);
   const byLesson = new Map(progress.map((p) => [p.lessonId, p]));
+  const projectWork = new Map(projects.map((p) => [p.lessonId, p.metadata]));
   let total = 0;
   let completed = 0;
 
@@ -80,7 +87,7 @@ export async function courseOutline(courseId: string, opts: { hasAccess: boolean
         locked: !l.isPreview && !opts.hasAccess,
         completedAt: mine?.completedAt ?? null,
         lastPositionSec: mine?.lastPositionSec ?? null,
-        review: reviewState(meta, lessonWork(mine?.metadata)),
+        review: reviewState(meta, lessonWork(projectWork.get(l.id))),
         quiz: l.quiz,
       };
     }),
