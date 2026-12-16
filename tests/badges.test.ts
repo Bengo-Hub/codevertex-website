@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
 import {
   courseBadges,
   badgeForQuizLesson,
@@ -67,12 +66,3 @@ test('a QUIZ lesson without a quiz is rejected', () => {
   const bad = { modules: [{ title: 'M', lessons: [{ title: 'Q', type: 'QUIZ' }] }] };
   assert.equal(contentImportSchema.safeParse(bad).success, false);
 });
-
-for (const level of [1, 2, 3]) {
-  const file = `docs/scratchjr/content/level-${level}.json`;
-  test(`Scratch level ${level} content passes the import schema`, { skip: !existsSync(file) }, () => {
-    const doc = JSON.parse(readFileSync(file, 'utf8'));
-    const parsed = contentImportSchema.safeParse(doc);
-    assert.ok(parsed.success, parsed.success ? '' : JSON.stringify(parsed.error.issues.slice(0, 3)));
-  });
-}

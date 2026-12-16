@@ -43,6 +43,18 @@ export function lessonMetadata(raw: unknown): LessonMetadata {
   return parsed.success ? parsed.data : {};
 }
 
+/**
+ * The explanations after a quiz is edited, in the new question order. A question without one keeps
+ * what its wording had before, so moving or removing a question never shows the wrong reason.
+ */
+export function editedExplanations(
+  questions: { prompt: string; explanation?: string }[],
+  before: { prompts: string[]; explanations: string[] }
+): string[] {
+  const old = new Map(before.prompts.map((p, i) => [p.trim(), before.explanations[i] ?? '']));
+  return questions.map((q) => (q.explanation ?? old.get(q.prompt.trim()) ?? '').trim());
+}
+
 /** Saved tool state is small text (ticks, code drafts); the cap keeps a row from growing freely. */
 export const MAX_STORE_BYTES = 120_000;
 

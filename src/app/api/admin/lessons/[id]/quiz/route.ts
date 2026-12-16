@@ -1,20 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
+import { editedExplanations, lessonMetadata } from '@/lib/lesson-metadata';
 
 const questionSchema = z.object({
   prompt: z.string().min(1),
   options: z.array(z.string()).min(2),
   correctIndex: z.number().int().min(0),
-  sortOrder: z.number().int().default(0),
+  /** Why the answer is right. Left out: the question keeps the one it had. */
+  explanation: z.string().max(1000).optional(),
 });
 
 const upsertSchema = z.object({
   title: z.string().min(2),
   passingScore: z.number().int().min(0).max(100).default(70),
-  questions: z.array(questionSchema).min(1),
+  questions: z.array(questionSchema).min(1).max(60),
 });
 
 /**
@@ -31,7 +34,10 @@ export async function PUT(
   const guard = await requireCourseAccess(req, digitikaPerm('content', 'manage'), { lessonId });
   if ('response' in guard) return guard.response;
 
-  const lesson = await prisma.lesson.findUnique({ where: { id: lessonId } });
+  const lesson = await prisma.lesson.findUnique({
+    where: { id: lessonId },
+    include: { quiz: { include: { questions: { orderBy: { sortOrder: 'asc' }, select: { prompt: true } } } } },
+  });
   if (!lesson) {
     return NextResponse.json({ error: 'Lesson not found' }, { status: 404 });
   }
@@ -41,6 +47,12 @@ export async function PUT(
 
   const body = await req.json();
   const data = upsertSchema.parse(body);
+
+  const explanations = editedExplanations(data.questions, {
+    prompts: lesson.quiz?.questions.map((q) => q.prompt) ?? [],
+    explanations: lessonMetadata(lesson.metadata).explanations ?? [],
+  });
+  const metadata = { ...((lesson.metadata as Prisma.JsonObject | null) ?? {}), explanations };
 
   const quiz = await prisma.$transaction(async (tx) => {
     const upserted = await tx.quiz.upsert({
@@ -56,11 +68,13 @@ export async function PUT(
         prompt: q.prompt,
         options: q.options,
         correctIndex: q.correctIndex,
-        sortOrder: q.sortOrder ?? i,
+        sortOrder: i,
       })),
     });
 
-    return tx.quiz.findUnique({ where: { id: upserted.id }, include: { questions: true } });
+    await tx.lesson.update({ where: { id: lessonId }, data: { metadata } });
+
+    return tx.quiz.findUnique({ where: { id: upserted.id }, include: { questions: { orderBy: { sortOrder: 'asc' } } } });
   });
 
   return NextResponse.json(quiz);

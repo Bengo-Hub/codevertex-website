@@ -1,5 +1,5 @@
 // Bulk import of a course's LMS content (modules, lessons, quizzes) and its badges from one JSON
-// document, the format of docs/scratchjr/content/level-*.json. Used by
+// document, as the digitika-lms-content repository builds it. Used by
 // POST /api/admin/courses/[id]/content-import.
 //
 // Each module may carry a session badge; it is tied to the module's quiz lesson, so passing that

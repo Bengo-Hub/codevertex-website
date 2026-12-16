@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { completionProblem, lessonMetadata, lessonWorkSchema, MAX_STORE_BYTES, reviewState, projectMark } from '../src/lib/lesson-metadata';
+import { editedExplanations, completionProblem, lessonMetadata, lessonWorkSchema, MAX_STORE_BYTES, reviewState, projectMark } from '../src/lib/lesson-metadata';
 
 const lab = (l: object) => lessonMetadata({ lab: { steps: 3, ...l } });
 
@@ -49,4 +49,11 @@ test('a project mark adds up the rubric and passes at the set share', () => {
   assert.ok('error' in projectMark(lab, [41, 0]));
   assert.ok('error' in projectMark(lab, [40]));
   assert.equal((projectMark({ steps: 0 }, [60]) as { passed: boolean }).passed, true);
+});
+
+test('explanations follow their question when a quiz is edited', () => {
+  const before = { prompts: ['A?', 'B?', 'C?'], explanations: ['why a', 'why b', 'why c'] };
+  assert.deepEqual(editedExplanations([{ prompt: 'C?' }, { prompt: 'A? ' }, { prompt: 'New?' }], before), ['why c', 'why a', '']);
+  assert.deepEqual(editedExplanations([{ prompt: 'A?', explanation: '' }, { prompt: 'B?', explanation: ' better ' }], before), ['', 'better']);
+  assert.deepEqual(editedExplanations([{ prompt: 'A?' }], { prompts: ['A?'], explanations: [] }), ['']);
 });

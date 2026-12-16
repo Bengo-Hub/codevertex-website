@@ -21,6 +21,7 @@ interface QuizQuestion {
   options: string[];
   correctIndex: number;
   sortOrder: number;
+  explanation?: string;
 }
 
 interface Quiz {
@@ -44,7 +45,7 @@ interface Lesson {
   isPreview: boolean;
   sortOrder: number;
   quiz: Quiz | null;
-  metadata: { format?: string; minutes?: number } | null;
+  metadata: { format?: string; minutes?: number; explanations?: string[] } | null;
 }
 
 interface CourseModule {
@@ -100,11 +101,13 @@ function formatDuration(sec: number | null): string | null {
 function QuizEditor({
   lessonId,
   initial,
+  explanations,
   onSave,
   onClose,
 }: {
   lessonId: string;
   initial: Quiz | null;
+  explanations: string[];
   onSave: () => void;
   onClose: () => void;
 }) {
@@ -112,7 +115,7 @@ function QuizEditor({
   const [passingScore, setPassingScore] = useState(initial?.passingScore ?? 70);
   const [questions, setQuestions] = useState<QuizQuestion[]>(
     initial?.questions?.length
-      ? initial.questions
+      ? initial.questions.map((q, i) => ({ ...q, explanation: explanations[i] ?? '' }))
       : [{ prompt: '', options: ['', ''], correctIndex: 0, sortOrder: 0 }]
   );
   const [saving, setSaving] = useState(false);
@@ -252,6 +255,15 @@ function QuizEditor({
                   <button onClick={() => addOption(qIdx)} className="text-[10px] font-semibold text-primary hover:text-primary/80 flex items-center gap-1">
                     <Plus className="h-2.5 w-2.5" /> Add option
                   </button>
+                  <textarea
+                    value={q.explanation ?? ''}
+                    onChange={(e) => updateQuestion(qIdx, { explanation: e.target.value })}
+                    placeholder="Why this answer is right. Learners see it after they answer."
+                    aria-label={`Explanation for question ${qIdx + 1}`}
+                    maxLength={1000}
+                    rows={2}
+                    className={`${inputCls} text-xs`}
+                  />
                 </div>
               </div>
             ))}
@@ -689,6 +701,7 @@ function ModuleBlock({
         <QuizEditor
           lessonId={quizLesson.id}
           initial={quizLesson.quiz}
+          explanations={quizLesson.metadata?.explanations ?? []}
           onSave={onReload}
           onClose={() => setQuizLesson(null)}
         />

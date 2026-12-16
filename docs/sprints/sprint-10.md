@@ -16,7 +16,7 @@
 - [x] Scratch as three level courses like ICDL: Level 1 Scratch Explorer (`kids-scratch`), Level 2
   Scratch Creator (`kids-scratch-l2`, KES 8,000) and Level 3 Scratch Game Designer
   (`kids-scratch-l3`, KES 8,000, hidden for now). 30 sessions in all, each with a badge quiz; content
-  in `docs/scratchjr/content`.
+  in the private `digitika-lms-content` repository.
 - [x] notifications-api `badge.awarded` notice by email and WhatsApp (`digitika_badge_awarded_v1_btn`).
 - [x] Achievements panel in Classroom, Grades: record tests, award badges, complete a level.
 - [x] Quiz questions reach the learner in the order they are graded (they were unordered).

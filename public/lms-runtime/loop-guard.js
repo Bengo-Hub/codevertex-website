@@ -4,12 +4,14 @@
  *
  * JavaScript: every `while` and `for (;;)` test in a playground first calls a timer check.
  * Python: Pyodide reports each jump back in a loop of the learner's code to a timer check.
- * Both raise an ordinary error in the learner's code, which the tools already show. Time is only
+ * SQL: sql.js hands over a query's rows one by one, and each row is a timer check. A query that
+ * never ends and never gives a row, such as COUNT(*) over an endless recursion, is not caught.
+ * All raise an ordinary error in the learner's code, which the tools already show. Time is only
  * counted while the page is blocked, so a long game loop or a page left open is never stopped.
  */
 (function (global) {
   'use strict';
-  var JS_LIMIT_MS = 5000, PY_LIMIT_S = 12;
+  var JS_LIMIT_MS = 5000, PY_LIMIT_S = 12, SQL_LIMIT_MS = 5000;
 
   // Runs inside the playground page, before any learner code.
   function jsGuard(limit) {
@@ -145,6 +147,22 @@
     'del _cvx_guard'
   ].join('\n');
 
+  /** Adds the timer check to each row a query gives. `turn` changes whenever the page is free again. */
+  function guardSql(SQL, turn) {
+    // sql.js does not hand out its Statement class, so a first query shows it.
+    var db = new SQL.Database(), proto = Object.getPrototypeOf(db.prepare('SELECT 1')), step = proto.step;
+    db.close();
+    var seen = -1, since = 0, calls = 0;
+    proto.step = function () {
+      if (turn() !== seen) { seen = turn(); since = Date.now(); }
+      else if (!(++calls & 255) && Date.now() - since > SQL_LIMIT_MS) {
+        throw new Error('This query was stopped because it ran for ' + SQL_LIMIT_MS / 1000 + ' seconds without ending. Check that a recursive query has a WHERE that stops it, and that every JOIN has its ON.');
+      }
+      return step.apply(this, arguments);
+    };
+    return SQL;
+  }
+
   function install(win) {
     var srcdoc = Object.getOwnPropertyDescriptor(win.HTMLIFrameElement.prototype, 'srcdoc');
     Object.defineProperty(win.HTMLIFrameElement.prototype, 'srcdoc', {
@@ -170,7 +188,21 @@
         };
       }
     });
+
+    // sql-asm.js declares initSqlJs as a plain variable, which lands here in the same way.
+    var initSql;
+    Object.defineProperty(win, 'initSqlJs', {
+      configurable: true, enumerable: true,
+      get: function () { return initSql; },
+      set: function (real) {
+        var ready;
+        initSql = typeof real !== 'function' ? real : function (options) {
+          // sql.js returns the same module every time, so it is wrapped once.
+          return ready || (ready = real(options).then(function (SQL) { return guardSql(SQL, function () { return win.__cvxTurn; }); }));
+        };
+      }
+    });
   }
 
-  global.cvxLoopGuard = { guardJs: guardJs, guardHtml: guardHtml, install: install };
+  global.cvxLoopGuard = { guardJs: guardJs, guardHtml: guardHtml, guardSql: guardSql, install: install };
 })(typeof window === 'undefined' ? globalThis : window);

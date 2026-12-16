@@ -83,3 +83,21 @@ test('Python still loads when pyodide.js assigns its module object before the fu
   assert.equal(ran.length, 1);
   assert.match(ran[0], /sys\.monitoring/);
 });
+
+test('an endless SQL query is stopped and the database stays usable', async () => {
+  const win: Record<string, unknown> = { console, setTimeout, clearTimeout, HTMLIFrameElement: class { get srcdoc() { return ''; } set srcdoc(_html: string) {} } };
+  win.setInterval = () => 0; // the page is blocked while a query runs, so the turn never changes
+  win.window = win;
+  Object.assign(win, { Date, TextDecoder, TextEncoder, performance, crypto });
+  const page = vm.createContext(win);
+  vm.runInContext(readFileSync('public/lms-runtime/loop-guard.js', 'utf8').replace('SQL_LIMIT_MS = 5000', 'SQL_LIMIT_MS = 300'), page);
+  vm.runInContext('cvxLoopGuard.install(window)', page);
+  vm.runInContext(readFileSync('public/lms-runtime/lib/sql-asm.js', 'utf8'), page);
+  const init = win.initSqlJs as () => Promise<{ Database: new () => { exec(sql: string): { values: unknown[][] }[] } }>;
+  const SQL = await init();
+  assert.equal(await init(), SQL);
+  const db = new SQL.Database();
+  assert.throws(() => db.exec('WITH RECURSIVE c(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM c) SELECT n FROM c'), /query was stopped/);
+  win.__cvxTurn = 1;
+  assert.deepEqual(JSON.parse(JSON.stringify(db.exec('SELECT 1 + 1')[0].values)), [[2]]);
+});

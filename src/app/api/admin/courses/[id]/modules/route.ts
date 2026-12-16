@@ -25,7 +25,7 @@ export async function GET(
     include: {
       lessons: {
         orderBy: { sortOrder: 'asc' },
-        include: { quiz: { include: { questions: true } } },
+        include: { quiz: { include: { questions: { orderBy: { sortOrder: 'asc' } } } } },
       },
     },
   });
