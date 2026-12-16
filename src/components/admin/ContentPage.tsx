@@ -4,16 +4,16 @@ import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   ChevronDown, ChevronRight, Plus, Pencil, Trash2, X, GripVertical,
   Video, FileText, HelpCircle, Paperclip, Eye, EyeOff, Search,
-  Layers, BookOpen, ListChecks,
+  Layers, BookOpen, ListChecks, FlaskConical, Gamepad2,
 } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
+import type { LessonType } from '@/components/digitika/learn/types';
 
 // ── Types ────────────────────────────────────────────────────────────────
 
-type LessonType = 'VIDEO' | 'TEXT' | 'QUIZ' | 'RESOURCE';
 
 interface QuizQuestion {
   id?: string;
@@ -44,6 +44,7 @@ interface Lesson {
   isPreview: boolean;
   sortOrder: number;
   quiz: Quiz | null;
+  metadata: { format?: string; minutes?: number } | null;
 }
 
 interface CourseModule {
@@ -58,6 +59,7 @@ interface CourseModule {
 interface CourseOption {
   id: string;
   name: string;
+  _count?: { modules: number };
 }
 
 const LESSON_TYPE_ICON: Record<LessonType, typeof Video> = {
@@ -65,6 +67,8 @@ const LESSON_TYPE_ICON: Record<LessonType, typeof Video> = {
   TEXT: FileText,
   QUIZ: HelpCircle,
   RESOURCE: Paperclip,
+  LAB: FlaskConical,
+  PRACTICE: Gamepad2,
 };
 
 // Color-coded per type — lets you scan a module's mix of content at a glance.
@@ -73,6 +77,8 @@ const LESSON_TYPE_STYLE: Record<LessonType, { chip: string; icon: string; label:
   TEXT: { chip: 'bg-slate-500/10', icon: 'text-slate-600 dark:text-slate-400', label: 'Text' },
   QUIZ: { chip: 'bg-amber-500/10', icon: 'text-amber-600 dark:text-amber-400', label: 'Quiz' },
   RESOURCE: { chip: 'bg-violet-500/10', icon: 'text-violet-600 dark:text-violet-400', label: 'Resource' },
+  LAB: { chip: 'bg-emerald-500/10', icon: 'text-emerald-600 dark:text-emerald-400', label: 'Lab' },
+  PRACTICE: { chip: 'bg-rose-500/10', icon: 'text-rose-600 dark:text-rose-400', label: 'Practice' },
 };
 
 const inputCls =
@@ -294,6 +300,8 @@ function LessonForm({
   const [isPreview, setIsPreview] = useState(lesson?.isPreview ?? false);
   const [sortOrder, setSortOrder] = useState(lesson?.sortOrder?.toString() ?? '0');
   const [saving, setSaving] = useState(false);
+  // Labs and practice tools are built in the course file, so only their title and preview change here.
+  const imported = type === 'LAB' || type === 'PRACTICE';
 
   async function handleSave() {
     if (!title.trim()) {
@@ -303,7 +311,7 @@ function LessonForm({
     setSaving(true);
     const body = {
       title,
-      type,
+      type: imported ? undefined : type,
       content: type === 'TEXT' ? content : undefined,
       videoUrl: type === 'VIDEO' ? videoUrl : undefined,
       videoUrlSd: type === 'VIDEO' ? videoUrlSd : undefined,
@@ -342,20 +350,30 @@ function LessonForm({
           placeholder="Lesson title"
           className={`${inputCls} col-span-2`}
         />
+        {imported ? (
+          <p className="flex items-center rounded-lg border border-border px-3 py-2 text-sm text-muted-foreground">{LESSON_TYPE_STYLE[type].label}</p>
+        ) : (
         <select value={type} onChange={(e) => setType(e.target.value as LessonType)} className={inputCls}>
           <option value="TEXT">Text</option>
           <option value="VIDEO">Video</option>
           <option value="QUIZ">Quiz</option>
           <option value="RESOURCE">Resource</option>
         </select>
+        )}
       </div>
 
+      {imported && (
+        <p className="text-sm text-muted-foreground">
+          The {type === 'LAB' ? 'lab steps' : 'practice tool'} come from the course file. Import a new version of the file to change them.
+        </p>
+      )}
       {type === 'TEXT' && (
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Lesson body (markdown supported)"
-          rows={4}
+          aria-label={lesson?.metadata?.format === 'html' ? 'Lesson body in HTML' : 'Lesson body in Markdown'}
+          rows={lesson?.content ? 12 : 4}
           className={inputCls}
         />
       )}
@@ -439,11 +457,12 @@ function LessonRow({
   onDeleted: () => void;
   onEditQuiz: () => void;
 }) {
-  const Icon = LESSON_TYPE_ICON[lesson.type];
-  const style = LESSON_TYPE_STYLE[lesson.type];
+  // A type this page does not know yet must not take the whole page down.
+  const Icon = LESSON_TYPE_ICON[lesson.type] ?? FileText;
+  const style = LESSON_TYPE_STYLE[lesson.type] ?? LESSON_TYPE_STYLE.TEXT;
   const [deleting, setDeleting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const duration = formatDuration(lesson.durationSec);
+  const duration = formatDuration(lesson.durationSec ?? (lesson.metadata?.minutes ?? 0) * 60);
 
   async function handleDelete() {
     setDeleting(true);
@@ -461,7 +480,7 @@ function LessonRow({
   return (
     <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted/50 group transition-colors">
       <GripVertical className="h-3.5 w-3.5 text-muted-foreground/30 shrink-0 cursor-grab" />
-      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${style.chip}`}>
+      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${style.chip}`} title={style.label}>
         <Icon className={`h-3.5 w-3.5 ${style.icon}`} />
       </span>
       <span className="text-sm text-foreground flex-1 truncate font-medium">{lesson.title}</span>
@@ -471,7 +490,7 @@ function LessonRow({
       ) : (
         <span title="Requires enrollment"><EyeOff className="h-3 w-3 text-muted-foreground/30 shrink-0" /></span>
       )}
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+      <div className="flex items-center gap-1 sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0">
         {lesson.type === 'QUIZ' && (
           <button onClick={onEditQuiz} className="text-[10px] px-2 py-1 rounded-md bg-secondary text-secondary-foreground font-semibold">
             {lesson.quiz ? 'Edit quiz' : 'Add questions'}
@@ -502,14 +521,16 @@ function ModuleBlock({
   module: mod,
   index,
   isLast,
+  startOpen,
   onReload,
 }: {
   module: CourseModule;
   index: number;
   isLast: boolean;
+  startOpen: boolean;
   onReload: () => void;
 }) {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(startOpen);
   const [editingTitle, setEditingTitle] = useState(false);
   const [title, setTitle] = useState(mod.title);
   const [addingLesson, setAddingLesson] = useState(false);
@@ -550,6 +571,7 @@ function ModuleBlock({
 
   const videoCount = mod.lessons.filter((l) => l.type === 'VIDEO').length;
   const quizCount = mod.lessons.filter((l) => l.type === 'QUIZ').length;
+  const labCount = mod.lessons.filter((l) => l.type === 'LAB' || l.type === 'PRACTICE').length;
 
   return (
     <div className="relative flex gap-4">
@@ -585,6 +607,11 @@ function ModuleBlock({
               {videoCount > 0 && (
                 <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-500/10 rounded-full px-2 py-0.5">
                   {videoCount} video{videoCount === 1 ? '' : 's'}
+                </span>
+              )}
+              {labCount > 0 && (
+                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded-full px-2 py-0.5">
+                  {labCount} lab{labCount === 1 ? '' : 's'} and practice
                 </span>
               )}
               {quizCount > 0 && (
@@ -748,6 +775,7 @@ export function ContentPage() {
       if (res.ok) {
         const data: CourseOption[] = await res.json();
         setCourses(data);
+        setModuleCounts(Object.fromEntries(data.map((c) => [c.id, c._count?.modules ?? 0])));
         // ?course=<id> (links from the dashboard) opens that course; otherwise the first one.
         const wanted = new URLSearchParams(window.location.search).get('course');
         const start = data.find((c) => c.id === wanted) ?? data[0];
@@ -860,7 +888,7 @@ export function ContentPage() {
               ) : (
                 <div>
                   {modules.map((mod, i) => (
-                    <ModuleBlock key={mod.id} module={mod} index={i} isLast={i === modules.length - 1 && !addingModule} onReload={loadModules} />
+                    <ModuleBlock key={mod.id} module={mod} index={i} startOpen={i === 0 || modules.length <= 3} isLast={i === modules.length - 1 && !addingModule} onReload={loadModules} />
                   ))}
 
                   {addingModule ? (

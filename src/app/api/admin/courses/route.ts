@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
       ...(scope ? { id: { in: scope } } : {}),
     },
     orderBy: [{ categoryId: 'asc' }, { sortOrder: 'asc' }],
-    include: { instructors: { select: { siteUserId: true } } },
+    include: { instructors: { select: { siteUserId: true } }, _count: { select: { modules: true } } },
   });
 
   return NextResponse.json(courses);
