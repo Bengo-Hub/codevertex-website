@@ -24,20 +24,23 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] Cybersecurity (42 lessons, 17 labs), Cloud & DevOps (67 lessons, 32 labs) and Machine Learning with Python (79 lessons, 38 labs) written in full and back on sale at their old prices. Every browser lab was played to the end.
 - [x] Android Level 2 (KES 45,000) and Data Protection (KES 35,000) are priced and on sale.
 - [x] Course pages say the certificate carries a link that proves it is genuine, instead of claiming recognition across East Africa.
-- [x] Every quiz question explains its answer: 4,081 on the website, of which 1,956 were missing.
+- [x] Every quiz question explains its answer. 1,956 had nothing, and 785 more only repeated the right answer. The content check now refuses both.
+- [x] The Data Engineering final exam is marked on the server, like the other final exams. Its answers used to be in the page.
 - [x] The admin quiz editor has a field for the explanation. Moving or removing a question keeps each explanation with its own question; before, learners could see the wrong one.
 - [x] The AI lessons give the current state of Kenya's AI Bill 2026 (not law; checked 16 Dec 2026) and name the Data Commissioner's AI guidance note.
 - [x] A SQL query that never ends is stopped after 5 seconds with a message that says what to check.
 - [x] The Scratch lesson files moved to the private content repository. Git history here still holds the old copies.
+- [x] 41 adult courses end in a project that an instructor marks against a marking guide. CCNA Exam Prep and the children's courses have none, on purpose.
+- [x] Facts corrected in the older courses: Google Play asks for target SDK 36, Django 5.2 LTS instead of 5.1, Windows 10 security updates until October 2027, Node versions.
+- [x] Data Science written in full without the other school's workbooks: 128 lessons in 20 weeks. Six weeks on data, samples, uncertainty, experiments and cause are new, twelve weeks are shared with Machine Learning with Python, and two weeks belong to a marked final project. It is uploaded and hidden. All 14 new browser labs were played to the end on the website.
 
 ## Known limits
 - A SQL query that never ends and never gives a row, such as COUNT(*) over an endless recursion, still freezes the lab.
 - pandas, R and Tailwind load from their own CDNs, so those labs need a working connection.
 
 ## Open
-- [ ] Capstones with marking guides for the merged courses, and a check of the older courses against current sources.
-- [ ] Data Science: replace the workbooks that came from another school, then upload it.
-- [ ] Price for Data Science, once it is rewritten.
+- [ ] Price for Data Science (proposed KES 55,000), then publish it.
+- [ ] Facts go out of date: check versions, laws and store rules in every course again in March 2027.
 - [ ] Give portal access to paid learners who have no account yet. Checked before release: one
   learner, on a course that has no lessons yet, so requiring sign-in locks nobody out.
 - [ ] Message the learner when a project is marked (needs a new approved template).
