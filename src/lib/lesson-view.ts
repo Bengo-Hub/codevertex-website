@@ -4,6 +4,7 @@
 
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
+import { isExtraModule } from '@/lib/learner-rules';
 import { lessonKit } from '@/lib/lms-assets';
 import { lessonMetadata, lessonWork, reviewState } from '@/lib/lesson-metadata';
 
@@ -75,8 +76,10 @@ export async function courseOutline(courseId: string, opts: { hasAccess: boolean
     lessons: m.lessons.map((l) => {
       const mine = byLesson.get(l.id);
       const meta = lessonMetadata(l.metadata);
-      total++;
-      if (mine?.completedAt) completed++;
+      if (!isExtraModule(m.title)) {
+        total++;
+        if (mine?.completedAt) completed++;
+      }
       return {
         id: l.id,
         title: l.title,

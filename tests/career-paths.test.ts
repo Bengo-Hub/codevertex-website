@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { anchorCourse, nextCourses, pathComplete, pathCourseIds, pathCreateSchema, pathProgress, pathStages, type PathStage } from '../src/lib/career-paths';
 import { DEFAULT_CAREER_PATHS } from '../src/config/career-paths';
+import { mergeStages } from '../prisma/seed/course-merges';
+import { COURSE_MERGES, COURSES } from '../prisma/seed/courses';
 
 const stages: PathStage[] = [
   { title: 'Basics', need: 'optional', tracks: [['basics']] },
@@ -57,6 +59,18 @@ test('the default paths are valid, with unique ids and links', () => {
   for (const p of DEFAULT_CAREER_PATHS) pathCreateSchema.parse(p);
   assert.equal(new Set(DEFAULT_CAREER_PATHS.map((p) => p.slug)).size, DEFAULT_CAREER_PATHS.length);
   for (const p of DEFAULT_CAREER_PATHS) assert.equal(pathStages(p.stages).length, p.stages.length);
+});
+
+test('a merged course leaves no trace in the seed or the default paths', () => {
+  const gone = Object.keys(COURSE_MERGES);
+  const used = [...COURSES.map((c) => c.id), ...DEFAULT_CAREER_PATHS.flatMap((p) => pathCourseIds(p.stages))];
+  for (const id of gone) assert.ok(!used.includes(id), id);
+  for (const id of Object.values(COURSE_MERGES)) assert.ok(!gone.includes(id), `${id} is merged away itself`);
+});
+
+test('merging replaces ids and lists a track once', () => {
+  const merged = mergeStages([{ title: 'A', tracks: [['x'], ['y'], ['x', 'y', 'z']] }], { y: 'x' });
+  assert.deepEqual(merged, [{ title: 'A', tracks: [['x'], ['x', 'z']] }]);
 });
 
 test('malformed stages read as none', () => {

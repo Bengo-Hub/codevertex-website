@@ -148,12 +148,6 @@ const RAW_COHORTS: CohortSeed[] = [
     ...regWindow(d('2026-06-16')),
     registrationExtDays: 0, maxSlots: 30, status: 'open',
   },
-  {
-    courseId: 'data-python', name: 'Data Analytics with Python',
-    startDate: d('2026-07-14'), endDate: addWeeks(d('2026-07-14'), 10),
-    ...regWindow(d('2026-07-14')),
-    registrationExtDays: 0, maxSlots: 20, status: 'open',
-  },
 
   // ── Digitika Kids & Teens (Saturday cohorts; 8 weeks) ─────────────────────
   {

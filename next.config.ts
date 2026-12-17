@@ -27,6 +27,11 @@ const COURSE_SLUG_REDIRECTS: Record<string, string> = {
   'icdl-core': 'icdl-l2',
   'icdl-advanced': 'icdl-l4',
   'icdl-professional': 'icdl-l5',
+  // Overlapping courses merged in December 2026
+  'data-python': 'data-analyst',
+  'ml-python': 'data-science',
+  'ai-essentials': 'ai-fundamentals',
+  'cyber-workplace': 'cybersec',
 };
 
 const nextConfig: NextConfig = {

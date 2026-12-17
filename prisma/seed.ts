@@ -13,7 +13,8 @@
 
 import { PrismaClient, Prisma } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { COURSES, DEPRECATED_COURSE_IDS } from './seed/courses';
+import { COURSE_MERGES, COURSES, DEPRECATED_COURSE_IDS } from './seed/courses';
+import { mergeCourses } from './seed/course-merges';
 import { COHORTS } from './seed/cohorts';
 import { BLOG_POSTS } from './seed/blog';
 import { PROJECTS } from './seed/projects';
@@ -97,6 +98,10 @@ async function main() {
       console.log(`  = Kept (admin-managed): ${course.name}`);
     }
   }
+
+  // ── Merged courses ────────────────────────────────────────────────────────
+  console.log('\n🔀 Merging overlapping courses...');
+  await mergeCourses(prisma, COURSE_MERGES);
 
   // ── Career paths ─────────────────────────────────────────────────────────
   // Create-only: admins own a path once it exists (/admin/courses, Career paths tab). A new path

@@ -34,6 +34,8 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] Facts corrected in the older courses: Google Play asks for target SDK 36, Django 5.2 LTS instead of 5.1, Windows 10 security updates until October 2027, Node versions.
 - [x] Data Science written in full without the other school's workbooks: 128 lessons in 20 weeks. Six weeks on data, samples, uncertainty, experiments and cause are new, twelve weeks are shared with Machine Learning with Python, and two weeks belong to a marked final project. It is on sale at KES 55,000. All 14 new browser labs were played to the end on the website.
 - [x] Staff can send portal access to a learner who paid but has no account. The account is created first; before, the button was missing for them.
+- [x] Four overlapping courses are merged into the ones that stay, then deleted for good: Data Analytics with Python into Data Analyst, Machine Learning with Python into Data Science, AI Essentials into AI Fundamentals, and Cyber Security for the Workplace into Cybersecurity Fundamentals. Old links lead to the course that stays. The two paid enrollments moved keep their payments and agreed price.
+- [x] "Extra" modules are optional. They used to count towards progress and the certificate, so a learner had to finish them all.
 
 ## Known limits
 - A SQL query that never ends and never gives a row, such as COUNT(*) over an endless recursion, still freezes the lab.

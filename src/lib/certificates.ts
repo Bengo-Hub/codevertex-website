@@ -7,6 +7,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
 import { publishCertificateIssued } from '@/lib/events';
+import { EXTRA_MODULE_PREFIX } from '@/lib/learner-rules';
 import { noticePeople, type StudentContacts } from '@/lib/notice-contacts';
 
 const MAX_ATTEMPTS = 5;
@@ -123,12 +124,13 @@ export async function issueCertificate(
   throw new Error('Failed to allocate a certificate number');
 }
 
-/** Lessons done against lessons in the course, in one round trip each. */
+/** Lessons done against lessons in the course, in one round trip each. Extra modules are optional. */
 export async function lessonCompletion(studentId: string, courseId: string) {
+  const module = { courseId, NOT: { title: { startsWith: EXTRA_MODULE_PREFIX } } };
   const [total, done] = await Promise.all([
-    prisma.lesson.count({ where: { module: { courseId } } }),
+    prisma.lesson.count({ where: { module } }),
     prisma.lessonProgress.count({
-      where: { studentUserId: studentId, completedAt: { not: null }, lesson: { module: { courseId } } },
+      where: { studentUserId: studentId, completedAt: { not: null }, lesson: { module } },
     }),
   ]);
   return { total, done, complete: total > 0 && done >= total };

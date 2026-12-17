@@ -204,6 +204,17 @@ export const DEPRECATED_COURSE_IDS = [
   'data-powerbi', 'data-sql', 'data-advanced',
 ];
 
+/**
+ * Courses merged into another one. The seed moves their enrollments and cohorts to the surviving
+ * course, then deletes the old row. See prisma/seed/course-merges.ts.
+ */
+export const COURSE_MERGES: Record<string, string> = {
+  'data-python': 'data-analyst',
+  'ml-python': 'data-science',
+  'ai-essentials': 'ai-fundamentals',
+  'cyber-workplace': 'cybersec',
+};
+
 // ---------------------------------------------------------------------------
 // Course catalog — IDs MUST match src/config/courses.ts
 // Cover images use /images/courses/<id>.jpg (see docs/image-credits.md for sources)
@@ -941,35 +952,6 @@ const RAW_COURSES: CourseSeed[] = [
     includes: ['6 weeks instruction', 'AI tools access', 'Prompt engineering guide', 'Certificate'],
   },
   {
-    id: 'ml-python',
-    categoryId: 'ai',
-    name: 'Machine Learning with Python',
-    shortName: 'ML with Python',
-    slug: 'ml-python',
-    duration: '12 weeks',
-    mode: 'Online & In-person',
-    price: 32000,
-    currency: 'KES',
-    level: 'intermediate',
-    sortOrder: 2,
-    coverImage: '/images/courses/ml-python.webp',
-    description:
-      'Build and deploy machine learning models with Python, scikit-learn, and TensorFlow. From data preprocessing to model evaluation and deployment.',
-    longDescription:
-      "Hands-on ML engineering from scratch. You'll build supervised and unsupervised models, process real datasets, and deploy models via REST APIs. Includes 4 portfolio projects.",
-    outcomes: [
-      'Supervised and unsupervised ML models',
-      'Data processing with pandas and matplotlib',
-      'Model evaluation and tuning',
-      'Deploy models via Flask REST APIs',
-      'Apply ML to real business problems',
-    ],
-    prerequisites: ['Python programming basics', 'Basic statistics knowledge'],
-    careerPaths: ['ML Engineer', 'Data Scientist', 'AI Developer'],
-    includes: ['12 weeks instruction', '4 ML projects', 'Kaggle competition guide', 'Certificate'],
-    stack: 'Python, scikit-learn, TensorFlow, pandas, NumPy, Jupyter',
-  },
-  {
     id: 'genai-llm',
     categoryId: 'ai',
     name: 'Generative AI & Large Language Models',
@@ -1026,34 +1008,6 @@ const RAW_COURSES: CourseSeed[] = [
   },
 
   // ── DATA ANALYTICS ────────────────────────────────────────────────────────
-  {
-    id: 'data-python',
-    categoryId: 'data',
-    name: 'Data Analytics with Python',
-    shortName: 'Data Analytics',
-    slug: 'data-python',
-    duration: '10 weeks',
-    mode: 'Online & In-person',
-    price: 28000,
-    currency: 'KES',
-    level: 'intermediate',
-    sortOrder: 1,
-    coverImage: '/images/courses/data-python.jpg',
-    description:
-      'Master data wrangling, visualisation, and statistical analysis with Python, pandas, and matplotlib. Build a data portfolio employers will love.',
-    longDescription:
-      "The complete data analytics pipeline — from raw data to actionable insights. You'll work with real datasets, build dashboards, and present analysis findings in 4 hands-on portfolio projects.",
-    outcomes: [
-      'Clean and analyse datasets with pandas',
-      'Create compelling visualisations',
-      'Apply statistical analysis techniques',
-      'Build and present data dashboards',
-    ],
-    prerequisites: ['Basic Python knowledge', 'Basic statistics familiarity'],
-    careerPaths: ['Data Analyst', 'Business Intelligence Analyst', 'Data Engineer'],
-    includes: ['10 weeks instruction', '4 analysis projects', 'Portfolio review', 'Certificate'],
-    stack: 'Python, pandas, NumPy, matplotlib, seaborn, Jupyter',
-  },
   {
     id: 'power-bi',
     categoryId: 'data',
@@ -1158,10 +1112,8 @@ const INSTALLMENT_WEEKS: Record<string, [string, string]> = {
   'ccna-3': ['Week 4', 'Week 6'],
   'ccna-cert': ['Week 2', 'Week 3'],
   'ai-fundamentals': ['Week 2', 'Week 3'],
-  'ml-python': ['Week 5', 'Week 8'],
   'genai-llm': ['Week 4', 'Week 6'],
   'ai-business': ['Week 1', 'Week 2'],
-  'data-python': ['Week 4', 'Week 6'],
   'power-bi': ['Week 2', 'Week 3'],
   'sql-db': ['Week 2', 'Week 3'],
   'advanced-analytics': ['Week 3', 'Week 5'],

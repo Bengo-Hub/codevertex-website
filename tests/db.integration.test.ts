@@ -118,12 +118,54 @@ test('per-course progress is aggregated in one query', { skip }, async () => {
   await prisma.lessonProgress.create({ data: { lessonId: lessons[0].id, studentUserId: 'DGT-PARENT23', completedAt: new Date() } });
   await prisma.lessonProgress.create({ data: { lessonId: lessons[1].id, studentUserId: 'DGT-PARENT23' } });
 
+  // An extra module never counts towards the total.
+  const extra = await prisma.courseModule.create({ data: { courseId: 'kids-robotics-ai', title: 'Extra: More' } });
+  const bonus = await prisma.lesson.create({ data: { moduleId: extra.id, title: 'e' } });
+  await prisma.lessonProgress.create({ data: { lessonId: bonus.id, studentUserId: 'DGT-PARENT23', completedAt: new Date() } });
+  const { lessonCompletion } = await import('../src/lib/certificates');
+  assert.deepEqual(await lessonCompletion('DGT-PARENT23', 'kids-robotics-ai'), { total: 4, done: 1, complete: false });
+
   const map = await progress.getCourseProgress('DGT-PARENT23', ['kids-robotics-ai', 'kids-games']);
   assert.deepEqual(
     [map.get('kids-robotics-ai')?.totalLessons, map.get('kids-robotics-ai')?.completedLessons, map.get('kids-robotics-ai')?.percent],
     [4, 1, 25],
   );
   assert.equal(map.get('kids-games')?.totalLessons, 0);
+});
+
+test('a merged course moves its enrollments and is deleted, unless it holds learner work', { skip }, async () => {
+  const { prisma } = lib;
+  const base = await prisma.course.findUniqueOrThrow({ where: { id: 'ai-business' } });
+  const copy = (id: string, name: string) =>
+    prisma.course.create({ data: { ...base, id, slug: id, name, metadata: {}, installmentPlans: [] } });
+  await copy('data-analyst', 'Data Analyst');
+  await copy('data-science', 'Data Science');
+  await copy('data-python', 'Old Python');
+  await copy('ml-python', 'Old ML');
+  const cohort = await prisma.cohort.create({ data: { courseId: 'data-python', name: 'Old Python', startDate: new Date('2026-07-14') } });
+  const e = await prisma.enrollment.create({
+    data: {
+      courseId: 'data-python', courseName: 'Old Python', category: 'data', fullName: 'Merge Test', email: 'merge@example.com', phone: '+254700000000',
+      amount: 5000, totalAmount: 30000, paymentStatus: 'succeeded', cohortId: cohort.id,
+      installments: { create: [{ installmentNo: 1, amount: 5000, dueDate: new Date('2026-10-13'), status: 'paid' }, { installmentNo: 2, amount: 25000, dueDate: new Date('2026-11-13') }] },
+    },
+  });
+  const mod = await prisma.courseModule.create({ data: { courseId: 'ml-python', title: 'Week 1' } });
+  const lesson = await prisma.lesson.create({ data: { moduleId: mod.id, title: 'a' } });
+  await prisma.lessonProgress.create({ data: { lessonId: lesson.id, studentUserId: 'DGT-PARENT23' } });
+  await prisma.careerPath.update({ where: { id: 'data' }, data: { stages: [{ title: 'Go', need: 'one', tracks: [['data-science'], ['ml-python']] }] } });
+
+  const out = run('npx', ['tsx', 'prisma/seed.ts']);
+  assert.match(out, /data-python merged into data-analyst: 1 enrollment\(s\), 1 cohort\(s\) moved/);
+  assert.equal(await prisma.course.findUnique({ where: { id: 'data-python' } }), null);
+  const moved = await prisma.enrollment.findUniqueOrThrow({ where: { id: e.id }, include: { installments: true, cohort: true } });
+  assert.deepEqual(
+    [moved.courseId, moved.courseName, moved.amount, moved.totalAmount, moved.paymentStatus, moved.installments.length, moved.cohort?.courseId, moved.cohort?.name],
+    ['data-analyst', 'Data Analyst', 5000, 30000, 'succeeded', 2, 'data-analyst', 'Data Analyst'],
+  );
+  assert.ok(await prisma.course.findUnique({ where: { id: 'ml-python' } }), 'a course with learner work is kept');
+  const path = await prisma.careerPath.findUniqueOrThrow({ where: { id: 'data' } });
+  assert.deepEqual((path.stages as { tracks: string[][] }[])[0].tracks, [['data-science']]);
 });
 
 test('a bumped seedVersion re-applies the course once (kits wording removed)', { skip }, async () => {

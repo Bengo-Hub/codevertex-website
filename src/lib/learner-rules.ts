@@ -6,6 +6,14 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Payment statuses that make an enrollment confirmed; a student cannot take the same course twice. */
 export const ACTIVE_ENROLLMENT_STATUSES = ['succeeded', 'paid'];
 
+/** Modules with this title prefix are optional: the content import writes it for extra weeks. */
+export const EXTRA_MODULE_PREFIX = 'Extra: ';
+
+/** True when a module is optional, so it counts towards neither progress nor the certificate. */
+export function isExtraModule(title: string): boolean {
+  return title.startsWith(EXTRA_MODULE_PREFIX);
+}
+
 export interface AgeRange {
   min: number;
   max: number;

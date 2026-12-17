@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db';
+import { EXTRA_MODULE_PREFIX } from '@/lib/learner-rules';
 
 export interface CourseProgress {
   courseId: string;
@@ -20,13 +21,15 @@ export async function getCourseProgress(studentId: string, courseIds: string[]):
   const result = new Map<string, CourseProgress>();
   if (courseIds.length === 0) return result;
 
+  // Extra modules are optional: they count as activity, never towards the total.
+  const required = Prisma.sql`m.title NOT LIKE ${`${EXTRA_MODULE_PREFIX}%`}`;
   const rows = await prisma.$queryRaw<
     { course_id: string; total: bigint; completed: bigint; last_activity: Date | null }[]
   >(Prisma.sql`
     SELECT m.course_id,
-           COUNT(l.id)              AS total,
-           COUNT(lp.completed_at)   AS completed,
-           MAX(lp.updated_at)       AS last_activity
+           COUNT(l.id) FILTER (WHERE ${required}) AS total,
+           COUNT(lp.completed_at) FILTER (WHERE ${required}) AS completed,
+           MAX(lp.updated_at) AS last_activity
     FROM course_modules m
     JOIN lessons l ON l.module_id = m.id
     LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.student_user_id = ${studentId}

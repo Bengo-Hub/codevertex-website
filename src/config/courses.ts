@@ -44,11 +44,9 @@ export const COURSE_COVER_IMAGES: Record<string, string> = {
   'ccna-cert':     '/images/courses/ccna-cert.webp',
   // AI
   'ai-fundamentals': '/images/courses/ai-fundamentals.jpg',
-  'ml-python':       '/images/courses/ml-python.webp',
   'genai-llm':       '/images/courses/genai-llm.webp',
   'ai-business':     '/images/courses/ai-business.webp',
   // Data Analytics
-  'data-python':          '/images/courses/data-python.jpg',
   'power-bi':             '/images/courses/power-bi.jpg',
   'sql-db':               '/images/courses/sql-db.jpg',
   'advanced-analytics':   '/images/courses/advanced-analytics.webp',

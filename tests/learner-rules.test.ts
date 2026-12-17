@@ -1,10 +1,15 @@
 // Age and guardian rules shared by public checkout and the admin enrollment form.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ageOn, ageProblem, getAgeRange, guardianProblem, isUnder18 } from '../src/lib/learner-rules';
+import { ageOn, ageProblem, getAgeRange, guardianProblem, isExtraModule, isUnder18 } from '../src/lib/learner-rules';
 import { isValidLocalPhone, toInternationalPhone, COUNTRY_CODES } from '../src/lib/phone-countries';
 
 const ref = new Date(2026, 9, 18); // 18 Oct 2026
+
+test('only modules the import marks as extra are optional', () => {
+  assert.equal(isExtraModule('Extra: Passwords'), true);
+  assert.equal(isExtraModule('Week 1: Extra practice'), false);
+});
 
 test('age counts whole years and respects the birthday', () => {
   assert.equal(ageOn('2016-10-18', ref), 10);

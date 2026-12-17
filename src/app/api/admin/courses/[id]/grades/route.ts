@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requireCourseAccess } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
+import { isExtraModule } from '@/lib/learner-rules';
 
 // GET /api/admin/courses/[id]/grades
 // Roster of every student paid-enrolled in the course, with lesson-completion
@@ -62,14 +63,16 @@ export async function GET(
     if (!cur || a.scorePct > cur.scorePct) best.set(key, { scorePct: a.scorePct, passed: a.passed });
   }
   const quizLessons = lessons.filter((l) => l.quiz);
+  // Extra modules are optional, so progress is measured without them.
+  const required = modules.filter((m) => !isExtraModule(m.title)).flatMap((m) => m.lessons);
 
   const roster = enrollments
     .filter((e) => e.studentUser)
     .map((e) => {
       const sid = e.studentUser!.id;
       const done = doneBy.get(sid) ?? new Set<string>();
-      const completed = done.size;
-      const progressPct = lessons.length > 0 ? Math.round((completed / lessons.length) * 100) : 0;
+      const completed = required.filter((l) => done.has(l.id)).length;
+      const progressPct = required.length > 0 ? Math.round((completed / required.length) * 100) : 0;
 
       // status: scored online, credited in class (lesson done without an attempt) or not yet.
       const quizScores = quizLessons.map((l) => {
@@ -83,7 +86,7 @@ export async function GET(
         fullName: e.studentUser!.fullName,
         email: e.studentUser!.email,
         completedLessons: completed,
-        totalLessons: lessons.length,
+        totalLessons: required.length,
         progressPct,
         quizScores,
       };

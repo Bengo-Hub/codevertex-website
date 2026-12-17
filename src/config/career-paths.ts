@@ -46,7 +46,7 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
       { title: 'Build your base', need: 'optional', note: 'Take the ones you are missing.', tracks: [['excel-advanced'], ['sql-db'], ['python-beginners']] },
       { title: 'Become an analyst', need: 'all', tracks: [['data-analyst']] },
       { title: 'Choose your tools', need: 'one', note: 'Dashboards for business, or the research branch with SPSS, Stata and R.', tracks: [['power-bi'], ['tableau'], ['research-data-analysis']] },
-      { title: 'Go advanced', need: 'optional', tracks: [['advanced-analytics'], ['data-science'], ['ml-python'], ['data-engineering']] },
+      { title: 'Go advanced', need: 'optional', tracks: [['advanced-analytics'], ['data-science'], ['data-engineering']] },
     ],
   },
   {
@@ -116,9 +116,9 @@ export const DEFAULT_CAREER_PATHS: CareerPathData[] = [
     stages: [
       { title: 'Start with the basics', need: 'all', tracks: [['digital-skills-launchpad']] },
       { title: 'Get certified', need: 'optional', note: 'ICDL is an international certification, earned level by level.', tracks: [['icdl-l1'], ['icdl-l2'], ['icdl-l3'], ['icdl-l4'], ['icdl-l5']] },
-      { title: 'Work online, safely', need: 'all', tracks: [['digital-collaboration'], ['cyber-workplace']] },
-      { title: 'Lead with AI', need: 'one', tracks: [['ai-essentials'], ['ai-business']] },
-      { title: 'Handle personal data', need: 'optional', tracks: [['data-protection']] },
+      { title: 'Work well online', need: 'all', tracks: [['digital-collaboration']] },
+      { title: 'Lead with AI', need: 'one', tracks: [['ai-fundamentals'], ['ai-business']] },
+      { title: 'Keep people and data safe', need: 'optional', tracks: [['cybersec'], ['data-protection']] },
     ],
   },
   {

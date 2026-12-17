@@ -6,6 +6,7 @@ import { canAccessCourse, courseIdFilter } from '@/lib/auth/course-scope';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { awardBadge, checkCourseCompletion, revokeBadge } from '@/lib/badges';
 import { issueCertificate, lessonCompletion } from '@/lib/certificates';
+import { EXTRA_MODULE_PREFIX } from '@/lib/learner-rules';
 import { lessonMetadata } from '@/lib/lesson-metadata';
 import { afterCourseCertified } from '@/lib/path-progress';
 import { BADGE_KINDS, courseBadges, findBadgeDef } from '@/lib/badge-rules';
@@ -168,7 +169,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ stu
 
     case 'complete-lessons': {
       const found = await prisma.lesson.findMany({
-        where: { module: { courseId: course.id }, ...(body.lessonIds ? { id: { in: body.lessonIds } } : {}) },
+        where: body.lessonIds
+          ? { module: { courseId: course.id }, id: { in: body.lessonIds } }
+          : { module: { courseId: course.id, NOT: { title: { startsWith: EXTRA_MODULE_PREFIX } } } },
         select: { id: true, metadata: true },
       });
       // Completing a whole course never passes a project that needs a mark: the certificate says an
