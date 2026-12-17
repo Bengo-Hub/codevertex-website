@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { bigintsToText } from '@/lib/bigint-json';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
 import { narrowCourseFilter, scopedCourseIds } from '@/lib/auth/course-scope';
@@ -64,16 +65,7 @@ export async function GET(req: NextRequest) {
     total,
     page,
     pages: Math.ceil(total / limit),
-    items: items.map((e) => ({
-      ...e,
-      id: e.id.toString(),
-      cohortId: e.cohortId?.toString() ?? null,
-      installments: e.installments.map((i) => ({
-        ...i,
-        id: i.id.toString(),
-        enrollmentId: i.enrollmentId.toString(),
-      })),
-    })),
+    items: bigintsToText(items),
   });
 }
 

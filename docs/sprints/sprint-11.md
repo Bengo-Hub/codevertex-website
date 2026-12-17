@@ -36,6 +36,8 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] Staff can send portal access to a learner who paid but has no account. The account is created first; before, the button was missing for them.
 - [x] Four overlapping courses are merged into the ones that stay, then deleted for good: Data Analytics with Python into Data Analyst, Machine Learning with Python into Data Science, AI Essentials into AI Fundamentals, and Cyber Security for the Workplace into Cybersecurity Fundamentals. Old links lead to the course that stays. The two paid enrollments moved keep their payments and agreed price.
 - [x] "Extra" modules are optional. They used to count towards progress and the certificate, so a learner had to finish them all.
+- [x] The admin enrollments list opens again. It failed as soon as one enrollment belonged to a Scratch series bundle.
+- [x] The one paid learner without an account has been sent portal access (17 Dec 2026). None is left.
 
 ## Known limits
 - A SQL query that never ends and never gives a row, such as COUNT(*) over an endless recursion, still freezes the lab.
@@ -43,6 +45,4 @@ instructor, and career paths that show what to take next. Details are in integra
 
 ## Open
 - [ ] Facts go out of date: check versions, laws and store rules in every course again in March 2027.
-- [ ] Give portal access to paid learners who have no account yet. Checked before release: one
-  learner, on a course that has no lessons yet, so requiring sign-in locks nobody out.
 - [ ] Message the learner when a project is marked (needs a new approved template).

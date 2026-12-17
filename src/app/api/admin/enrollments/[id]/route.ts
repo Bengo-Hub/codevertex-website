@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { bigintsToText } from '@/lib/bigint-json';
 import { prisma } from '@/lib/db';
 import { requirePermission } from '@/lib/auth/rbac';
 import { canAccessCourse } from '@/lib/auth/course-scope';
@@ -33,19 +34,7 @@ export async function GET(
   if (!(await canAccessCourse(guard.session, enrollment.courseId))) {
     return NextResponse.json({ error: 'Forbidden', reason: 'You are not assigned to this course' }, { status: 403 });
   }
-  return NextResponse.json({
-    ...enrollment,
-    id: enrollment.id.toString(),
-    cohortId: enrollment.cohortId?.toString() ?? null,
-    cohort: enrollment.cohort
-      ? { ...enrollment.cohort, id: enrollment.cohort.id.toString() }
-      : null,
-    installments: enrollment.installments.map((i) => ({
-      ...i,
-      id: i.id.toString(),
-      enrollmentId: i.enrollmentId.toString(),
-    })),
-  });
+  return NextResponse.json(bigintsToText(enrollment));
 }
 
 export async function PATCH(
@@ -102,7 +91,7 @@ export async function PATCH(
   });
   if (data.paymentStatus) await syncBundleStatus(updated.id);
 
-  return NextResponse.json({ ...updated, id: updated.id.toString() });
+  return NextResponse.json(bigintsToText(updated));
 }
 
 /**
