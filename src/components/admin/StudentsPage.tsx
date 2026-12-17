@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { StudentFormModal } from './StudentFormModal';
 import { AdminEnrollModal } from './AdminEnrollModal';
-import { ResendAccessDialog } from './ResendAccessDialog';
+import { ResendAccessDialog, accessTargets } from './ResendAccessDialog';
 import { AdminPageHeader } from './AdminPageHeader';
 import { DataTable, type Column } from './DataTable';
 import Link from 'next/link';
@@ -24,6 +24,7 @@ interface Student {
   guardianName?: string | null;
   guardianEmail?: string | null;
   guardianSsoUserId?: string | null;
+  enrollments?: Array<{ paymentStatus: string }>;
   _count: { enrollments: number };
 }
 
@@ -114,8 +115,8 @@ export function StudentsPage() {
           <button onClick={() => setEnrolling(row)} title="Enroll in a course" className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
             <GraduationCap className="h-3.5 w-3.5" />
           </button>
-          {(row.ssoUserId || row.guardianSsoUserId) && (
-            <button onClick={() => setResending(row)} title="Resend portal access" className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+          {(accessTargets(row).student || accessTargets(row).parent) && (
+            <button onClick={() => setResending(row)} title="Send portal access" className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
               <KeyRound className="h-3.5 w-3.5" />
             </button>
           )}

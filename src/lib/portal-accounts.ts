@@ -14,7 +14,7 @@
 import { prisma } from '@/lib/db';
 import { AUTH_API_URL, resolvePlatformTenantId } from '@/lib/auth/rbac';
 import { publishAccountCreated } from '@/lib/events';
-import { isPlaceholderEmail } from '@/lib/learner-rules';
+import { isPlaceholderEmail, isConfirmedEnrollment } from '@/lib/learner-rules';
 
 const SERVICE_KEY = process.env.INTERNAL_SERVICE_KEY ?? '';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://codevertexafrica.com';
@@ -24,8 +24,6 @@ const PARENT_LOGIN_URL = `${SITE_URL}/digitika/parent`;
 
 export const STUDENT_ROLE = 'student';
 export const PARENT_ROLE = 'parent';
-
-const CONFIRMED = new Set(['succeeded', 'paid']);
 
 interface MemberResult {
   userId: string;
@@ -73,33 +71,39 @@ const inFlight = new Set<string>();
  * Creates the student account (and the parent account for a minor) for a confirmed
  * enrollment. Safe to call more than once: a student already holding an ssoUserId, or a child
  * whose guardian already has an account, is skipped, and the claim on the row is conditional
- * so two runs never both send credentials.
+ * so two runs never both send credentials. `only` limits it to one of the two people. Returns
+ * the people whose new account notice was sent.
  */
-export async function provisionEnrollmentAccounts(enrollmentId: bigint, requestId = crypto.randomUUID()): Promise<void> {
+export async function provisionEnrollmentAccounts(
+  enrollmentId: bigint,
+  requestId: string = crypto.randomUUID(),
+  only?: 'student' | 'parent',
+): Promise<Array<'student' | 'parent'>> {
+  const sent: Array<'student' | 'parent'> = [];
   if (!SERVICE_KEY) {
     console.warn('[portal-accounts] INTERNAL_SERVICE_KEY not set, skipping portal accounts');
-    return;
+    return sent;
   }
   const enrollment = await prisma.enrollment.findUnique({
     where: { id: enrollmentId },
     include: { studentUser: true },
   });
   const student = enrollment?.studentUser;
-  if (!enrollment || !student || !CONFIRMED.has(enrollment.paymentStatus)) return;
+  if (!enrollment || !student || !isConfirmedEnrollment(enrollment.paymentStatus)) return sent;
 
   // A child with no email of their own gets no sign-in account; their parent follows them in
   // the parent portal.
-  const needsStudent = !student.ssoUserId && !isPlaceholderEmail(student.email);
-  const needsParent = !!student.guardianEmail && !student.guardianSsoUserId;
-  if (!needsStudent && !needsParent) return;
-  if (inFlight.has(student.id)) return;
+  const needsStudent = only !== 'parent' && !student.ssoUserId && !isPlaceholderEmail(student.email);
+  const needsParent = only !== 'student' && !!student.guardianEmail && !student.guardianSsoUserId;
+  if (!needsStudent && !needsParent) return sent;
+  if (inFlight.has(student.id)) return sent;
   inFlight.add(student.id);
 
   try {
     const tenantId = await resolvePlatformTenantId();
     if (!tenantId) {
       console.error('[portal-accounts] platform tenant id unavailable');
-      return;
+      return sent;
     }
 
     if (needsStudent) {
@@ -110,7 +114,7 @@ export async function provisionEnrollmentAccounts(enrollmentId: bigint, requestI
           data: { ssoUserId: member.userId },
         });
         if (claimed.count === 1) {
-          await publishAccountCreated({
+          const published = await publishAccountCreated({
             accountRole: 'student',
             name: student.fullName,
             email: student.email,
@@ -120,6 +124,7 @@ export async function provisionEnrollmentAccounts(enrollmentId: bigint, requestI
             tempPassword: member.tempPassword,
             loginUrl: STUDENT_LOGIN_URL,
           });
+          if (published) sent.push('student');
         }
       }
     }
@@ -133,7 +138,7 @@ export async function provisionEnrollmentAccounts(enrollmentId: bigint, requestI
           data: { guardianSsoUserId: member.userId },
         });
         if (claimed.count === 1) {
-          await publishAccountCreated({
+          const published = await publishAccountCreated({
             accountRole: 'parent',
             name: guardianName,
             email: student.guardianEmail,
@@ -143,9 +148,11 @@ export async function provisionEnrollmentAccounts(enrollmentId: bigint, requestI
             tempPassword: member.tempPassword,
             loginUrl: PARENT_LOGIN_URL,
           });
+          if (published) sent.push('parent');
         }
       }
     }
+    return sent;
   } finally {
     inFlight.delete(student.id);
   }
@@ -160,7 +167,8 @@ export type ResendResult =
  * temporary password (allowed only while the person has not yet replaced the first one) and
  * republishes the account notice, so the learner or guardian hears on email and WhatsApp the
  * same way as at enrollment. A person who already took the account over gets `claimed` and
- * should use the password reset email instead.
+ * should use the password reset email instead. Someone with a paid enrollment and no account
+ * yet, because they paid before accounts existed or creating it failed, gets the account now.
  */
 export async function resendPortalAccess(studentId: string, who: 'student' | 'parent'): Promise<ResendResult> {
   if (!SERVICE_KEY) return { ok: false, reason: 'unavailable' };
@@ -173,7 +181,19 @@ export async function resendPortalAccess(studentId: string, who: 'student' | 'pa
   const parent = who === 'parent';
   const userId = parent ? student.guardianSsoUserId : student.ssoUserId;
   const email = parent ? student.guardianEmail : student.email;
-  if (!userId || !email || isPlaceholderEmail(email)) return { ok: false, reason: 'no_account' };
+  if (!email || isPlaceholderEmail(email)) return { ok: false, reason: 'no_account' };
+  if (!userId) {
+    const paid = (await prisma.enrollment.findMany({
+      where: { studentUserId: student.id },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, paymentStatus: true },
+    })).find((e) => isConfirmedEnrollment(e.paymentStatus));
+    if (!paid) return { ok: false, reason: 'no_account' };
+    const sent = await provisionEnrollmentAccounts(paid.id, crypto.randomUUID(), who);
+    if (sent.includes(who)) return { ok: true };
+    const now = await prisma.studentUser.findUnique({ where: { id: student.id }, select: { ssoUserId: true, guardianSsoUserId: true } });
+    return { ok: false, reason: (parent ? now?.guardianSsoUserId : now?.ssoUserId) ? 'not_published' : 'unavailable' };
+  }
 
   const tenantId = await resolvePlatformTenantId();
   if (!tenantId) return { ok: false, reason: 'unavailable' };

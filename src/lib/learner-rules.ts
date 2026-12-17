@@ -119,3 +119,19 @@ export function contactEmailOf(email: string, guardianEmail?: string | null): st
 export function displayEmail(email: string): string {
   return isPlaceholderEmail(email) ? 'No own email (parent is the contact)' : email;
 }
+
+const CONFIRMED_STATUSES = new Set(['succeeded', 'paid']);
+
+/** Whether an enrollment's payment status gives the learner their portal account. */
+export function isConfirmedEnrollment(paymentStatus?: string | null): boolean {
+  return CONFIRMED_STATUSES.has(paymentStatus ?? '');
+}
+
+/**
+ * Whether staff can send portal access: to an existing account, or to a person with a real
+ * email and a paid enrollment, whose account is then created.
+ */
+export function canSendAccess(p: { accountId?: string | null; email?: string | null; paymentStatuses?: Array<string | null | undefined> }): boolean {
+  if (!p.email || isPlaceholderEmail(p.email)) return false;
+  return !!p.accountId || (p.paymentStatuses ?? []).some(isConfirmedEnrollment);
+}

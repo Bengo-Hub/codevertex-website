@@ -32,14 +32,14 @@ instructor, and career paths that show what to take next. Details are in integra
 - [x] The Scratch lesson files moved to the private content repository. Git history here still holds the old copies.
 - [x] 41 adult courses end in a project that an instructor marks against a marking guide. CCNA Exam Prep and the children's courses have none, on purpose.
 - [x] Facts corrected in the older courses: Google Play asks for target SDK 36, Django 5.2 LTS instead of 5.1, Windows 10 security updates until October 2027, Node versions.
-- [x] Data Science written in full without the other school's workbooks: 128 lessons in 20 weeks. Six weeks on data, samples, uncertainty, experiments and cause are new, twelve weeks are shared with Machine Learning with Python, and two weeks belong to a marked final project. It is uploaded and hidden. All 14 new browser labs were played to the end on the website.
+- [x] Data Science written in full without the other school's workbooks: 128 lessons in 20 weeks. Six weeks on data, samples, uncertainty, experiments and cause are new, twelve weeks are shared with Machine Learning with Python, and two weeks belong to a marked final project. It is on sale at KES 55,000. All 14 new browser labs were played to the end on the website.
+- [x] Staff can send portal access to a learner who paid but has no account. The account is created first; before, the button was missing for them.
 
 ## Known limits
 - A SQL query that never ends and never gives a row, such as COUNT(*) over an endless recursion, still freezes the lab.
 - pandas, R and Tailwind load from their own CDNs, so those labs need a working connection.
 
 ## Open
-- [ ] Price for Data Science (proposed KES 55,000), then publish it.
 - [ ] Facts go out of date: check versions, laws and store rules in every course again in March 2027.
 - [ ] Give portal access to paid learners who have no account yet. Checked before release: one
   learner, on a course that has no lessons yet, so requiring sign-in locks nobody out.

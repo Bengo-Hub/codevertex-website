@@ -73,3 +73,14 @@ test('a placeholder email stands for the student and mail goes to the guardian',
   assert.equal(contactEmailOf('kid@x.com', 'mum@x.com'), 'kid@x.com');
   assert.match(displayEmail(e), /parent is the contact/);
 });
+
+import { canSendAccess } from '../src/lib/learner-rules';
+
+test('access goes to an account holder, or to a paid learner who has no account yet', () => {
+  assert.equal(canSendAccess({ accountId: 'u1', email: 'a@x.com' }), true);
+  assert.equal(canSendAccess({ email: 'a@x.com', paymentStatuses: ['pending', 'succeeded'] }), true);
+  assert.equal(canSendAccess({ email: 'a@x.com', paymentStatuses: ['pending', 'refunded'] }), false);
+  assert.equal(canSendAccess({ email: 'a@x.com' }), false);
+  assert.equal(canSendAccess({ accountId: 'u1', email: placeholderEmail('DGT-ABCD2345') }), false);
+  assert.equal(canSendAccess({ email: null, paymentStatuses: ['succeeded'] }), false);
+});

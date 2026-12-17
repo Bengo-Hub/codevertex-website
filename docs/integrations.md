@@ -279,7 +279,8 @@ with the login link and that password by email, and a WhatsApp notice (no passwo
 account owner has a phone. auth-ui makes the person choose their own password on
 first sign-in, even when they arrive through the website's redirect.
 
-Resend access: the Students admin page has a key button on any student with a portal account.
+Resend access: the Students admin page has a key button on any student with a portal account,
+or with a paid enrollment and a real email address. In the second case the account is created first.
 It calls `POST /api/admin/students/{id}/resend-access` with `{who: "student" | "parent"}`, which
 asks auth-api `POST /api/v1/s2s/tenants/{tenant}/members/{user}/portal-password` for a new
 temporary password and republishes `digitika.account.created`, so the person gets the credentials

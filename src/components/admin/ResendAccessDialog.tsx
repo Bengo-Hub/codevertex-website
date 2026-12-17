@@ -5,6 +5,7 @@ import { KeyRound, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { authedFetch } from '@/lib/auth/authed-fetch';
+import { canSendAccess } from '@/lib/learner-rules';
 
 export interface AccessHolder {
   id: string;
@@ -14,17 +15,27 @@ export interface AccessHolder {
   guardianName?: string | null;
   guardianEmail?: string | null;
   guardianSsoUserId?: string | null;
+  enrollments?: Array<{ paymentStatus: string }>;
+}
+
+/** Whom staff can send portal access to: the learner, the parent, both or nobody. */
+export function accessTargets(s: AccessHolder) {
+  const paymentStatuses = s.enrollments?.map((e) => e.paymentStatus);
+  return {
+    student: canSendAccess({ accountId: s.ssoUserId, email: s.email, paymentStatuses }),
+    parent: canSendAccess({ accountId: s.guardianSsoUserId, email: s.guardianEmail, paymentStatuses }),
+  };
 }
 
 /**
  * Sends a learner's or parent's portal credentials again. The server issues a new temporary
  * password and the notice goes out by email and WhatsApp. It only works until the person has
- * replaced the first password.
+ * replaced the first password. Someone who paid and has no account yet gets one.
  */
 export function ResendAccessDialog({ student, onClose }: { student: AccessHolder; onClose: () => void }) {
   const [busy, setBusy] = useState<'student' | 'parent' | null>(null);
-  const hasStudent = !!student.ssoUserId && !!student.email && !student.email.endsWith('.invalid');
-  const hasParent = !!student.guardianSsoUserId && !!student.guardianEmail;
+  const { student: hasStudent, parent: hasParent } = accessTargets(student);
+  const creates = (hasStudent && !student.ssoUserId) || (hasParent && !student.guardianSsoUserId);
 
   async function resend(who: 'student' | 'parent') {
     setBusy(who);
@@ -54,9 +65,10 @@ export function ResendAccessDialog({ student, onClose }: { student: AccessHolder
             <KeyRound className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1 pt-1">
-            <h2 className="text-sm font-bold text-foreground">Resend portal access</h2>
+            <h2 className="text-sm font-bold text-foreground">Send portal access</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Issues a new temporary password and sends it again. The password in any earlier email stops working, so ask the person to use the newest email only. It only works while the person has not yet chosen their own password.
+              {creates && ' A person without an account yet gets one now.'}
             </p>
           </div>
           <button onClick={onClose} className="shrink-0 p-1 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground">
