@@ -153,9 +153,14 @@ export const marketflow = {
       '/internal/leads/import',
       { leads },
     ),
-  /** Upserts contacts by email or phone; subscribed_email records the person's own opt-in. */
-  upsertContacts: (contacts: unknown[]) =>
-    call<{ created: number; existing: number; failed: number }>('POST', '/internal/contacts/bulk-import', { contacts }),
+  /** Upserts contacts by email or phone; subscribed_email records the person's own opt-in.
+   *  fillEmpty gives a contact that already exists the row's name, email, phone or birthday where
+   *  it has none; a value it already has is never replaced. */
+  upsertContacts: (contacts: unknown[], opts: { fillEmpty?: boolean } = {}) =>
+    call<{ created: number; existing: number; updated?: number; failed: number }>('POST', '/internal/contacts/bulk-import', {
+      contacts,
+      ...(opts.fillEmpty ? { update_existing: true } : {}),
+    }),
 };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -48,13 +48,14 @@ export function enrollmentContactRows(e: EnrollmentContacts) {
   return rows;
 }
 
-/** Adds the enrollment's learner and guardian to MarketFlow contacts when they are new (matched
- *  by email or phone). Best effort: a CRM outage never blocks or fails an enrollment. */
+/** Adds the enrollment's learner and guardian to MarketFlow contacts (matched by email or phone).
+ *  One already there gets the name or phone the form collected where it had none. Best effort: a
+ *  CRM outage never blocks or fails an enrollment. */
 export async function syncEnrollmentContacts(e: EnrollmentContacts): Promise<void> {
   const rows = enrollmentContactRows(e);
   if (rows.length === 0) return;
   try {
-    await marketflow.upsertContacts(rows);
+    await marketflow.upsertContacts(rows, { fillEmpty: true });
   } catch (err) {
     console.error(`[crm] contact sync failed for ${e.studentId}:`, err);
   }

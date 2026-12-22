@@ -86,9 +86,9 @@
   `certificateVerifyLink` and the button uses it. The WhatsApp text itself ("a certificate has been
   issued") stays, as new wording would need a new template approved by Meta, and the verify page it
   opens names the provider.
-- [ ] MarketFlow bulk-import keeps an existing contact as it is. Filling in a missing name or
-  phone on an existing contact needs a change in marketflow-api (`upsertOne`), which I have not
-  approved yet.
+- [x] MarketFlow bulk-import fills in a missing name or phone on an existing contact (22 Dec 2026).
+  marketflow-api already had `update_existing` (names, email, birthday, alt phone, never replacing
+  a value); it now fills a missing phone too, and the enrolment sync turns it on.
 - [ ] Set a whole-series discount on Scratch Level 1 and ICDL Level 1 if I want the bundle to cost
   less than the levels bought one by one (it is 0% now).
 - [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on
