@@ -1,5 +1,5 @@
 import {
-  Bell, BookMarked, Building2, Cloud, Code2, CreditCard, Cpu, FolderKanban, Mail,
+  Bell, BookMarked, Building2, Cloud, Code2, CreditCard, Cpu, FolderKanban,
   GraduationCap, Headset, LayoutDashboard, Megaphone, Monitor, Package, Scale, Shield,
   ShoppingBag, ShoppingCart, Stethoscope, Truck, Wifi, Workflow, type LucideIcon,
 } from 'lucide-react';
@@ -262,21 +262,9 @@ export const POWER_SUITE: PowerSuiteProduct[] = [
     docs: 'user-guide/notifications/',
     screenshot: screen('notifications-flows', 'Notifications monitoring on a laptop, with the delivery flows from events to WhatsApp, email, push and SMS on a tablet'),
   },
-  {
-    id: 'vexmail',
-    name: 'VexMail',
-    tag: 'Every team that needs email',
-    summary: 'Business email on your own domain',
-    description: 'Mailboxes on your own domain, hosted in our data centre: webmail, phone and desktop apps, shared folders, spam and virus filtering, with sign-in through your Codevertex account.',
-    icon: Mail,
-    url: 'https://webmail.codevertexafrica.com',
-    status: 'live',
-    highlights: ['Mailboxes on your own domain', 'Webmail plus phone and desktop apps', 'Spam and virus filtering, signed and encrypted delivery'],
-    isNew: true,
-  },
 ];
 
-/** Maskani is sold on its own, outside the Power Suite. */
+/** Maskani is sold on its own, outside the 14-product Power Suite. */
 export const MASKANI: PowerSuiteProduct = {
   id: 'maskani',
   name: 'Maskani',
