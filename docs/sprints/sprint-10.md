@@ -77,9 +77,12 @@
   the link, the next level opens, and every certificate link opens the provider's certificate.
 
 ## Open items
-- [ ] Decide whether the CCNA Exam Prep Bootcamp (the Cisco exam is taken at Pearson VUE) and the
-  Certified Data Analyst Programme (with ICDL Data Analytics) are external. Both still issue a
-  Digitika certificate.
+- [x] CCNA Exam Prep Bootcamp and Certified Data Analyst Programme stay Digitika courses, not
+  external (decided 22 Dec 2026). External means the provider's LMS holds the course and Digitika
+  issues no certificate of its own. The Data Analyst listing promises "Digitika certificate plus
+  ICDL certification", with the ICDL Data Analytics exam fee included, so it keeps its Digitika
+  certificate. The bootcamp is taught here; the Cisco CCNA is the learner's own exam result at
+  Pearson VUE, not a course on Cisco's LMS, so there is no provider certificate to link.
 - [x] notifications-api's certificate email names the provider (subject, text and an "Issued by"
   line) from `certificateProvider` (22 Dec 2026). Found on the way: a provider certificate got no
   WhatsApp at all, because the button only takes a codevertexafrica.com path; the event now carries
@@ -91,8 +94,10 @@
   a value); it now fills a missing phone too, and the enrolment sync turns it on.
 - [ ] Set a whole-series discount on Scratch Level 1 and ICDL Level 1 if I want the bundle to cost
   less than the levels bought one by one (it is 0% now).
-- [ ] No log aggregation in the cluster: the pod logs that would show why a payment failed are lost on
-  every restart. Worth adding (Loki or similar) so a missed payment can be traced after the fact.
+- [x] No log aggregation in the cluster (closed 22 Dec 2026, no change). Loki, Prometheus and Grafana
+  were retired on purpose (devops-k8s aa18b5ca, 13 Jul 2026, and again 16 Aug), so I am not adding
+  them back. A missed payment is traced in treasury, which owns payments: its payment record keeps
+  the status, and the failed event carries the gateway's reason (`result_desc`).
 - [ ] Meta approval of `digitika_badge_awarded_v2_btn` as Utility (submitted 11 Dec 2026, pending). Once it shows APPROVED, drop its
   entry in notifications-api `superseded.go`.
 - [x] Certificate signatory configurable on the admin Certificates page (name, title, signature, sample
