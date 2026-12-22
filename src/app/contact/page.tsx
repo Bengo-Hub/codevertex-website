@@ -5,6 +5,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SITE } from '@/lib/constants';
+import { careersIntake } from '@/lib/intake';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact us',
@@ -17,6 +18,8 @@ const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`;
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
+  // The careers topics show only while ERP has an open intake.
+  const intake = await careersIntake();
   // One number for calls and WhatsApp everywhere on the site.
   const phones = [SITE.phone1];
 
@@ -32,7 +35,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div className="max-w-7xl mx-auto grid gap-6 lg:gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7 rounded-4xl bg-background p-6 sm:p-8 lg:p-10 shadow-lift">
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">Send us a message</h2>
-            <ContactForm initialService={service} />
+            <ContactForm initialService={service} intake={intake} />
           </div>
 
           <aside className="lg:col-span-5 grid gap-6">

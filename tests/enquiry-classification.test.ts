@@ -23,6 +23,17 @@ test('applicants are recognised however they word it', () => {
   assert.equal(classifyEnquiry({ message: 'Requesting for a school attachment, I study IT' }), 'attachment');
   assert.equal(classifyEnquiry({ message: 'Can I join you as an intern?' }), 'attachment');
   assert.equal(classifyEnquiry({ message: 'I would like to apply for the developer job' }), 'job');
+  // How Vera's chat visitors asked (22 Dec 2026), Swahili included.
+  assert.equal(classifyEnquiry({ message: 'Can I get an attachment for 3 months starting on January' }), 'attachment');
+  assert.equal(classifyEnquiry({ message: 'Hii do you offer computer science attachment?' }), 'attachment');
+  assert.equal(classifyEnquiry({ message: 'Do you take ICT attachment students?' }), 'attachment');
+  assert.equal(classifyEnquiry({ message: 'Habari, nataka attachment kwenu mwezi wa kwanza' }), 'attachment');
+});
+
+test('a file attachment is never an applicant', () => {
+  for (const message of ['Do you have the attachment I sent yesterday?', 'Can I get the attachment of the quotation?', 'Can I send an attachment with my order?']) {
+    assert.equal(classifyEnquiry({ message }), 'lead', message);
+  }
 });
 
 test('the applicant topics on the form decide it', () => {

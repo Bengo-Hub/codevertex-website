@@ -7,6 +7,7 @@ import { AttachmentApplyForm } from '@/components/careers/AttachmentApplyForm';
 import { SITE } from '@/lib/constants';
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from '@/lib/json-ld';
 import { pageMetadata } from '@/lib/seo';
+import { careersIntake } from '@/lib/intake';
 import {
   ATTACHMENT_BENEFITS,
   ATTACHMENT_FAQ,
@@ -22,7 +23,11 @@ export const metadata: Metadata = pageMetadata({
   path: '/careers/attachment',
 });
 
-export default function AttachmentPage() {
+// The form shows only while ERP has an open attachment or internship posting (src/lib/intake.ts).
+export const revalidate = 300;
+
+export default async function AttachmentPage() {
+  const { attachment: open } = await careersIntake();
   return (
     <div>
       <JsonLd
@@ -45,7 +50,7 @@ export default function AttachmentPage() {
         }
       >
         <div className="flex flex-wrap gap-3">
-          <Button size="lg" className="rounded-full" asChild><a href="#apply">Apply now</a></Button>
+          <Button size="lg" className="rounded-full" asChild><a href="#apply">{open ? 'Apply now' : 'When we take applications'}</a></Button>
           <Button size="lg" variant="outline" className="rounded-full bg-white/70" asChild><a href="#tracks">Browse tracks</a></Button>
         </div>
       </PageIntro>
@@ -115,13 +120,27 @@ export default function AttachmentPage() {
       {/* Apply */}
       <section id="apply" className="py-14 px-4 sm:px-6 lg:px-8 bg-secondary scroll-mt-24">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-display text-3xl font-bold text-foreground mb-2 text-center">Apply for a placement</h2>
-          <p className="text-sm text-muted-foreground text-center mb-8">
-            It takes about five minutes. Applications are reviewed on a rolling basis.
-          </p>
-          <div className="p-6 sm:p-8 rounded-lg bg-card border border-border">
-            <AttachmentApplyForm />
-          </div>
+          {open ? (
+            <>
+              <h2 className="font-display text-3xl font-bold text-foreground mb-2 text-center">Apply for a placement</h2>
+              <p className="text-sm text-muted-foreground text-center mb-8">
+                It takes about five minutes. Applications are reviewed on a rolling basis.
+              </p>
+              <div className="p-6 sm:p-8 rounded-lg bg-card border border-border">
+                <AttachmentApplyForm />
+              </div>
+            </>
+          ) : (
+            <div role="status" className="p-6 sm:p-8 rounded-lg bg-card border border-border text-center">
+              <h2 className="font-display text-3xl font-bold text-foreground mb-3">Applications are closed for now</h2>
+              <p className="text-muted-foreground leading-relaxed mb-6 max-w-xl mx-auto">
+                We open attachment and internship applications when we have places for students, and we read every
+                application we get. When the next intake opens, the form appears here and the intake is listed on our
+                careers page.
+              </p>
+              <Button className="rounded-full" asChild><Link href="/careers">See the careers page</Link></Button>
+            </div>
+          )}
         </div>
       </section>
 

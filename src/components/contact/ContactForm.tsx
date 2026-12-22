@@ -9,7 +9,8 @@ import { toast } from 'sonner';
 import { getAttribution, trackLead } from '@/lib/attribution';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ENQUIRY_GROUPS, ENQUIRY_TOPICS, INTEGRATION_TOPICS } from '@/config/services';
+import { INTEGRATION_TOPICS } from '@/config/services';
+import { CLOSED, enquiryGroupsFor, type Intake } from '@/lib/intake';
 import { COUNTRY_CODES, isValidLocalPhone, toInternationalPhone } from '@/lib/phone-countries';
 import { SITE } from '@/lib/constants';
 
@@ -51,9 +52,10 @@ function Error({ id, message }: { id: string; message?: string }) {
   return <p id={id} className="text-sm text-destructive mt-1.5">{message}</p>;
 }
 
-export function ContactForm({ initialService }: { initialService?: string }) {
+export function ContactForm({ initialService, intake = CLOSED }: { initialService?: string; intake?: Intake }) {
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const known = ENQUIRY_TOPICS.some((t) => t.value === initialService);
+  const groups = enquiryGroupsFor(intake);
+  const known = groups.some((g) => g.topics.some((t) => t.value === initialService));
   const {
     register,
     watch,
@@ -87,6 +89,10 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         if (answer.lead !== false) trackLead({ form: 'contact', service: data.service, eventId: answer.event_id });
         setSentTo(data.name.split(' ')[0]);
         reset({ countryCode: data.countryCode, service: '' });
+        return;
+      }
+      if (res.status === 409) {
+        toast.error('We are not taking attachment or job applications right now. Open intakes are listed on our careers page.');
         return;
       }
       toast.error(`Your message did not go through. Call ${SITE.phone1} or email ${SITE.email}.`);
@@ -142,7 +148,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         <Label htmlFor="service" optional>What is it about?</Label>
         <select id="service" {...register('service')} className={`${field} border-input`}>
           <option value="">Choose a product, integration or service</option>
-          {ENQUIRY_GROUPS.map((g) => (
+          {groups.map((g) => (
             <optgroup key={g.label} label={g.label}>
               {g.topics.map((t) => (
                 <option key={t.value} value={t.value}>{t.label}</option>

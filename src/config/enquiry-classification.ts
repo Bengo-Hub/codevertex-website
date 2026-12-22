@@ -21,12 +21,23 @@ const DEFAULT_SERVICE_OFFER_KEYWORDS = [
 // A phrase list misses the next wording ("apply for my attachments"), so these patterns also read
 // how applicants write. They run on lower-case words with the punctuation removed. A file
 // attachment ("see my attachment", "thanks for the attachment", "email attachments") is not one.
-// marketflow-api's internal/modules/leads/nonlead.go holds the same patterns: change both.
+// marketflow-api's internal/modules/leads/nonlead.go and marketflow-ai's internal/ai/applicant.go
+// hold the same patterns: change all three.
+// APPLICANT_FILLER is the words a student puts before "attachment" ("an ICT attachment", "any
+// computer science attachment", "a 3 months attachment"); "the attachment" stays a file.
+const APPLICANT_FILLER = String.raw`( (a|an|any|some|my|our|his|her|industrial|student|school|college|university|ict|it|computer|science|engineering|\w+ months?|\w+ weeks?))*`;
 const APPLICANT_PATTERNS: { kind: EnquiryKind; re: RegExp }[] = [
   { kind: 'attachment', re: /\b(apply|applying|applied|application|request|requesting|looking|seeking|searching|interested|opportunity|chance|place|position|placement|slot|space|vacancy|enquire|inquire|enquiring|inquiring)( \w+){0,2} (for|in|about|on)( (a|an|my|our|his|her|industrial|student|school|college|university|\w+ months?|\w+ weeks?|ict|it))* attachments?\b/ },
   { kind: 'attachment', re: /\battachments? (opportunit(y|ies)|places?|placements?|positions?|vacanc(y|ies)|slots?|program(me)?s?|applications?|students?|intake)\b/ },
   { kind: 'attachment', re: /\b(industrial|student|school|college) attachments?\b/ },
   { kind: 'attachment', re: /\b(intern|internships?|attachee)\b/ },
+  // How chat visitors asked (17 to 22 December 2026), Swahili included.
+  { kind: 'attachment', re: new RegExp(String.raw`\b(do|does|did) (you|u|ya|your \w+|codevertex|you guys)( \w+){0,2} (offer|take|accept|give|have)` + APPLICANT_FILLER + String.raw` attachments?\b`) },
+  { kind: 'attachment', re: new RegExp(String.raw`\b(can|could|may|will) (i|we|my \w+) (get|have|secure|do|be given)` + APPLICANT_FILLER + String.raw` attachments?\b`) },
+  { kind: 'attachment', re: /\battachments? (for|of) (\w+ )?(\d+|one|two|three|four|five|six|a few) (months?|weeks?)\b/ },
+  { kind: 'attachment', re: /\b(\d+|one|two|three|four|five|six) (months?|weeks?) attachments?\b/ },
+  { kind: 'attachment', re: /\b(computer science|information technology|ict|it|software|engineering|networking|accounting|business|marketing|electrical|data science|cyber ?security|science|technology|tvet|diploma|degree) attachments?\b/ },
+  { kind: 'attachment', re: /\b(nafasi ya|nataka|natafuta|naomba|tunaomba|tafuta)( \w+){0,2} attachments?\b|\battachments? (kwenu|kwa kampuni|hapo kwenu)\b/ },
   { kind: 'job', re: /\b(am|i m|im|to|i) (apply|applying) for (a|an|the|any|your)( \w+){0,3} (jobs?|role|position|vacancy)\b/ },
 ];
 

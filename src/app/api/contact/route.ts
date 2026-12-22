@@ -9,6 +9,7 @@ import { normalisePhone } from '@/lib/phone-countries';
 import { enquiryTopicLabel } from '@/config/services';
 import { ATTRIBUTION_KEYS } from '@/lib/attribution';
 import { leadEventId } from '@/lib/conversion-id';
+import { careersIntake, refusedApplication } from '@/lib/intake';
 
 // Phone is required: the acknowledgement goes out on WhatsApp as well as email, and the team
 // calls back on it. Numbers are stored in international form (+254712345678).
@@ -101,6 +102,10 @@ export async function POST(req: NextRequest) {
       }
     }
     if (kind !== 'lead') {
+      // Applications only while an intake is open in ERP (src/lib/intake.ts): nothing is stored or
+      // sent otherwise, and the form tells the visitor where open intakes are listed.
+      const refused = refusedApplication(kind, data.service === 'job', await careersIntake());
+      if (refused) return NextResponse.json({ error: 'intake_closed', kind: refused }, { status: 409 });
       const app = await prisma.application.create({
         data: { kind, name: data.name, email: data.email, phone: data.phone, service: data.service || null, message: data.message, form: data.source },
         select: { id: true },

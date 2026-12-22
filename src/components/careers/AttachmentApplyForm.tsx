@@ -72,6 +72,9 @@ export function AttachmentApplyForm() {
       if (res.ok) {
         setSent(true);
         reset();
+      } else if (res.status === 409) {
+        // The intake closed after this page was loaded.
+        toast.error('This intake has just closed. The next one will be listed on our careers page.');
       } else {
         toast.error(`We could not send your application. Please email ${SITE.emails.careers} instead.`);
       }
