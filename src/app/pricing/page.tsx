@@ -196,7 +196,7 @@ export default async function PricingPage() {
               {packs.length > 0 && (
                 <div className="mt-8">
                   <h3 className="font-display text-lg font-bold text-foreground">AI credit packs</h3>
-                  <p className="mt-1 text-muted-foreground">For videos, posters and Vera replies beyond your plan's allowance.</p>
+                  <p className="mt-1 text-muted-foreground">For videos, posters and Vera replies beyond your plan&apos;s allowance.</p>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {packs.map((p) => (
                       <li key={p.code} className="rounded-lg border border-border p-4">

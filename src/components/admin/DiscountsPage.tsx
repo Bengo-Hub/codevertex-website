@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
+import { useAuthedJson, useLoader } from '@/hooks/use-loader';
 import {
   BadgePercent, Plus, Pencil, Trash2, RefreshCw, ToggleLeft, ToggleRight, CalendarDays, Sparkles,
 } from 'lucide-react';
@@ -61,9 +62,19 @@ const EMPTY_FORM = {
   active: true,
 };
 
+const NO_COHORTS: Cohort[] = [];
+
 export function DiscountsPage() {
-  const [data, setData] = useState<PageData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { data = null, loading, reload: load } = useLoader<PageData>('discounts', async () => {
+    try {
+      const res = await authedFetch('/api/admin/discounts');
+      if (!res.ok) throw new Error(`discounts fetch failed: ${res.status}`);
+      return (await res.json()) as PageData;
+    } catch (err) {
+      toast.error('Failed to load discount rules');
+      throw err;
+    }
+  });
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<DiscountRule | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
@@ -71,24 +82,7 @@ export function DiscountsPage() {
 
   // course + cohort dropdown state
   const [courses, setCourses] = useState<Course[]>([]);
-  const [cohorts, setCohorts] = useState<Cohort[]>([]);
-  const [cohortsLoading, setCohortsLoading] = useState(false);
   const [datesAutoFilled, setDatesAutoFilled] = useState(false);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await authedFetch('/api/admin/discounts');
-      if (!res.ok) throw new Error(`discounts fetch failed: ${res.status}`);
-      setData(await res.json());
-    } catch {
-      toast.error('Failed to load discount rules');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   // Load courses when modal opens
   useEffect(() => {
@@ -99,27 +93,15 @@ export function DiscountsPage() {
       .catch(() => {});
   }, [showModal]);
 
-  // Load cohorts when a course is selected
-  useEffect(() => {
-    if (!form.courseId) {
-      setCohorts([]);
-      return;
-    }
-    setCohortsLoading(true);
-    authedFetch(`/api/admin/cohorts?courseId=${form.courseId}`)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data: Cohort[]) => {
-        // Only show open/upcoming cohorts at the top; include all for editing
-        setCohorts(data);
-      })
-      .catch(() => {})
-      .finally(() => setCohortsLoading(false));
-  }, [form.courseId]);
+  // Cohorts of the selected course (all of them, so an edit can still pick a closed one).
+  // Only the current course's list is ever shown, never the last one's while loading.
+  const cohortsQuery = useAuthedJson<Cohort[]>(form.courseId ? `/api/admin/cohorts?courseId=${form.courseId}` : null);
+  const cohortsLoading = cohortsQuery.loading;
+  const cohorts = !form.courseId || cohortsLoading ? NO_COHORTS : cohortsQuery.data ?? NO_COHORTS;
 
   function openCreate() {
     setEditing(null);
     setForm({ ...EMPTY_FORM });
-    setCohorts([]);
     setDatesAutoFilled(false);
     setShowModal(true);
   }
@@ -139,7 +121,6 @@ export function DiscountsPage() {
       validUntil: rule.validUntil ? rule.validUntil.slice(0, 16) : '',
       active: rule.active,
     });
-    setCohorts([]);
     setDatesAutoFilled(false);
     setShowModal(true);
   }

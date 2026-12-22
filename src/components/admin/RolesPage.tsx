@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
+import { useLoader } from '@/hooks/use-loader';
 import { ShieldCheck, Lock, Plus, Pencil, Trash2, Users as UsersIcon, KeyRound, Eye } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminPageHeader } from './AdminPageHeader';
@@ -35,32 +36,29 @@ export function RolesPage() {
   const isDigitikaAdmin = hasBypassRole(currentUser?.roles, currentUser?.is_platform_owner, currentUser?.tenant_slug)
     || currentUser?.digitikaRole === 'digitika_admin';
 
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [groups, setGroups] = useState<PermissionGroup[]>([]);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<Role | null>(null);
   const [form, setForm] = useState({ ...EMPTY_FORM });
   const [saving, setSaving] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const { data, loading, reload: load } = useLoader('roles', async () => {
     try {
       const [rolesRes, permsRes] = await Promise.all([
         authedFetch('/api/admin/roles'),
         authedFetch('/api/admin/permissions'),
       ]);
       if (!rolesRes.ok || !permsRes.ok) throw new Error();
-      setRoles((await rolesRes.json()).roles ?? []);
-      setGroups((await permsRes.json()).groups ?? []);
-    } catch {
+      return {
+        roles: ((await rolesRes.json()).roles ?? []) as Role[],
+        groups: ((await permsRes.json()).groups ?? []) as PermissionGroup[],
+      };
+    } catch (err) {
       toast.error('Failed to load roles/permissions');
-    } finally {
-      setLoading(false);
+      throw err;
     }
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
+  });
+  const roles = data?.roles ?? [];
+  const groups = data?.groups ?? [];
 
   function openCreate() {
     setEditing(null);

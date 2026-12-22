@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
+import { useLoader } from '@/hooks/use-loader';
 import { Search, RefreshCw, ShieldCheck, CloudDownload, UserPlus, Copy, Check, Trash2, UserX } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminPageHeader } from './AdminPageHeader';
@@ -34,9 +35,7 @@ export function UsersPage() {
   // Digitika Admin who isn't also a platform owner would just get a 403 from auth-api).
   const canPurge = isPlatformOwnerBypass;
 
-  const [data, setData] = useState<PageData | null>(null);
   const [roles, setRoles] = useState<RoleOption[]>([]);
-  const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -48,21 +47,17 @@ export function UsersPage() {
   const [tempPassword, setTempPassword] = useState<{ email: string; password: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const usersUrl = `/api/admin/users?${new URLSearchParams({ page: String(page), ...(search ? { search } : {}) })}`;
+  const { data = null, loading, reload: load } = useLoader<PageData>(usersUrl, async () => {
     try {
-      const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}) });
-      const res = await authedFetch(`/api/admin/users?${params}`);
+      const res = await authedFetch(usersUrl);
       if (!res.ok) throw new Error(await res.text());
-      setData(await res.json());
-    } catch {
+      return (await res.json()) as PageData;
+    } catch (err) {
       toast.error('Failed to load users');
-    } finally {
-      setLoading(false);
+      throw err;
     }
-  }, [page, search]);
-
-  useEffect(() => { load(); }, [load]);
+  });
 
   useEffect(() => {
     authedFetch('/api/admin/roles')

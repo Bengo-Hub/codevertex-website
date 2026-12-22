@@ -1,7 +1,8 @@
 'use client';
 
 import { displayEmail } from '@/lib/learner-rules';
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { Search, RefreshCw, Plus, Pencil, GraduationCap, Trash2, KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -31,8 +32,6 @@ interface Student {
 interface PageData { total: number; page: number; pages: number; items: Student[] }
 
 export function StudentsPage() {
-  const [data, setData] = useState<PageData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<string | 'new' | null>(null);
@@ -40,15 +39,8 @@ export function StudentsPage() {
   const [deleting, setDeleting] = useState<Student | null>(null);
   const [resending, setResending] = useState<Student | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}) });
-    const res = await authedFetch(`/api/admin/students?${params}`);
-    setData(res.ok ? await res.json() : null);
-    setLoading(false);
-  }, [page, search]);
-
-  useEffect(() => { load(); }, [load]);
+  const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}) });
+  const { data = null, loading, reload: load } = useAuthedJson<PageData>(`/api/admin/students?${params}`);
 
   async function confirmDelete() {
     if (!deleting) return;

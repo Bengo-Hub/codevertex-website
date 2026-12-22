@@ -104,7 +104,8 @@ export function StudentAchievementsPanel({
     setLoading(false);
   }, [studentId, courseId]);
 
-  useEffect(() => { load(); }, [load]);
+  // Deferred a tick so the effect body itself sets no state (same as CareerPathsPanel)
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   async function act(key: string, body: Record<string, unknown>, ok: string) {
     setBusy(key);

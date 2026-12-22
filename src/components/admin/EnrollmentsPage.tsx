@@ -1,7 +1,8 @@
 'use client';
 
 import { displayEmail } from '@/lib/learner-rules';
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { Search, RefreshCw, Plus, Landmark, Eye, Trash2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { EnrollmentDetailModal } from './EnrollmentDetailModal';
@@ -43,8 +44,6 @@ interface Response {
 const STATUS_OPTIONS = ['', 'pending', 'succeeded', 'failed', 'refunded'];
 
 export function EnrollmentsPage() {
-  const [data, setData] = useState<Response | null>(null);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
@@ -54,20 +53,13 @@ export function EnrollmentsPage() {
   const [editingStudent, setEditingStudent] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<Enrollment | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      page: String(page),
-      limit: '20',
-      ...(search ? { search } : {}),
-      ...(status ? { status } : {}),
-    });
-    const res = await authedFetch(`/api/admin/enrollments?${params}`);
-    setData(res.ok ? await res.json() : null);
-    setLoading(false);
-  }, [page, search, status]);
-
-  useEffect(() => { load(); }, [load]);
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: '20',
+    ...(search ? { search } : {}),
+    ...(status ? { status } : {}),
+  });
+  const { data = null, loading, reload: load } = useAuthedJson<Response>(`/api/admin/enrollments?${params}`);
 
   async function updateStatus(id: string, newStatus: string) {
     const res = await authedFetch(`/api/admin/enrollments/${id}`, {

@@ -3,6 +3,7 @@
 import { GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/lib/store/auth-store';
+import Link from 'next/link';
 
 export interface LearnerOption {
   id: string;
@@ -56,7 +57,7 @@ export function LearnGate({ courseId, courseName, signedIn, options, message, ha
             </p>
             <Button size="lg" className="w-full" onClick={() => login(`/digitika/${courseId}/learn`, 'student')}>Sign in</Button>
             <p className="text-sm text-muted-foreground">
-              Parent or guardian without an account? <a href="/digitika/parent" className="font-semibold text-primary underline underline-offset-2">Get a one-time code</a>, then open the course from your child&apos;s page.
+              Parent or guardian without an account? <Link href="/digitika/parent" className="font-semibold text-primary underline underline-offset-2">Get a one-time code</Link>, then open the course from your child&apos;s page.
             </p>
           </section>
         ) : (

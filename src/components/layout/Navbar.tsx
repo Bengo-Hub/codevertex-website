@@ -196,7 +196,10 @@ function UserMenu() {
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // The mobile menu belongs to the page it was opened on: a new path closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const mobileOpen = openOn === pathname;
+  const setMobileOpen = (open: boolean) => setOpenOn(open ? pathname : null);
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const signInOptions = useSignInOptions();
   const isStaff = canAccessAdminPanel(user);
@@ -206,8 +209,6 @@ export function Navbar() {
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
-
-  useEffect(() => setMobileOpen(false), [pathname]);
 
   return (
     <>

@@ -76,9 +76,9 @@ test('Python still loads when pyodide.js assigns its module object before the fu
   const win = { HTMLIFrameElement } as unknown as { loadPyodide: unknown };
   install(win);
   const ran: string[] = [];
-  const module = { loadPyodide: async () => ({ runPython: (code: string) => ran.push(code) }) };
-  win.loadPyodide = module;
-  win.loadPyodide = (win.loadPyodide as typeof module).loadPyodide;
+  const pyodideModule = { loadPyodide: async () => ({ runPython: (code: string) => ran.push(code) }) };
+  win.loadPyodide = pyodideModule;
+  win.loadPyodide = (win.loadPyodide as typeof pyodideModule).loadPyodide;
   await (win.loadPyodide as () => Promise<unknown>)();
   assert.equal(ran.length, 1);
   assert.match(ran[0], /sys\.monitoring/);

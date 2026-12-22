@@ -3,8 +3,8 @@
 'use client';
 import { useTheme } from 'next-themes';
 import { Sun, Moon } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useMounted } from '@/hooks/use-loader';
 
 interface ThemeToggleProps {
   className?: string;
@@ -12,10 +12,8 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Avoid hydration mismatch — only render after mount
-  useEffect(() => setMounted(true), []);
+  // Avoid a hydration mismatch: the theme is only known in the browser
+  const mounted = useMounted();
 
   if (!mounted) {
     return <div className="w-9 h-9 rounded-full bg-secondary border border-border" aria-hidden="true" />;

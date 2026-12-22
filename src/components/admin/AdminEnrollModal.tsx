@@ -62,6 +62,7 @@ interface Props {
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
+const NO_STUDENTS: StudentOption[] = [];
 
 export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props) {
   const [courses, setCourses] = useState<CourseOption[]>([]);
@@ -73,11 +74,10 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
   // Student: search existing, or switch to "new student" mode.
   const [mode, setMode] = useState<'search' | 'new'>('search');
   const [studentQuery, setStudentQuery] = useState('');
-  const [studentResults, setStudentResults] = useState<StudentOption[]>([]);
-  const [searching, setSearching] = useState(false);
+  const [found, setFound] = useState<{ q: string; items: StudentOption[] }>({ q: '', items: [] });
   const [selectedStudent, setSelectedStudent] = useState<StudentOption | null>(null);
   // A student already on record under the email typed for a "new" one.
-  const [emailMatch, setEmailMatch] = useState<StudentOption | null>(null);
+  const [matched, setMatched] = useState<{ email: string; hit: StudentOption | null }>({ email: '', hit: null });
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -187,24 +187,22 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
       .catch(() => setCourses([]));
   }, []);
 
-  // Prefill amount whenever the course changes.
-  useEffect(() => {
-    if (selectedCourse) setTotalAmount(selectedCourse.price);
-    setPaymentPlan('upfront');
+  // A new course resets the plan, cohort and code and prices the enrolment at the course price;
+  // a code then sets the discounted total, and removing it puts the course price back.
+  // Adjusted while rendering (React's pattern for state that follows other state), not in an effect.
+  const [pricedFor, setPricedFor] = useState({ course: selectedCourse, discount });
+  if (pricedFor.course !== selectedCourse || pricedFor.discount !== discount) {
+    const courseChanged = pricedFor.course !== selectedCourse;
+    setPricedFor({ course: selectedCourse, discount });
+    if (courseChanged) {
+      setPaymentPlan('upfront');
+      setCohortId('');
+      setCohorts([]);
+      discountState.clear();
+    }
+    if (selectedCourse) setTotalAmount(!courseChanged && discount ? discount.discountedTotal : selectedCourse.price);
     setPaidAmount('');
-    setCohortId('');
-    setCohorts([]);
-    discountState.clear();
-    // discountState is a fresh object each render; only a course change should reset it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCourse]);
-
-  // A code sets the total to the discounted price; removing it puts the course price back.
-  useEffect(() => {
-    if (!selectedCourse) return;
-    setTotalAmount(discount ? discount.discountedTotal : selectedCourse.price);
-    setPaidAmount('');
-  }, [discount, selectedCourse]);
+  }
 
   // Load cohorts for the selected course.
   useEffect(() => {
@@ -215,49 +213,46 @@ export function AdminEnrollModal({ initialStudentId, onClose, onCreated }: Props
       .catch(() => setCohorts([]));
   }, [courseId]);
 
-  // Debounced student search.
+  // Debounced student search. Each answer remembers the query it was for, so results and the
+  // spinner are worked out while rendering and the effect only ever sets state from its timer.
+  const searchOn = mode === 'search' && studentQuery.trim().length >= 2;
+  const studentResults = searchOn && found.q === studentQuery ? found.items : NO_STUDENTS;
+  const searching = searchOn && found.q !== studentQuery;
   useEffect(() => {
-    if (mode !== 'search' || studentQuery.trim().length < 2) {
-      setStudentResults([]);
-      return;
-    }
-    setSearching(true);
+    if (!searchOn) return;
     const handle = setTimeout(() => {
       authedFetch(`/api/admin/students?search=${encodeURIComponent(studentQuery)}&limit=6`)
         .then((r) => r.json())
-        .then((json) => setStudentResults(json.items ?? []))
-        .catch(() => setStudentResults([]))
-        .finally(() => setSearching(false));
+        .then((json) => setFound({ q: studentQuery, items: json.items ?? [] }))
+        .catch(() => setFound({ q: studentQuery, items: [] }));
     }, 300);
     return () => clearTimeout(handle);
-  }, [studentQuery, mode]);
+  }, [studentQuery, searchOn]);
 
   // A "new" student whose email is already on record should be that student, not a second one.
+  const typedEmail = email.trim().toLowerCase();
+  const emailCheckOn = mode === 'new' && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(typedEmail);
+  const emailMatch = emailCheckOn && matched.email === typedEmail ? matched.hit : null;
   useEffect(() => {
-    const typed = email.trim().toLowerCase();
-    if (mode !== 'new' || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(typed)) {
-      setEmailMatch(null);
-      return;
-    }
+    if (!emailCheckOn) return;
     const handle = setTimeout(() => {
-      authedFetch(`/api/admin/students?search=${encodeURIComponent(typed)}&limit=5`)
+      authedFetch(`/api/admin/students?search=${encodeURIComponent(typedEmail)}&limit=5`)
         .then((r) => r.json())
         .then((json) => {
-          const hit = (json.items ?? []).find((s: StudentOption) => s.email.toLowerCase() === typed);
-          setEmailMatch(hit ?? null);
+          const hit = (json.items ?? []).find((s: StudentOption) => s.email.toLowerCase() === typedEmail);
+          setMatched({ email: typedEmail, hit: hit ?? null });
         })
-        .catch(() => setEmailMatch(null));
+        .catch(() => setMatched({ email: typedEmail, hit: null }));
     }, 400);
     return () => clearTimeout(handle);
-  }, [email, mode]);
+  }, [typedEmail, emailCheckOn]);
 
   // The student's guardian on record is the starting point; the admin can correct it.
+  // Clearing the query and leaving "new" mode also clears the results and the email match.
   function chooseStudent(s: StudentOption) {
     setSelectedStudent(s);
     setMode('search');
-    setStudentResults([]);
     setStudentQuery('');
-    setEmailMatch(null);
     setDob('');
     setGuardianName(s.guardianName ?? '');
     setGuardianEmail(s.guardianEmail ?? '');

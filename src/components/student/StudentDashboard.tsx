@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useLoader } from '@/hooks/use-loader';
 import {
   Award,
   Bell,
@@ -13,12 +14,9 @@ import {
   GraduationCap,
   Loader2,
   Lock,
-  Mail,
   AlertCircle,
   PlayCircle,
-  Phone,
   Search,
-  Sparkles,
   Target,
   Trophy,
   XCircle,
@@ -33,6 +31,7 @@ import { formatCurrency } from '@/lib/utils';
 import { authedFetch } from '@/lib/auth/authed-fetch';
 import { MyPaths } from '@/components/digitika/paths/MyPaths';
 import type { LearnerPath } from '@/lib/path-progress';
+import Link from 'next/link';
 
 /** What the API sends: every enrolment, newest first. */
 type StudentPayload = Omit<StudentData, 'enrollment'> & { enrollments: NonNullable<StudentData['enrollment']>[] };
@@ -151,6 +150,19 @@ async function fetchCourseContent(studentId: string, courseId: string): Promise<
   return result;
 }
 
+/** First lesson that is neither completed nor locked, in curriculum order. */
+function firstOpenLesson(content: CourseContent | null) {
+  if (!content) return null;
+  for (const courseModule of content.modules) {
+    for (const lesson of courseModule.lessons) {
+      if (!lesson.completedAt && !lesson.locked) {
+        return { ...lesson, moduleTitle: courseModule.title };
+      }
+    }
+  }
+  return null;
+}
+
 function formatDuration(totalSeconds: number): string {
   if (totalSeconds <= 0) return '0 min';
   const hrs = Math.floor(totalSeconds / 3600);
@@ -202,8 +214,6 @@ export function StudentDashboard() {
   // Signed in, but this account has no student record here (and is nobody's guardian).
   const [noEnrollment, setNoEnrollment] = useState(false);
 
-  const [content, setContent] = useState<CourseContent | null>(null);
-  const [contentLoading, setContentLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -240,24 +250,15 @@ export function StudentDashboard() {
   }, [data?.student, setIdentity]);
 
   // Real curriculum + accurate progress — reuses the same endpoint the learn page uses.
-  useEffect(() => {
-    if (!data?.student || !data.enrollment) return;
-    let cancelled = false;
-    setContentLoading(true);
-    fetchCourseContent(data.student.id, data.enrollment.courseId)
-      .then((result) => {
-        if (!cancelled) setContent(result);
-      })
-      .catch(() => {
-        if (!cancelled) setContent(null);
-      })
-      .finally(() => {
-        if (!cancelled) setContentLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [data?.student, data?.enrollment]);
+  // Only the chosen course's content is shown, never the last course's while it loads.
+  const contentStudentId = data?.student?.id;
+  const contentCourseId = data?.enrollment?.courseId;
+  const contentQuery = useLoader<CourseContent | null>(
+    contentStudentId && contentCourseId ? `${contentStudentId}|${contentCourseId}` : null,
+    () => fetchCourseContent(contentStudentId as string, contentCourseId as string).catch(() => null),
+  );
+  const contentLoading = contentQuery.loading;
+  const content = contentLoading ? null : contentQuery.data ?? null;
 
   const stats = useMemo(() => {
     if (!data) return null;
@@ -293,17 +294,7 @@ export function StudentDashboard() {
   }, [content]);
 
   // First lesson that isn't completed and isn't locked, in curriculum order — "resume where you left off".
-  const nextLesson = useMemo(() => {
-    if (!content) return null;
-    for (const courseModule of content.modules) {
-      for (const lesson of courseModule.lessons) {
-        if (!lesson.completedAt && !lesson.locked) {
-          return { ...lesson, moduleTitle: courseModule.title };
-        }
-      }
-    }
-    return null;
-  }, [content]);
+  const nextLesson = firstOpenLesson(content);
 
   // Merge lesson-completion + quiz-attempt timestamps into one real activity timeline.
   const recentActivity = useMemo(() => {
@@ -361,9 +352,9 @@ export function StudentDashboard() {
           <p className="mt-2 text-sm text-muted-foreground">
             We could not find a Digitika enrollment for this account. Sign in with the email you enrolled with, or browse our courses.
           </p>
-          <a href="/digitika#courses" className="mt-5 inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:opacity-90">
+          <Link href="/digitika#courses" className="mt-5 inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:opacity-90">
             Browse courses
-          </a>
+          </Link>
         </div>
       </main>
     );
@@ -406,10 +397,7 @@ export function StudentDashboard() {
           <span className="font-semibold text-foreground">Course</span>
           <select
             value={data.enrollment?.courseId ?? ''}
-            onChange={(e) => {
-              setContent(null);
-              setCourseId(e.target.value);
-            }}
+            onChange={(e) => setCourseId(e.target.value)}
             className="h-11 min-w-0 max-w-full rounded-xl border border-border bg-card px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
           >
             {payload.enrollments.map((e) => (
@@ -487,6 +475,8 @@ function findNextDueInstallment(installments: Installment[]) {
 
 function PaymentDueBanner({ data }: { data: StudentData }) {
   const { setActiveSection } = useStudentSection();
+  // Read once when the banner first shows, so a re-render never changes the day count.
+  const [now] = useState(() => Date.now());
   if (!data.enrollment || data.enrollment.installments.length === 0) return null;
 
   const nextDue = findNextDueInstallment(data.enrollment.installments);
@@ -494,7 +484,7 @@ function PaymentDueBanner({ data }: { data: StudentData }) {
 
   const isOverdue = nextDue.status === 'overdue';
   const daysUntilDue = nextDue.dueDate
-    ? Math.ceil((new Date(nextDue.dueDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+    ? Math.ceil((new Date(nextDue.dueDate).getTime() - now) / (1000 * 60 * 60 * 24))
     : null;
 
   return (
@@ -719,7 +709,7 @@ function OverviewSection({
             </button>
           </div>
           {scheduleItems.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nothing scheduled — you're all caught up.</p>
+            <p className="text-sm text-muted-foreground">Nothing scheduled — you&apos;re all caught up.</p>
           ) : (
             <ul className="space-y-2">
               {scheduleItems.map((item) => (
@@ -941,7 +931,7 @@ function CourseSection({
                   ))}
                 </div>
               ) : !content || content.modules.length === 0 ? (
-                <p className="text-sm text-muted-foreground">Curriculum for this course hasn't been published yet.</p>
+                <p className="text-sm text-muted-foreground">Curriculum for this course hasn&apos;t been published yet.</p>
               ) : (
                 <div className="space-y-5">
                   {content.modules.map((courseModule) => (

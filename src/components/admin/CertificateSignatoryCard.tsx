@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { FileText, Loader2, PenLine, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { authedFetch } from '@/lib/auth/authed-fetch';
@@ -24,24 +25,22 @@ const MAX_BYTES = 300 * 1024;
 
 /** Who signs certificates: name, title and signature image, with a sample PDF to check the result. */
 export function CertificateSignatoryCard() {
-  const [view, setView] = useState<SignatoryView | null>(null);
+  const { data: loaded, reload: load } = useAuthedJson<SignatoryView>('/api/admin/certificates/signatory');
+  const view = loaded ?? null;
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const load = useCallback(async () => {
-    const res = await authedFetch('/api/admin/certificates/signatory');
-    if (!res.ok) return;
-    const v = (await res.json()) as SignatoryView;
-    setView(v);
-    setName(v.name);
-    setTitle(v.title);
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  // Each fresh load (first open, after a save) resets the fields to what is stored.
+  const [shownView, setShownView] = useState<SignatoryView | undefined>(undefined);
+  if (loaded !== shownView) {
+    setShownView(loaded);
+    if (loaded) {
+      setName(loaded.name);
+      setTitle(loaded.title);
+    }
+  }
 
   async function save(body: Record<string, unknown>, done: string) {
     setBusy(true);

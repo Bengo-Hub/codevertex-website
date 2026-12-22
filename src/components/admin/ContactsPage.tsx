@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
 import { Search, Trash2, MessageCircle, Mail, RotateCw } from 'lucide-react';
+import { useLoader } from '@/hooks/use-loader';
 import { enquiryTopicLabel } from '@/config/services';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -26,8 +27,6 @@ interface PageData { total: number; page: number; pages: number; items: Contact[
 const KIND_LABEL: Record<string, string> = { attachment: 'Attachment', job: 'Job enquiry', service_offer: 'Service offer' };
 
 export function ContactsPage() {
-  const [data, setData] = useState<PageData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -37,19 +36,15 @@ export function ContactsPage() {
   const [view, setView] = useState<'enquiries' | 'applications'>('enquiries');
   const base = view === 'enquiries' ? '/api/admin/contacts' : '/api/admin/applications';
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}) });
-    const res = await authedFetch(`${base}?${params}`);
+  const url = `${base}?${new URLSearchParams({ page: String(page), ...(search ? { search } : {}) })}`;
+  const { data = null, loading, reload: load } = useLoader(url, async () => {
+    const res = await authedFetch(url);
     const body = res.ok ? ((await res.json()) as PageData) : null;
     if (body && view === 'applications') {
       body.items = (body.items as (Contact & { kind?: string })[]).map((a) => ({ ...a, source: KIND_LABEL[a.kind ?? ''] ?? a.kind ?? '' }));
     }
-    setData(body);
-    setLoading(false);
-  }, [page, search, base, view]);
-
-  useEffect(() => { load(); }, [load]);
+    return body;
+  });
 
   async function confirmDelete() {
     if (!deleting) return;

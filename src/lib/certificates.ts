@@ -126,11 +126,11 @@ export async function issueCertificate(
 
 /** Lessons done against lessons in the course, in one round trip each. Extra modules are optional. */
 export async function lessonCompletion(studentId: string, courseId: string) {
-  const module = { courseId, NOT: { title: { startsWith: EXTRA_MODULE_PREFIX } } };
+  const coreModule = { courseId, NOT: { title: { startsWith: EXTRA_MODULE_PREFIX } } };
   const [total, done] = await Promise.all([
-    prisma.lesson.count({ where: { module } }),
+    prisma.lesson.count({ where: { module: coreModule } }),
     prisma.lessonProgress.count({
-      where: { studentUserId: studentId, completedAt: { not: null }, lesson: { module } },
+      where: { studentUserId: studentId, completedAt: { not: null }, lesson: { module: coreModule } },
     }),
   ]);
   return { total, done, complete: total > 0 && done >= total };

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { RefreshCw, Pencil, X, Search, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { formatCurrency } from '@/lib/utils';
@@ -314,9 +315,11 @@ function emptyCourse(categoryId: string): Course {
 const KNOWN_COVERS = [...new Set(Object.values(COURSE_COVER_IMAGES))].sort();
 
 function CoverField({ value, fallback, onChange }: { value: string; fallback: string | null; onChange: (v: string) => void }) {
-  const [broken, setBroken] = useState(false);
+  // Remembers which image failed, so a new path is tried again.
+  const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
   const shown = value.trim() || fallback;
-  useEffect(() => { setBroken(false); }, [shown]);
+  const broken = brokenSrc !== null && brokenSrc === shown;
+  const setBroken = (failed: boolean) => setBrokenSrc(failed ? shown : null);
   return (
     <div className="col-span-2">
       <label className="block text-xs font-medium text-muted-foreground mb-1">Cover image (/images/... path or https URL)</label>
@@ -1010,9 +1013,10 @@ export function CourseEditorPage({ courseId, categoryId }: { courseId?: string; 
 
 // ── Main CoursesPage ───────────────────────────────────────────────────────
 
+const NO_COURSES: Course[] = [];
+const NO_CATEGORIES: AdminCategory[] = [];
+
 export function CoursesPage() {
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [loading, setLoading] = useState(true);
   const [includeInactive, setIncludeInactive] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
@@ -1020,26 +1024,23 @@ export function CoursesPage() {
   const router = useRouter();
   const [toggling, setToggling] = useState<string | null>(null);
   const [view, setView] = useState<'courses' | 'categories' | 'paths'>('courses');
-  const [categories, setCategories] = useState<AdminCategory[]>([]);
   const canManage = useCanManageCourses();
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({ includeInactive: String(includeInactive) });
-    const res = await authedFetch(`/api/admin/courses?${params}`);
-    setCourses(res.ok ? await res.json() : []);
-    setLoading(false);
-  }, [includeInactive]);
+  const coursesQuery = useAuthedJson<Course[]>(`/api/admin/courses?${new URLSearchParams({ includeInactive: String(includeInactive) })}`);
+  const courses = coursesQuery.data ?? NO_COURSES;
+  const { loading, reload: load } = coursesQuery;
+  const categoriesQuery = useAuthedJson<AdminCategory[]>('/api/admin/course-categories');
+  const categories = categoriesQuery.data ?? NO_CATEGORIES;
+  const loadCategories = categoriesQuery.reload;
 
-  const loadCategories = useCallback(async () => {
-    const res = await authedFetch('/api/admin/course-categories');
-    if (res.ok) setCategories(await res.json());
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { loadCategories(); }, [loadCategories]);
   const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? placeholderCategory(id).name;
-  useEffect(() => { setPage(1); }, [search, categoryFilter, includeInactive]);
+  // A new search or filter starts again at page 1 (adjusted while rendering, not in an effect).
+  const filterKey = `${search}|${categoryFilter}|${includeInactive}`;
+  const [pagedFor, setPagedFor] = useState(filterKey);
+  if (pagedFor !== filterKey) {
+    setPagedFor(filterKey);
+    setPage(1);
+  }
 
   async function toggleField(courseId: string, field: 'featured' | 'isActive' | 'installmentsEnabled', current: boolean) {
     setToggling(courseId);

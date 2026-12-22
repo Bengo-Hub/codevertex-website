@@ -50,8 +50,8 @@ export function PaymentSuccessClient() {
   const searchParams = useSearchParams();
   const { login } = useAuth();
   const [summary, setSummary] = useState<EnrollmentSummary | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [summaryLoading, setLoading] = useState(true);
+  const [loadError, setError] = useState<string | null>(null);
   const [payingInst, setPayingInst] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -59,21 +59,18 @@ export function PaymentSuccessClient() {
   // Fallback to ?reference_id= and ?status= for direct portal links
   const referenceId = searchParams.get('reference') ?? searchParams.get('reference_id');
 
+  // A missing or malformed reference is known while rendering; only a good one is fetched.
+  const enrollmentId = referenceId?.match(/^DGT-(\d+)-/)?.[1] ?? null;
+  const referenceError = !referenceId
+    ? 'No payment reference found. If you completed payment, check your email for confirmation.'
+    : !enrollmentId
+      ? 'Invalid payment reference.'
+      : null;
+  const error = referenceError ?? loadError;
+  const loading = referenceError ? false : summaryLoading;
+
   useEffect(() => {
-    if (!referenceId) {
-      setError('No payment reference found. If you completed payment, check your email for confirmation.');
-      setLoading(false);
-      return;
-    }
-
-    const match = referenceId.match(/^DGT-(\d+)-/);
-    if (!match) {
-      setError('Invalid payment reference.');
-      setLoading(false);
-      return;
-    }
-
-    const enrollmentId = match[1];
+    if (!referenceId || !enrollmentId) return;
 
     const loadSummary = () =>
       fetch(`/api/enrollments/${enrollmentId}/summary?reference=${encodeURIComponent(referenceId)}`)
@@ -96,7 +93,7 @@ export function PaymentSuccessClient() {
     };
 
     run();
-  }, [referenceId]);
+  }, [referenceId, enrollmentId]);
 
   function copyPageLink() {
     const url = typeof window !== 'undefined' ? window.location.href : '';

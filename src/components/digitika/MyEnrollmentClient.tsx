@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { GraduationCap, Search, AlertCircle, ArrowRight, BookOpen } from 'lucide-react';
 import { SITE } from '@/lib/constants';
+import Link from 'next/link';
 
 export function MyEnrollmentClient() {
   const router = useRouter();
@@ -143,7 +144,7 @@ export function MyEnrollmentClient() {
                 <span className="text-primary mt-0.5">•</span>
                 <span>
                   Parent or guardian?{' '}
-                  <a href="/digitika/parent" className="text-primary underline underline-offset-2">Open the parent portal</a>{' '}
+                  <Link href="/digitika/parent" className="text-primary underline underline-offset-2">Open the parent portal</Link>{' '}
                   to follow progress and pay fees with a one-time code.
                 </span>
               </li>

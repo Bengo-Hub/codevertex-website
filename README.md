@@ -22,7 +22,10 @@ Next.js 16 (App Router), React 19, Tailwind CSS 4, Prisma 7 on PostgreSQL, pnpm.
 ## Where things live
 
 - Products, services and contact topics: `src/config/services.ts` (one list for every page, the footer,
-  the contact form and `/api/catalog`).
+  the contact form and `/api/catalog`). `POWER_SUITE` holds the 14 suite products; Maskani and VexMail
+  are `STANDALONE_PRODUCTS`, listed on their own; `ALL_PRODUCTS` is both.
+- Loading data in a client component: `src/hooks/use-loader.ts` (`useAuthedJson` for a signed-in GET,
+  `useLoader` for anything else). It keeps setState out of effect bodies, which the lint rule requires.
 - Design tokens and rules: `docs/ux-ui.md`. Photo sources: `docs/image-credits.md`.
 - Integrations (treasury, SSO, notifications, catalogue): `docs/integrations.md`.
 - Architecture and schema: `docs/architecture.md`, `prisma/schema.prisma`.
@@ -41,7 +44,8 @@ pnpm exec prisma db push
 pnpm dev                      # http://localhost:3000
 ```
 
-Checks before a commit: `pnpm typecheck`, `pnpm test`, `pnpm build`.
+Checks before a commit: `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`. CI runs the first
+three; a lint error fails the build, warnings do not.
 
 ## Deployment
 

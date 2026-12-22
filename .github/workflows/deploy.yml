@@ -30,10 +30,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Lint is intentionally not wired in yet: there's no eslint.config.js/mjs in this
-      # repo (ESLint 10 requires flat config, ESLint v9+), so `pnpm lint` fails outright
-      # regardless of the code. Add it back once that config exists.
-
       - name: Generate Prisma client
         # Needed for typecheck — Prisma model types don't exist until generated.
         # No real DB needed for `generate`, only for `migrate`.
@@ -43,6 +39,11 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
+
+      # eslint.config.mjs (Next core web vitals and TypeScript rules). Errors fail the
+      # build; warnings are reported only.
+      - name: Lint
+        run: pnpm lint
 
       # Unit tests (node:test via tsx). The DB integration tests in
       # tests/db.integration.test.ts skip unless TEST_DATABASE_URL is set.

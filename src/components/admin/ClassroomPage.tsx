@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, useEffect, useState, useCallback } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { ProjectsTab } from './ProjectsTab';
 import { StudentAchievementsPanel } from './StudentAchievementsPanel';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -160,21 +161,12 @@ export function ClassroomPage() {
 // ── Announcements ────────────────────────────────────────────────────────
 
 function AnnouncementsTab({ courseId }: { courseId: string }) {
-  const [items, setItems] = useState<Announcement[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, reload: load } = useAuthedJson<{ announcements: Announcement[] }>(`/api/admin/courses/${courseId}/announcements`);
+  const items = data?.announcements ?? [];
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [saving, setSaving] = useState(false);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await authedFetch(`/api/admin/courses/${courseId}/announcements`);
-    if (res.ok) setItems((await res.json()).announcements);
-    setLoading(false);
-  }, [courseId]);
-
-  useEffect(() => { load(); }, [load]);
 
   async function post() {
     if (!title.trim() || !body.trim()) return;
@@ -271,19 +263,10 @@ function AnnouncementsTab({ courseId }: { courseId: string }) {
 // ── Q&A ───────────────────────────────────────────────────────────────────
 
 function QaTab({ courseId }: { courseId: string }) {
-  const [threads, setThreads] = useState<Thread[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, reload: load } = useAuthedJson<{ threads: Thread[] }>(`/api/admin/courses/${courseId}/threads`);
+  const threads = data?.threads ?? [];
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await authedFetch(`/api/admin/courses/${courseId}/threads`);
-    if (res.ok) setThreads((await res.json()).threads);
-    setLoading(false);
-  }, [courseId]);
-
-  useEffect(() => { load(); }, [load]);
 
   async function togglePin(id: string, pinned: boolean) {
     await authedFetch(`/api/admin/threads/${id}`, {
@@ -386,18 +369,12 @@ function QaTab({ courseId }: { courseId: string }) {
 // ── Grades ────────────────────────────────────────────────────────────────
 
 function GradesTab({ courseId }: { courseId: string }) {
-  const [roster, setRoster] = useState<RosterRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const grades = useAuthedJson<{ roster: RosterRow[] }>(`/api/admin/courses/${courseId}/grades`);
+  const roster = grades.data?.roster ?? [];
+  // A reload after an award keeps the table on screen (the open row stays open).
+  const loading = grades.loading && grades.data === undefined;
+  const load = grades.reload;
   const [openId, setOpenId] = useState<string | null>(null);
-
-  const load = useCallback(async (quiet = false) => {
-    if (!quiet) setLoading(true);
-    const res = await authedFetch(`/api/admin/courses/${courseId}/grades`);
-    if (res.ok) setRoster((await res.json()).roster);
-    setLoading(false);
-  }, [courseId]);
-
-  useEffect(() => { load(); }, [load]);
 
   if (loading) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (roster.length === 0) {
@@ -480,7 +457,7 @@ function GradesTab({ courseId }: { courseId: string }) {
               {openId === r.studentId && (
                 <tr>
                   <td colSpan={4} className="p-0">
-                    <StudentAchievementsPanel studentId={r.studentId} courseId={courseId} progressPct={r.progressPct} onChanged={() => load(true)} />
+                    <StudentAchievementsPanel studentId={r.studentId} courseId={courseId} progressPct={r.progressPct} onChanged={load} />
                   </td>
                 </tr>
               )}

@@ -29,7 +29,7 @@ export function PlatformEcosystemMap() {
       {/* ── Services ─────────────────────────────────────────────── */}
       <div className="mb-3">
         <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">The products, and how they connect</p>
-        <p className="text-sm text-muted-foreground max-w-2xl">Every card below sits on top of the backbone above. "Talks to" lists the real, confirmed connections — not an aspirational diagram.</p>
+        <p className="text-sm text-muted-foreground max-w-2xl">Every card below sits on top of the backbone above. &ldquo;Talks to&rdquo; lists the real, confirmed connections — not an aspirational diagram.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {SERVICES.map((s) => (

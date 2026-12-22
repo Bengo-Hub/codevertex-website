@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { Search, Plus, Pencil, Trash2, MessageCircle, Mail } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { LeadFormModal } from './LeadFormModal';
@@ -29,23 +30,14 @@ interface PageData { total: number; page: number; pages: number; items: Lead[] }
 const STATUS_OPTIONS = ['', 'new', 'contacted', 'qualified', 'converted', 'lost'];
 
 export function LeadsPage() {
-  const [data, setData] = useState<PageData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [editing, setEditing] = useState<Lead | 'new' | null>(null);
   const [deleting, setDeleting] = useState<Lead | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}), ...(status ? { status } : {}) });
-    const res = await authedFetch(`/api/admin/leads?${params}`);
-    setData(res.ok ? await res.json() : null);
-    setLoading(false);
-  }, [page, search, status]);
-
-  useEffect(() => { load(); }, [load]);
+  const params = new URLSearchParams({ page: String(page), ...(search ? { search } : {}), ...(status ? { status } : {}) });
+  const { data = null, loading, reload: load } = useAuthedJson<PageData>(`/api/admin/leads?${params}`);
 
   async function updateStatus(id: string, newStatus: string) {
     const res = await authedFetch(`/api/admin/leads/${id}`, {

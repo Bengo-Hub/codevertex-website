@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Cookie, X } from 'lucide-react';
+import { useMounted } from '@/hooks/use-loader';
 
 const CONSENT_COOKIE = 'cv_cookie_consent';
 
@@ -18,11 +19,11 @@ function writeConsentCookie(value: 'accepted' | 'declined') {
 }
 
 export function CookieConsentBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setVisible(readConsentCookie() === null);
-  }, []);
+  // The cookie is only readable in the browser, so the banner waits for hydration.
+  // After that a choice hides it and "Cookie settings" shows it again.
+  const mounted = useMounted();
+  const [shown, setVisible] = useState<boolean | null>(null);
+  const visible = shown ?? (mounted && readConsentCookie() === null);
 
   function handleChoice(choice: 'accepted' | 'declined') {
     writeConsentCookie(choice);

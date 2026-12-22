@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { Plus, Pencil, Trash2, X, Eye, EyeOff, Images, MapPin, Calendar, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { AdminPageHeader } from './AdminPageHeader';
@@ -285,18 +286,9 @@ function EventForm({
 }
 
 export function ProjectsAdminPage() {
-  const [events, setEvents] = useState<ProjectEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: events = [], loading, reload: load } = useAuthedJson<ProjectEvent[]>('/api/admin/projects');
   const [editing, setEditing] = useState<ProjectEvent | 'new' | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ProjectEvent | null>(null);
-
-  const load = useCallback(async () => {
-    const res = await authedFetch('/api/admin/projects');
-    if (res.ok) setEvents(await res.json());
-    setLoading(false);
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   async function togglePublished(e: ProjectEvent) {
     const res = await authedFetch(`/api/admin/projects/${e.id}`, {

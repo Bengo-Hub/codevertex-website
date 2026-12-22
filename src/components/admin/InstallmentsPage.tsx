@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { RefreshCw, Bell, Landmark } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { DataTable, type Column } from './DataTable';
@@ -36,27 +37,18 @@ const STATUS_OPTIONS = ['', 'pending', 'reminded', 'paid', 'overdue'];
 const DAYS_OPTIONS = [7, 14, 30, 60, 90];
 
 export function InstallmentsPage() {
-  const [data, setData] = useState<PageData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState('');
   const [daysAhead, setDaysAhead] = useState(30);
   const [sending, setSending] = useState<string | null>(null);
   const [recording, setRecording] = useState<RecordPaymentTarget | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      page: String(page),
-      daysAhead: String(daysAhead),
-      ...(status ? { status } : {}),
-    });
-    const res = await authedFetch(`/api/admin/installments?${params}`);
-    setData(res.ok ? await res.json() : null);
-    setLoading(false);
-  }, [page, status, daysAhead]);
-
-  useEffect(() => { load(); }, [load]);
+  const params = new URLSearchParams({
+    page: String(page),
+    daysAhead: String(daysAhead),
+    ...(status ? { status } : {}),
+  });
+  const { data = null, loading, reload: load } = useAuthedJson<PageData>(`/api/admin/installments?${params}`);
 
   async function sendReminder(installmentId: string) {
     setSending(installmentId);

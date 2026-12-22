@@ -278,7 +278,7 @@ export function CourseDetailClient({ course, category, series, paths = [] }: Pro
                     <Award className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-foreground">You'll earn a certificate</p>
+                    <p className="text-sm font-bold text-foreground">You&apos;ll earn a certificate</p>
                     <p className="text-xs text-muted-foreground">It carries a link where any employer can check that it is genuine</p>
                   </div>
                 </div>

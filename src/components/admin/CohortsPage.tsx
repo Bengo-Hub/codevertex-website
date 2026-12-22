@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useLoader } from '@/hooks/use-loader';
 import { Plus, Pencil, Trash2, X, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { StatusBadge } from './StatusBadge';
@@ -52,10 +53,10 @@ const PAGE_SIZE = 15;
 
 const blankForm = { courseId: '', name: '', startDate: '', endDate: '', registrationFrom: '', registrationUntil: '', registrationExtDays: 0, maxSlots: 20, status: 'open' };
 
+const NO_COHORTS: Cohort[] = [];
+const NO_COURSES: Course[] = [];
+
 export function CohortsPage() {
-  const [cohorts, setCohorts] = useState<Cohort[]>([]);
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(blankForm);
   const [editId, setEditId] = useState<string | null>(null);
@@ -64,20 +65,27 @@ export function CohortsPage() {
   const [filterStatus, setFilterStatus] = useState('');
   const [page, setPage] = useState(1);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams(filterCourse ? { courseId: filterCourse } : {});
+  const cohortsUrl = `/api/admin/cohorts?${new URLSearchParams(filterCourse ? { courseId: filterCourse } : {})}`;
+  const { data, loading, reload: load } = useLoader(cohortsUrl, async () => {
     const [cohortsRes, coursesRes] = await Promise.all([
-      authedFetch(`/api/admin/cohorts?${params}`),
+      authedFetch(cohortsUrl),
       authedFetch('/api/admin/courses?includeInactive=true'),
     ]);
-    setCohorts(cohortsRes.ok ? await cohortsRes.json() : []);
-    setCourses(coursesRes.ok ? await coursesRes.json() : []);
-    setLoading(false);
-  }, [filterCourse]);
+    return {
+      cohorts: (cohortsRes.ok ? await cohortsRes.json() : []) as Cohort[],
+      courses: (coursesRes.ok ? await coursesRes.json() : []) as Course[],
+    };
+  });
+  const cohorts = data?.cohorts ?? NO_COHORTS;
+  const courses = data?.courses ?? NO_COURSES;
 
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { setPage(1); }, [filterCourse, filterStatus]);
+  // A new filter starts again at page 1 (adjusted while rendering, not in an effect).
+  const filterKey = `${filterCourse}|${filterStatus}`;
+  const [pagedFor, setPagedFor] = useState(filterKey);
+  if (pagedFor !== filterKey) {
+    setPagedFor(filterKey);
+    setPage(1);
+  }
 
   function startEdit(cohort: Cohort) {
     setEditId(cohort.id);

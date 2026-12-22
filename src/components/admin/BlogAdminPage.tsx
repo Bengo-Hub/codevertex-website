@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useState } from 'react';
+import { useAuthedJson } from '@/hooks/use-loader';
 import { Plus, Pencil, Trash2, X, Eye, EyeOff, Newspaper } from 'lucide-react';
 import { AdminPageHeader } from './AdminPageHeader';
 import { toast } from 'sonner';
@@ -169,18 +170,8 @@ function PostForm({
 }
 
 export function BlogAdminPage() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: posts = [], loading, reload: load } = useAuthedJson<BlogPost[]>('/api/admin/blog?includeUnpublished=true');
   const [editing, setEditing] = useState<BlogPost | 'new' | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await authedFetch('/api/admin/blog?includeUnpublished=true');
-    if (res.ok) setPosts(await res.json());
-    setLoading(false);
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   async function togglePublished(post: BlogPost) {
     const res = await authedFetch(`/api/admin/blog/${post.id}`, {

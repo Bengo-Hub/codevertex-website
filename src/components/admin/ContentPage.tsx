@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { useLoader } from '@/hooks/use-loader';
 import {
   ChevronDown, ChevronRight, Plus, Pencil, Trash2, X, GripVertical,
   Video, FileText, HelpCircle, Paperclip, Eye, EyeOff, Search,
@@ -781,11 +782,11 @@ function CourseSidebar({
 
 // ── Main page ────────────────────────────────────────────────────────────
 
+const NO_MODULES: CourseModule[] = [];
+
 export function ContentPage() {
   const [courses, setCourses] = useState<CourseOption[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
-  const [modules, setModules] = useState<CourseModule[]>([]);
-  const [loadingModules, setLoadingModules] = useState(false);
   const [addingModule, setAddingModule] = useState(false);
   const [newModuleTitle, setNewModuleTitle] = useState('');
   const [moduleCounts, setModuleCounts] = useState<Record<string, number>>({});
@@ -805,19 +806,14 @@ export function ContentPage() {
     })();
   }, []);
 
-  const loadModules = useCallback(async () => {
-    if (!selectedCourseId) return;
-    setLoadingModules(true);
-    const res = await authedFetch(`/api/admin/courses/${selectedCourseId}/modules`);
-    if (res.ok) {
-      const data: CourseModule[] = await res.json();
-      setModules(data);
-      setModuleCounts((prev) => ({ ...prev, [selectedCourseId]: data.length }));
-    }
-    setLoadingModules(false);
-  }, [selectedCourseId]);
-
-  useEffect(() => { loadModules(); }, [loadModules]);
+  const modulesUrl = selectedCourseId ? `/api/admin/courses/${selectedCourseId}/modules` : null;
+  const { data: modules = NO_MODULES, loading: loadingModules, reload: loadModules } = useLoader<CourseModule[]>(modulesUrl, async () => {
+    const res = await authedFetch(modulesUrl as string);
+    if (!res.ok) throw new Error(`modules ${res.status}`);
+    const data: CourseModule[] = await res.json();
+    setModuleCounts((prev) => ({ ...prev, [selectedCourseId]: data.length }));
+    return data;
+  });
 
   const stats = useMemo(() => {
     const totalLessons = modules.reduce((sum, m) => sum + m.lessons.length, 0);

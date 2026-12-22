@@ -2,6 +2,7 @@ import { Award, Check, Clock, PlayCircle } from 'lucide-react';
 import { cn, formatCurrency } from '@/lib/utils';
 import { STAGE_NEED_LABEL } from '@/lib/career-paths';
 import type { LearnerPath } from '@/lib/path-progress';
+import Link from 'next/link';
 
 const STATE = {
   done: { label: 'Done', icon: Check, cls: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300' },
@@ -15,7 +16,7 @@ export function MyPaths({ paths }: { paths: LearnerPath[] }) {
   if (paths.length === 0) {
     return (
       <p className="text-base text-muted-foreground">
-        Your courses are not part of a career path yet. <a href="/digitika/paths" className="font-semibold text-primary underline underline-offset-2">See all career paths</a>.
+        Your courses are not part of a career path yet. <Link href="/digitika/paths" className="font-semibold text-primary underline underline-offset-2">See all career paths</Link>.
       </p>
     );
   }

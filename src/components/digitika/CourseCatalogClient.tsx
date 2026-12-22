@@ -53,10 +53,13 @@ export function CourseCatalogClient({ courses, categories }: { courses: CatalogC
   }, [query, update]);
 
   // Keep the box in sync when the URL changes elsewhere (back button, chips, deep links).
+  // Adjusted while rendering when the URL's q changes, not in an effect.
   const urlQuery = params.get('q') ?? '';
-  useEffect(() => {
-    setQuery((q) => (q.trim() === urlQuery ? q : urlQuery));
-  }, [urlQuery]);
+  const [syncedUrlQuery, setSyncedUrlQuery] = useState(urlQuery);
+  if (syncedUrlQuery !== urlQuery) {
+    setSyncedUrlQuery(urlQuery);
+    if (query.trim() !== urlQuery) setQuery(urlQuery);
+  }
 
   // Old links used /digitika#<categoryId>; map them onto the tab.
   useEffect(() => {
