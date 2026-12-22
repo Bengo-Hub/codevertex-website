@@ -44,7 +44,13 @@ export interface ExternalCertificate {
 /** The link a certificate notice carries: the provider's certificate when it has one, else the
  *  Digitika verify page (which offers the PDF). */
 export function certificateLinkOf(cert: { verifyToken: string; externalUrl?: string | null }): string {
-  return cert.externalUrl || `${siteUrl()}/certificates/${cert.verifyToken}`;
+  return cert.externalUrl || verifyLinkOf(cert);
+}
+
+/** The Digitika verify page, for every certificate. For a provider's certificate it links on to the
+ *  provider, and it is the only link a WhatsApp button can carry (its domain is fixed at Meta). */
+export function verifyLinkOf(cert: { verifyToken: string }): string {
+  return `${siteUrl()}/certificates/${cert.verifyToken}`;
 }
 
 function notifyCertificate(
@@ -57,6 +63,7 @@ function notifyCertificate(
     courseName,
     certificateNumber: cert.certificateNumber,
     certificateLink: certificateLinkOf(cert),
+    certificateVerifyLink: verifyLinkOf(cert),
     ...(cert.externalUrl && cert.externalProvider ? { certificateProvider: cert.externalProvider } : {}),
   }).catch(() => {});
 }

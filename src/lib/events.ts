@@ -151,6 +151,9 @@ export interface DigitikaCertificateEvent extends NoticePeople {
   courseName: string;
   certificateNumber: string;
   certificateLink: string;
+  /** The Digitika verify page; the same as certificateLink unless the provider holds the certificate.
+   *  WhatsApp buttons use it, as their domain is fixed to codevertexafrica.com. */
+  certificateVerifyLink: string;
   /** Set when the certificate was earned on a provider's LMS (ICDL, Cisco); the link opens it there. */
   certificateProvider?: string;
 }

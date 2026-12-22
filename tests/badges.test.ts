@@ -7,7 +7,7 @@ import {
   shouldNotify,
   allBadgeDefs,
 } from '../src/lib/badge-rules';
-import { nextNumberAfter } from '../src/lib/certificates';
+import { certificateLinkOf, nextNumberAfter, verifyLinkOf } from '../src/lib/certificates';
 import { contentImportSchema, mergeImportedBadges } from '../src/lib/course-content-import';
 
 const meta = {
@@ -51,6 +51,15 @@ test('certificate numbers continue from the highest issued, not a count', () => 
   assert.equal(nextNumberAfter('CV-DGT-2026-000041', 2026), 'CV-DGT-2026-000042');
   // A previous year's number never carries over.
   assert.equal(nextNumberAfter('CV-DGT-2025-000900', 2026), 'CV-DGT-2026-000001');
+});
+
+test('a provider certificate links to the provider, and its verify link stays on the site', () => {
+  const own = { verifyToken: 'abc123' };
+  const icdl = { verifyToken: 'def456', externalUrl: 'https://icdl.example/cert/9' };
+  assert.equal(certificateLinkOf(own), verifyLinkOf(own));
+  assert.equal(certificateLinkOf(icdl), 'https://icdl.example/cert/9');
+  // WhatsApp buttons are fixed to the site's domain, so the verify link must never be the provider's.
+  assert.match(verifyLinkOf(icdl), /\/certificates\/def456$/);
 });
 
 test('imported badges replace same-key ones and keep course settings', () => {

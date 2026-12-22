@@ -80,8 +80,12 @@
 - [ ] Decide whether the CCNA Exam Prep Bootcamp (the Cisco exam is taken at Pearson VUE) and the
   Certified Data Analyst Programme (with ICDL Data Analytics) are external. Both still issue a
   Digitika certificate.
-- [ ] notifications-api's certificate email and WhatsApp still say "your certificate" without the
-  provider's name. The event now carries `certificateProvider` for that wording.
+- [x] notifications-api's certificate email names the provider (subject, text and an "Issued by"
+  line) from `certificateProvider` (22 Dec 2026). Found on the way: a provider certificate got no
+  WhatsApp at all, because the button only takes a codevertexafrica.com path; the event now carries
+  `certificateVerifyLink` and the button uses it. The WhatsApp text itself ("a certificate has been
+  issued") stays, as new wording would need a new template approved by Meta, and the verify page it
+  opens names the provider.
 - [ ] MarketFlow bulk-import keeps an existing contact as it is. Filling in a missing name or
   phone on an existing contact needs a change in marketflow-api (`upsertOne`), which I have not
   approved yet.
