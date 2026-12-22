@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalisePhone } from '../src/lib/phone-countries';
-import { CAREER_TOPICS, ENQUIRY_TOPICS, INTEGRATION_TOPICS, MASKANI, POWER_SUITE, SERVICE_PILLARS, enquiryTopicLabel, productNameForServiceTag } from '../src/config/services';
+import { ALL_PRODUCTS, CAREER_TOPICS, ENQUIRY_TOPICS, INTEGRATION_TOPICS, MASKANI, POWER_SUITE, SERVICE_PILLARS, STANDALONE_PRODUCTS, VEXMAIL, enquiryTopicLabel, productNameForServiceTag } from '../src/config/services';
 import { PROJECTS } from '../prisma/seed/projects';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,10 +29,11 @@ test('rubbish is rejected so the WhatsApp acknowledgement is never sent to a bad
 test('every topic has a readable label and unknown values fall back to themselves', () => {
   const values = ENQUIRY_TOPICS.map((t) => t.value);
   assert.equal(new Set(values).size, values.length, 'topic values are unique');
-  assert.equal(ENQUIRY_TOPICS.length, POWER_SUITE.length + 1 + INTEGRATION_TOPICS.length + SERVICE_PILLARS.length + 1 + CAREER_TOPICS.length);
+  assert.equal(ENQUIRY_TOPICS.length, POWER_SUITE.length + STANDALONE_PRODUCTS.length + INTEGRATION_TOPICS.length + SERVICE_PILLARS.length + 1 + CAREER_TOPICS.length);
   assert.equal(enquiryTopicLabel('pos'), 'POS System');
   assert.equal(enquiryTopicLabel('etims_integration'), 'KRA eTIMS invoices from my POS, ERP or accounting system');
   assert.equal(enquiryTopicLabel(MASKANI.id), 'Maskani');
+  assert.equal(enquiryTopicLabel(VEXMAIL.id), 'VexMail');
   assert.equal(enquiryTopicLabel('Attachment Application'), 'Attachment Application');
   assert.equal(enquiryTopicLabel(undefined), undefined);
 });
@@ -42,6 +43,14 @@ test('the Power Suite matches the 14-product roll-up and prices map to one produ
   const tags = POWER_SUITE.map((p) => p.serviceTag).filter(Boolean);
   assert.equal(new Set(tags).size, tags.length, 'a serviceTag prices one product');
   assert.equal(productNameForServiceTag('hospital'), 'Codevertex Afya');
+});
+
+test('standalone products stay outside the Power Suite and every product id is unique', () => {
+  const suite = new Set(POWER_SUITE.map((p) => p.id));
+  for (const p of STANDALONE_PRODUCTS) assert.ok(!suite.has(p.id), `${p.id} must not be in the Power Suite`);
+  assert.deepEqual(STANDALONE_PRODUCTS.map((p) => p.id), ['maskani', 'vexmail']);
+  const ids = ALL_PRODUCTS.map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length, 'product ids are unique');
 });
 
 test('every seeded project photo exists on disk', () => {

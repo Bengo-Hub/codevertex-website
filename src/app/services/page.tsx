@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen, Check } from 'lucide-react';
-import { GENERAL_DOCS, MASKANI, POWER_SUITE, SERVICE_PILLARS, type PowerSuiteProduct } from '@/config/services';
+import { GENERAL_DOCS, POWER_SUITE, SERVICE_PILLARS, STANDALONE_PRODUCTS, type PowerSuiteProduct } from '@/config/services';
 import { Button } from '@/components/ui/button';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Reveal } from '@/components/site/Reveal';
@@ -109,7 +109,7 @@ export default async function ServicesPage() {
 
       <nav aria-label="Products" className="sticky top-16 lg:top-20 z-30 border-y border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto flex gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8 py-3 [scrollbar-width:none]">
-          {[...core, ...rest, MASKANI].map((p) => (
+          {[...core, ...rest, ...STANDALONE_PRODUCTS].map((p) => (
             <a key={p.id} href={`#${p.id}`} className="shrink-0 rounded-full border border-border bg-background px-3 py-1 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary">
               {p.name}
             </a>
@@ -175,23 +175,25 @@ export default async function ServicesPage() {
             })}
           </ul>
 
-          <Reveal className="mt-12 rounded-4xl bg-night text-night-foreground p-8 lg:p-10">
-            <div id={MASKANI.id} className="scroll-mt-28 grid gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <p className="flex items-center gap-2 text-sm font-semibold text-gold">
-                  <MASKANI.icon className="h-4 w-4" aria-hidden /> {MASKANI.name}, sold on its own
-                </p>
-                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{MASKANI.summary}</h3>
-                <p className="mt-3 text-night-foreground/80 max-w-2xl">{MASKANI.description}</p>
+          {STANDALONE_PRODUCTS.map((p) => (
+            <Reveal key={p.id} className="mt-12 rounded-4xl bg-night text-night-foreground p-8 lg:p-10">
+              <div id={p.id} className="scroll-mt-28 grid gap-6 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-8">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+                    <p.icon className="h-4 w-4" aria-hidden /> {p.name}, sold on its own
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{p.summary}</h3>
+                  <p className="mt-3 text-night-foreground/80 max-w-2xl">{p.description}</p>
+                </div>
+                <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+                  <Button variant="gold" className="rounded-full" asChild><a href={p.url} target="_blank" rel="noreferrer">Visit {p.name}</a></Button>
+                  <Button variant="outline-light" className="rounded-full" asChild>
+                    <a href={docsUrl(p.docs ?? GENERAL_DOCS.start)} target="_blank" rel="noreferrer">User guide</a>
+                  </Button>
+                </div>
               </div>
-              <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
-                <Button variant="gold" className="rounded-full" asChild><a href={MASKANI.url} target="_blank" rel="noreferrer">Visit Maskani</a></Button>
-                <Button variant="outline-light" className="rounded-full" asChild>
-                  <a href={docsUrl(MASKANI.docs ?? GENERAL_DOCS.start)} target="_blank" rel="noreferrer">User guide</a>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          ))}
         </div>
       </section>
 

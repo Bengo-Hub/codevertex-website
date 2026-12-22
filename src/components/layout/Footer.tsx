@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { docsUrl, SITE, SSO_URL } from '@/lib/constants';
-import { MASKANI, POWER_SUITE } from '@/config/services';
+import { ALL_PRODUCTS } from '@/config/services';
 import { NewsletterSignup } from './NewsletterSignup';
 
 const COMPANY_LINKS = [
@@ -65,7 +65,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <p className={heading}>Products</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
-              {[...POWER_SUITE, MASKANI].map((p) => (
+              {ALL_PRODUCTS.map((p) => (
                 <li key={p.id}><Link href={`/services#${p.id}`} className={link}>{p.name}</Link></li>
               ))}
             </ul>

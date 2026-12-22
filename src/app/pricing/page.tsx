@@ -8,7 +8,7 @@ import { PageIntro } from '@/components/site/PageIntro';
 import { CTASection } from '@/components/home/CTASection';
 import { formatCurrency } from '@/lib/utils';
 import { fetchAICreditPacks, fetchPublicPricing, fetchTierPricing, type TierPricing } from '@/lib/subscriptions';
-import { GENERAL_DOCS, MASKANI, POWER_SUITE } from '@/config/services';
+import { ALL_PRODUCTS, GENERAL_DOCS } from '@/config/services';
 import { SSO_URL, docsUrl } from '@/lib/constants';
 
 export const metadata: Metadata = pageMetadata({
@@ -86,7 +86,7 @@ export default async function PricingPage() {
   const [plans, tiers, packs] = await Promise.all([fetchPublicPricing(), fetchTierPricing(), fetchAICreditPacks()]);
   const others = plans.filter((p) => !TIERED_TAGS.has(p.key));
   const priced = new Set(plans.map((p) => p.key));
-  const quoteOnly = [...POWER_SUITE, MASKANI].filter((p) => !p.serviceTag || !priced.has(p.serviceTag));
+  const quoteOnly = ALL_PRODUCTS.filter((p) => !p.serviceTag || !priced.has(p.serviceTag));
   const hospByKey = new Map(tiers.hosp.map((t) => [tierKey(t.code), t]));
   const freeMonths = Math.max(0, ...tiers.duka.map((t) => t.freeMonths));
   const loaded = plans.length > 0;

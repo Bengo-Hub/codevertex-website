@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { MASKANI, POWER_SUITE, type PowerSuiteProduct } from '@/config/services';
+import { POWER_SUITE, STANDALONE_PRODUCTS, type PowerSuiteProduct } from '@/config/services';
 import type { ProductPricing } from '@/lib/subscriptions';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/site/Reveal';
@@ -75,25 +75,27 @@ export function PowerSuiteSection({ pricing }: { pricing: ProductPricing[] }) {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-10 relative overflow-hidden rounded-4xl bg-night text-night-foreground p-8 lg:p-10">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="flex items-center gap-2 text-sm font-semibold text-gold">
-                <MASKANI.icon className="h-4 w-4" aria-hidden /> {MASKANI.name}, sold on its own
-              </p>
-              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{MASKANI.summary}</h3>
-              <p className="mt-3 text-night-foreground/75 max-w-2xl">{MASKANI.description}</p>
+        {STANDALONE_PRODUCTS.map((p) => (
+          <Reveal key={p.id} className="mt-10 relative overflow-hidden rounded-4xl bg-night text-night-foreground p-8 lg:p-10">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8">
+                <p className="flex items-center gap-2 text-sm font-semibold text-gold">
+                  <p.icon className="h-4 w-4" aria-hidden /> {p.name}, sold on its own
+                </p>
+                <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{p.summary}</h3>
+                <p className="mt-3 text-night-foreground/75 max-w-2xl">{p.description}</p>
+              </div>
+              <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+                <Button variant="gold" className="rounded-full" asChild>
+                  <a href={p.url} target="_blank" rel="noreferrer">Visit {p.name} <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+                </Button>
+                <Button variant="outline-light" className="rounded-full" asChild>
+                  <Link href={`/contact?service=${p.id}`}>Ask about it</Link>
+                </Button>
+              </div>
             </div>
-            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
-              <Button variant="gold" className="rounded-full" asChild>
-                <a href={MASKANI.url} target="_blank" rel="noreferrer">Visit Maskani <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
-              </Button>
-              <Button variant="outline-light" className="rounded-full" asChild>
-                <Link href="/contact?service=maskani">Ask about it</Link>
-              </Button>
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

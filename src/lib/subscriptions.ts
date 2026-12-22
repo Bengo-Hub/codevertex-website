@@ -1,5 +1,5 @@
 import { SUBSCRIPTIONS_API_URL } from '@/lib/constants';
-import { MASKANI, POWER_SUITE, productNameForServiceTag } from '@/config/services';
+import { ALL_PRODUCTS, productNameForServiceTag } from '@/config/services';
 
 // Server-only fetch from subscriptions-api's public plan catalogue. It is never called from the
 // browser: subscriptions-api's CORS allowlist does not include this site, so it stays server side.
@@ -54,7 +54,7 @@ export interface CreditPack {
 const EXTRA_NAMES: Record<string, string> = { etims_api: 'eTIMS API' };
 
 // Display order follows the product list on /services, extras last.
-const PRODUCT_ORDER = [...POWER_SUITE, MASKANI].map((p) => p.serviceTag).filter(Boolean) as string[];
+const PRODUCT_ORDER = ALL_PRODUCTS.map((p) => p.serviceTag).filter(Boolean) as string[];
 
 // The catalogue pages at 20 by default; one page of 200 holds every plan.
 async function fetchPlans(): Promise<RawPlan[]> {

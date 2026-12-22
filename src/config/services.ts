@@ -1,5 +1,5 @@
 import {
-  Bell, BookMarked, Building2, Cloud, Code2, CreditCard, Cpu, FolderKanban,
+  Bell, BookMarked, Building2, Cloud, Code2, CreditCard, Cpu, FolderKanban, Mail,
   GraduationCap, Headset, LayoutDashboard, Megaphone, Monitor, Package, Scale, Shield,
   ShoppingBag, ShoppingCart, Stethoscope, Truck, Wifi, Workflow, type LucideIcon,
 } from 'lucide-react';
@@ -264,7 +264,7 @@ export const POWER_SUITE: PowerSuiteProduct[] = [
   },
 ];
 
-/** Maskani is sold on its own, outside the 14-product Power Suite. */
+/** Maskani is sold on its own, outside the 14-product Power Suite (see STANDALONE_PRODUCTS). */
 export const MASKANI: PowerSuiteProduct = {
   id: 'maskani',
   name: 'Maskani',
@@ -278,6 +278,29 @@ export const MASKANI: PowerSuiteProduct = {
   isNew: true,
   docs: 'user-guide/maskani/',
 };
+
+/** VexMail is sold on its own too (owner, 22 December 2026): business email for any team. */
+export const VEXMAIL: PowerSuiteProduct = {
+  id: 'vexmail',
+  name: 'VexMail',
+  tag: 'Every team that needs email',
+  summary: 'Business email on your own domain',
+  description: 'Mailboxes on your own domain, hosted in our data centre: webmail, phone and desktop apps, shared folders, spam and virus filtering, with sign-in through your Codevertex account.',
+  icon: Mail,
+  url: 'https://webmail.codevertexafrica.com',
+  status: 'live',
+  highlights: ['Mailboxes on your own domain', 'Webmail plus phone and desktop apps', 'Spam and virus filtering, signed and encrypted delivery'],
+  isNew: true,
+};
+
+/**
+ * Products sold on their own, outside the 14-product Power Suite on the printed 2026 roll-up.
+ * Every page that lists products adds these after the suite, so a new one is added here only.
+ */
+export const STANDALONE_PRODUCTS: PowerSuiteProduct[] = [MASKANI, VEXMAIL];
+
+/** Every product the site names: the suite, then the standalone ones. */
+export const ALL_PRODUCTS: PowerSuiteProduct[] = [...POWER_SUITE, ...STANDALONE_PRODUCTS];
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
@@ -397,7 +420,7 @@ export const CAREER_TOPICS: { value: string; label: string }[] = [
 export const ENQUIRY_GROUPS: { label: string; topics: { value: string; label: string }[] }[] = [
   {
     label: 'Our products',
-    topics: [...POWER_SUITE.map((p) => ({ value: p.id, label: p.name })), { value: MASKANI.id, label: MASKANI.name }],
+    topics: ALL_PRODUCTS.map((p) => ({ value: p.id, label: p.name })),
   },
   { label: 'Connecting a system or device', topics: INTEGRATION_TOPICS },
   {
@@ -417,5 +440,5 @@ export function enquiryTopicLabel(value?: string | null): string | undefined {
 
 /** Display name for a subscriptions-api serviceTag, from the product it prices. */
 export function productNameForServiceTag(tag: string): string | undefined {
-  return [...POWER_SUITE, MASKANI].find((p) => p.serviceTag === tag)?.name;
+  return ALL_PRODUCTS.find((p) => p.serviceTag === tag)?.name;
 }
