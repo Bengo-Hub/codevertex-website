@@ -45,4 +45,5 @@ instructor, and career paths that show what to take next. Details are in integra
 
 ## Open
 - [ ] Facts go out of date: check versions, laws and store rules in every course again in March 2027.
-- [ ] Message the learner when a project is marked (needs a new approved template).
+- [x] Message the learner when a project is marked (23 Dec 2026). Each mark sends the learner and the guardian an email with the mark, the result and the instructor's notes, and a link to the lesson (notifications-api bfc25fd, `digitika.project.marked`).
+- [ ] Submit `digitika_project_marked_v1_btn` to Meta (Templates, WhatsApp sync in notifications-ui, dry run first). Until it is approved the WhatsApp copy of that notice is skipped and only the email goes.

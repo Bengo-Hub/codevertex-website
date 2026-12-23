@@ -173,6 +173,22 @@ export interface DigitikaBadgeEvent extends NoticePeople {
   badgePath: string;
 }
 
+/** An instructor marked a project the learner sent in: a pass, or changes asked for. */
+export interface DigitikaProjectMarkedEvent extends NoticePeople {
+  courseName: string;
+  projectTitle: string;
+  score: number;
+  maxScore: number;
+  passed: boolean;
+  /** The instructor's notes; email only, as a WhatsApp parameter cannot carry free text. */
+  remarks: string;
+  /** YYYY-MM-DD. */
+  markedOn: string;
+  /** The lesson page, where the mark and the notes show under the project. */
+  lessonLink: string;
+  assessmentId: string;
+}
+
 const asPayload = (e: object) => e as unknown as Record<string, unknown>;
 
 export const publishEnrollmentConfirmed = (e: DigitikaEnrollmentEvent) =>
@@ -198,6 +214,9 @@ export const publishCertificateIssued = (e: DigitikaCertificateEvent) =>
 
 export const publishBadgeAwarded = (e: DigitikaBadgeEvent) =>
   publish('badge.awarded', `${e.studentId}:${e.badgeKey}`, asPayload(e));
+
+export const publishProjectMarked = (e: DigitikaProjectMarkedEvent) =>
+  publish('project.marked', e.assessmentId, asPayload(e));
 
 /** The link that opens an enrollment (receipt, schedule, pay). */
 export function buildPortalLink(enrollmentId: string | bigint, studentId: string): string {

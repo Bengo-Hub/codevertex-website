@@ -371,7 +371,8 @@ Registry: `https://npm.pkg.github.com` (requires `NPM_TOKEN` / `GH_PAT`)
 `src/lib/events.ts` publishes platform-standard envelope events to NATS subject `digitika.{event_type}`.
 notifications-api's `digitika_consumer` is the only sender (no HTTP fallback, so nothing is sent twice
 or worded differently). Events: `enrollment.confirmed`, `payment.succeeded`, `installment.reminder`,
-`account.created`, `access_code.requested`, `contact.received`, `certificate.issued`. Learner events
+`account.created`, `access_code.requested`, `contact.received`, `certificate.issued`, `badge.awarded`,
+`project.marked`. Learner events
 carry the learner's and the guardian's contacts (`src/lib/notice-contacts.ts`; a child's placeholder
 email is never sent), and the consumer tells each person on the email and WhatsApp contacts they have,
 so for a minor both the child and the parent are reached. SMS is not used.
@@ -483,7 +484,7 @@ Levels are separate courses with their own fee, like ICDL: `kids-scratch` (Level
 | Lab tools | A course's tools are a "kit": files stored in `lms_assets` and served by content hash at `/api/lms-assets/<hash>/<name>`. Loaded with `PUT /api/admin/lms-assets` by staff who manage all courses. |
 | Sandbox | Labs run in `/lms-runtime/frame.html` inside a frame without same-origin access, so code a learner runs cannot reach their session. Never add `allow-same-origin`. Saved work passes to the page by message and is stored through `PUT .../lessons/[lessonId]/work` (120 KB a lesson). Third-party libraries and their licences are in `public/lms-runtime/`. |
 | Finishing a lesson | `completionProblem` decides on the server: every lab step ticked, a quiz passed, a required link sent, or a project passed by an instructor. |
-| Marking projects | Classroom, Projects (`GET/POST /api/admin/courses/[id]/submissions`, `classroom.manage` to mark). Points follow the marking guide. A pass finishes the lesson, records a `project` row in `learner_assessments`, awards the project badge with the link and mark as evidence, and runs the completion check. Below the pass mark the learner is asked for changes. The teaching dashboard counts projects waiting. |
+| Marking projects | Classroom, Projects (`GET/POST /api/admin/courses/[id]/submissions`, `classroom.manage` to mark). Points follow the marking guide. A pass finishes the lesson, records a `project` row in `learner_assessments`, awards the project badge with the link and mark as evidence, and runs the completion check. Below the pass mark the learner is asked for changes. The teaching dashboard counts projects waiting. Every mark, a pass or not, publishes `digitika.project.marked` (`src/lib/project-marked.ts`) with the mark, the result, the instructor's notes and the lesson link (`/digitika/<course>/learn?lesson=<lesson>`); notifications-api emails `digitika/project_marked` to the learner and guardian, and sends WhatsApp `digitika_project_marked_v1_btn` (button to the lesson; notes by email only) once Meta approves it. |
 | Shared lessons | The same lesson in two courses has the same `source_key`. Finishing it in one counts in the other when that course is opened. |
 
 #### Career paths

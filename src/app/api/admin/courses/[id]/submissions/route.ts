@@ -7,6 +7,7 @@ import { awardBadge, checkCourseCompletion } from '@/lib/badges';
 import { badgeForQuizLesson, courseBadges } from '@/lib/badge-rules';
 import { digitikaPerm } from '@/lib/digitika-rbac-catalog';
 import { DEFAULT_PASS_PCT, lessonMetadata, lessonWork, projectMark, reviewState } from '@/lib/lesson-metadata';
+import { notifyProjectMarked } from '@/lib/project-marked';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -132,9 +133,18 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   });
   if (!result) return NextResponse.json({ error: 'The learner has not sent this project yet' }, { status: 400 });
 
+  const { course } = row.lesson.module;
+  notifyProjectMarked({
+    student: row.studentUser,
+    course,
+    lesson: { id: body.lessonId, title: row.lesson.title },
+    mark,
+    remarks: body.remarks,
+    assessmentId: result.assessmentId,
+    markedAt: now,
+  });
   if (!mark.passed) return NextResponse.json({ ok: true, ...mark, complete: false });
 
-  const { course } = row.lesson.module;
   const def = badgeForQuizLesson(courseBadges(course.metadata), body.lessonId);
   if (def) {
     await awardBadge(row.studentUser, course, def, {
